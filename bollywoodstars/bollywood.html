@@ -1,0 +1,2140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bollywood Stars — Authentic Indian Tandoori Cuisine | Gisborne, Napier, Hastings</title>
+    <meta name="description"
+        content="Bollywood Stars Indian Tandoori Restaurant — authentic Indian cuisine in Gisborne, Napier, and Hastings, NZ. Dine-in, takeaway, delivery & catering.">
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Lora:ital,wght@0,400;0,600;1,400&family=Nunito+Sans:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ==============================
+       CSS VARIABLES — LOGO COLORS
+    ================================ */
+        :root {
+            --orange: #E8520A;
+            --orange-deep: #C04000;
+            --orange-light: #FF7033;
+            --teal: #2E8B6E;
+            --teal-dark: #1A5C48;
+            --teal-light: #4DB896;
+            --purple: #6B3FA0;
+            --purple-dark: #4A2070;
+            --purple-light: #9B6FD0;
+            --gold: #D4AF37;
+            --gold-light: #F0CC55;
+            --gold-dark: #A88A1E;
+            --black: #0D0B09;
+            --charcoal: #1A1510;
+            --cream: #FFF9F0;
+            --ivory: #F5EDD8;
+            --text-dark: #1A1208;
+            --text-light: #FFF5E6;
+
+            --font-display: 'Cinzel', Georgia, serif;
+            --font-body: 'Nunito Sans', sans-serif;
+            --font-accent: 'Lora', Georgia, serif;
+
+            --nav-height: 80px;
+            --nav--minheight: 100px;
+            --transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            --shadow-gold: 0 0 25px rgba(212, 175, 55, 0.4);
+            --shadow-orange: 0 0 25px rgba(232, 82, 10, 0.4);
+        }
+
+        /* ==============================
+       RESET & BASE
+    ================================ */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--black);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            outline: none;
+            font-family: var(--font-body);
+        }
+
+        /* ==============================
+       ORNAMENT DIVIDER
+    ================================ */
+        .ornament {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin: 18px auto;
+        }
+
+        .ornament::before,
+        .ornament::after {
+            content: '';
+            flex: 1;
+            max-width: 100px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold));
+        }
+
+        .ornament::after {
+            background: linear-gradient(90deg, var(--gold), transparent);
+        }
+
+        .ornament-sym {
+            color: var(--gold);
+            font-size: 1.1rem;
+            letter-spacing: 6px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-family: var(--font-display);
+            font-size: clamp(1.6rem, 3.5vw, 2.6rem);
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--orange);
+            text-shadow: 0 0 30px rgba(232, 82, 10, 0.3);
+        }
+
+        .section-title .sub {
+            font-family: var(--font-accent);
+            font-style: italic;
+            color: var(--gold);
+            font-size: 1rem;
+            margin-top: 6px;
+        }
+
+        /* ==============================
+       SCROLL FADE-IN
+    ================================ */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 {
+            transition-delay: 0.15s;
+        }
+
+        .reveal-delay-2 {
+            transition-delay: 0.3s;
+        }
+
+        .reveal-delay-3 {
+            transition-delay: 0.45s;
+        }
+
+        /* ==============================
+       NAVIGATION
+    ================================ */
+        #navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: var(--nav-height);
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        #navbar.scrolled {
+            height: 80px;
+            background: rgba(255, 255, 255, 0.98);
+            border-bottom-color: var(--orange);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .nav-logo img {
+            height: 60px;
+            width: auto;
+            transition: var(--transition);
+            filter: drop-shadow(0 2px 8px rgba(232, 82, 10, 0.3));
+        }
+
+        #navbar.scrolled .nav-logo img {
+            height: 60px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: nowrap;
+        }
+
+        .nav-links a {
+            font-family: var(--font-display);
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--text-dark);
+            padding: 8px 10px;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            left: 50%;
+            right: 50%;
+            height: 2px;
+            background: var(--orange);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--orange);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            left: 8px;
+            right: 8px;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-shrink: 0;
+        }
+
+        .btn-order-nav {
+            background: linear-gradient(135deg, var(--orange), var(--orange-deep));
+            color: white;
+            font-family: var(--font-display);
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            padding: 10px 18px;
+            border-radius: 3px;
+            transition: var(--transition);
+            white-space: nowrap;
+            box-shadow: 0 4px 15px rgba(232, 82, 10, 0.35);
+        }
+
+        .btn-order-nav:hover {
+            background: linear-gradient(135deg, var(--orange-light), var(--orange));
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-orange);
+        }
+
+        .nav-social a {
+            color: var(--gold);
+            font-size: 1rem;
+            margin-left: 8px;
+            transition: var(--transition);
+        }
+
+        .nav-social a:hover {
+            color: var(--orange);
+            transform: scale(1.15);
+            display: inline-block;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 8px;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 26px;
+            height: 2px;
+            background: var(--gold);
+            transition: var(--transition);
+            transform-origin: center;
+        }
+
+        .hamburger.open span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+
+        .hamburger.open span:nth-child(2) {
+            opacity: 0;
+            transform: scaleX(0);
+        }
+
+        .hamburger.open span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
+        /* Mobile nav */
+        .mobile-menu {
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 8, 6, 0.98);
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
+        }
+
+        .mobile-menu.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-menu a {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--cream);
+            transition: var(--transition);
+        }
+
+        .mobile-menu a:hover {
+            color: var(--orange);
+        }
+
+        .mobile-order-btn {
+            background: linear-gradient(135deg, var(--orange), var(--orange-deep));
+            color: white;
+            font-family: var(--font-display);
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            padding: 14px 40px;
+            border-radius: 3px;
+            transition: var(--transition);
+            width: 90%;
+            text-align: center;
+            max-width: 360px;
+        }
+
+        .mobile-order-btn:hover {
+            background: linear-gradient(135deg, var(--orange-light), var(--orange));
+            box-shadow: var(--shadow-orange);
+        }
+
+        /* ==============================
+       MOBILE ORDER BUTTON (full width under logo)
+    ================================ */
+        .mobile-order-bar {
+            display: none;
+            position: fixed;
+            top: var(--nav-height);
+            left: 0;
+            right: 0;
+            background: linear-gradient(135deg, var(--orange), var(--orange-deep));
+            z-index: 1000;
+            transition: top 0.35s ease;
+        }
+
+        #navbar.scrolled~.mobile-order-bar {
+            top: 80px;
+        }
+
+        .mobile-order-bar button {
+            width: 100%;
+            padding: 13px;
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            font-weight: 800;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: white;
+            background: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        @media (max-width: 900px) {
+            .mobile-order-bar {
+                display: block;
+            }
+        }
+
+        /* ==============================
+       HERO SLIDER
+    ================================ */
+        #home {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .slider-track {
+            display: flex;
+            width: 400%;
+            height: 100%;
+            transition: transform 0.8s ease-in-out;
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .slide-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            /* keeps fullscreen look */
+            background-position: center;
+            background-repeat: no-repeat;
+            transform: none;
+        }
+
+
+        .slide-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top,
+                    rgba(13, 11, 9, 0.85) 0%,
+                    rgba(13, 11, 9, 0.3) 50%,
+                    rgba(107, 63, 160, 0.15) 100%);
+        }
+
+        /* Dots */
+        .slider-dots {
+            position: absolute;
+            bottom: 28px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+
+        .slider-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+        }
+
+        .slider-dot.active {
+            background: var(--orange);
+            transform: scale(1.3);
+        }
+
+        /* Arrows */
+        .slider-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(13, 11, 9, 0.5);
+            color: var(--gold);
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .slider-arrow.prev {
+            left: 24px;
+        }
+
+        .slider-arrow.next {
+            right: 24px;
+        }
+
+        .slide-bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .slide-bg {
+                background-size: contain;
+            }
+        }
+
+        /* ==============================
+       ABOUT SECTION
+    ================================ */
+        #about {
+            background: var(--charcoal);
+            padding: 100px 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #about::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(ellipse at top right, rgba(107, 63, 160, 0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at bottom left, rgba(46, 139, 110, 0.06) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .about-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 70px;
+            align-items: center;
+        }
+
+        @media (max-width: 900px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
+        .about-text p {
+            font-size: 1.02rem;
+            line-height: 1.9;
+            color: rgba(255, 245, 230, 0.85);
+            margin-bottom: 18px;
+        }
+
+        .about-text strong {
+            color: var(--orange);
+            font-weight: 600;
+        }
+
+        .about-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, rgba(232, 82, 10, 0.12), rgba(212, 175, 55, 0.1));
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            padding: 12px 22px;
+            border-radius: 3px;
+            margin-top: 10px;
+        }
+
+        .about-badge i {
+            color: var(--gold);
+        }
+
+        .about-badge span {
+            font-family: var(--font-display);
+            font-size: 0.7rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--gold);
+        }
+
+        .about-img-wrap {
+            position: relative;
+        }
+
+        .about-img-wrap img {
+            width: 100%;
+            border-radius: 2px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            filter: saturate(1.1) contrast(1.05);
+        }
+
+        .about-img-frame {
+            position: absolute;
+            top: -14px;
+            left: -14px;
+            right: 14px;
+            bottom: 14px;
+            border: 1px solid var(--orange);
+            border-radius: 2px;
+            pointer-events: none;
+            opacity: 0.4;
+        }
+
+        .about-img-badge {
+            position: absolute;
+            bottom: -20px;
+            right: -10px;
+            background: linear-gradient(135deg, var(--orange), var(--orange-deep));
+            color: white;
+            font-family: var(--font-display);
+            font-size: 0.65rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            padding: 14px 20px;
+            border-radius: 2px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(232, 82, 10, 0.4);
+            line-height: 1.5;
+        }
+
+        .about-img-badge strong {
+            font-size: 1.6rem;
+            display: block;
+        }
+
+        /* ==============================
+       LOCATIONS SECTION (Menu Cards)
+    ================================ */
+        #locations {
+            background: var(--black);
+            padding: 100px 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #locations::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at center top, rgba(46, 139, 110, 0.07) 0%, transparent 55%);
+            pointer-events: none;
+        }
+
+        .locations-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        @media (max-width: 960px) {
+            .locations-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .locations-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .location-card {
+            position: relative;
+            border-radius: 4px;
+            overflow: hidden;
+            min-height: 480px;
+            background: var(--charcoal);
+            border: 1px solid rgba(212, 175, 55, 0.12);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .location-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--orange);
+            box-shadow: 0 20px 50px rgba(255, 81, 0, 0.25);
+        }
+
+        .loc-card-bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.6s ease;
+            filter: saturate(0.7) brightness(0.5);
+        }
+
+        .location-card:hover .loc-card-bg {
+            transform: scale(1.07);
+            filter: saturate(0.9) brightness(0.55);
+        }
+
+        /* 
+        .loc-card-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(13, 11, 9, 0.95) 0%, rgba(13, 11, 9, 0.3) 70%, transparent 100%);
+            transition: var(--transition);
+        } */
+
+        /* .location-card:hover .loc-card-overlay {
+            background: linear-gradient(to top, rgba(13, 11, 9, 0.97) 0%, rgba(107, 63, 160, 0.25) 60%, transparent 100%);
+        } */
+
+        .loc-card-content {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 32px 28px;
+            z-index: 2;
+        }
+
+        .loc-badge {
+            display: inline-block;
+            background: var(--teal);
+            color: white;
+            font-family: var(--font-display);
+            font-size: 0.6rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            padding: 5px 14px;
+            border-radius: 2px;
+            margin-bottom: 12px;
+            width: fit-content;
+        }
+
+        .loc-card-content h3 {
+            font-family: var(--font-display);
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: var(--cream);
+            letter-spacing: 0.06em;
+            margin-bottom: 8px;
+        }
+
+        .loc-card-content p {
+            font-family: var(--font-accent);
+            font-style: italic;
+            font-size: 0.9rem;
+            color: rgba(255, 245, 230, 0.7);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .loc-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease, opacity 0.4s ease;
+            opacity: 0;
+        }
+
+        .location-card.expanded .loc-details {
+            max-height: 300px;
+            opacity: 1;
+        }
+
+        .loc-info-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 9px;
+        }
+
+        .loc-info-row i {
+            color: var(--gold);
+            font-size: 0.8rem;
+            margin-top: 2px;
+            min-width: 14px;
+        }
+
+        .loc-info-row span {
+            font-size: 0.83rem;
+            color: rgba(255, 245, 230, 0.75);
+            line-height: 1.5;
+        }
+
+        .loc-card-btns {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 18px;
+        }
+
+        .loc-card-btns a {
+            font-family: var(--font-display);
+            font-size: 0.62rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            padding: 10px 18px;
+            border-radius: 3px;
+            transition: var(--transition);
+        }
+
+        .btn-loc-order {
+            background: linear-gradient(135deg, var(--orange), var(--orange-deep));
+            color: white;
+        }
+
+        .btn-loc-order:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-orange);
+        }
+
+        .btn-loc-details {
+            background: transparent;
+            color: var(--gold);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-loc-details:hover {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        /* ==============================
+       RESERVATION SECTION
+    ================================ */
+        #reservation {
+            background: var(--charcoal);
+            padding: 100px 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #reservation::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at top left, rgba(232, 82, 10, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at bottom right, rgba(107, 63, 160, 0.07) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .reservation-wrap {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .reservation-iframe-wrap {
+            background: var(--black);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        /* ==============================
+       GIFT CARDS SECTION
+    ================================ */
+        #gift-cards {
+            background: var(--black);
+            padding: 100px 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #gift-cards::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at center, rgba(212, 175, 55, 0.05) 0%, transparent 65%);
+            pointer-events: none;
+        }
+
+        .gift-inner {
+            max-width: 880px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .gift-card-visual {
+            position: relative;
+            width: 360px;
+            max-width: 90vw;
+            margin: 0 auto 40px;
+            perspective: 800px;
+        }
+
+        .gift-card-mockup {
+            background: linear-gradient(135deg, #1A1208 0%, #2C1F0A 40%, #1A1208 100%);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            border-radius: 12px;
+            padding: 36px 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(212, 175, 55, 0.2);
+            animation: giftCardFloat 4s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gift-card-mockup::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 30% 30%, rgba(212, 175, 55, 0.08), transparent 60%);
+        }
+
+        @keyframes giftCardFloat {
+
+            0%,
+            100% {
+                transform: translateY(0) rotateX(2deg);
+            }
+
+            50% {
+                transform: translateY(-10px) rotateX(-2deg);
+            }
+        }
+
+        .gc-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .gc-logo img {
+            height: 70px;
+        }
+
+        .gc-chip {
+            width: 50px;
+            height: 38px;
+            background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-dark));
+            border-radius: 5px;
+            margin: 12px 0 0 0;
+            box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.2);
+        }
+
+        .gc-number {
+            font-family: 'Courier New', monospace;
+            font-size: 1.1rem;
+            letter-spacing: 0.25em;
+            color: rgba(212, 175, 55, 0.7);
+            margin-top: 14px;
+        }
+
+        .gc-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-top: 16px;
+        }
+
+        .gc-footer span {
+            font-family: var(--font-display);
+            font-size: 0.6rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: rgba(212, 175, 55, 0.6);
+        }
+
+        .gc-stars {
+            color: var(--orange);
+            font-size: 1.2rem;
+        }
+
+        .gift-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.6rem, 3vw, 2.4rem);
+            color: var(--orange);
+            letter-spacing: 0.08em;
+            margin-bottom: 14px;
+        }
+
+        .gift-desc {
+            font-family: var(--font-accent);
+            font-style: italic;
+            font-size: 1.05rem;
+            color: rgba(255, 245, 230, 0.7);
+            margin-bottom: 10px;
+            line-height: 1.7;
+        }
+
+        .gift-note {
+            font-size: 0.82rem;
+            color: rgba(212, 175, 55, 0.7);
+            margin-bottom: 36px;
+        }
+
+        .btn-gift {
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: var(--black);
+            font-family: var(--font-display);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            padding: 16px 48px;
+            border-radius: 3px;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-gift:hover {
+            transform: translateY(-3px) scale(1.04);
+            box-shadow: var(--shadow-gold);
+        }
+
+        /* ==============================
+       GALLERY SECTION
+    ================================ */
+        #gallery {
+            background: var(--charcoal);
+            padding: 100px 30px;
+            overflow: hidden;
+        }
+
+        .gallery-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: 260px 260px;
+            gap: 10px;
+        }
+
+        @media (max-width: 1000px) {
+            .gallery-grid {
+                grid-template-columns: repeat(3, 1fr);
+                grid-template-rows: repeat(3, 220px);
+            }
+
+            .gallery-item:nth-child(1) {
+                grid-column: span 2;
+                grid-row: span 1;
+            }
+
+            .gallery-item:nth-child(4) {
+                grid-column: span 1;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: repeat(4, 180px);
+            }
+
+            .gallery-item:nth-child(1) {
+                grid-column: span 2;
+            }
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+
+        .gallery-item:nth-child(1) {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+
+        .gallery-item:nth-child(5) {
+            grid-column: span 2;
+        }
+
+        .gallery-bg {
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            filter: saturate(0.8);
+        }
+
+        .gallery-item:hover .gallery-bg {
+            transform: scale(1.08);
+            filter: saturate(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(232, 82, 10, 0.65) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            display: flex;
+            align-items: flex-end;
+            justify-content: flex-start;
+            padding: 20px;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-label {
+            font-family: var(--font-display);
+            font-size: 0.72rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: white;
+        }
+
+        .gallery-zoom {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.5);
+            background: rgba(13, 11, 9, 0.7);
+            color: var(--gold);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            opacity: 0;
+            transition: var(--transition);
+            border: 1px solid var(--gold);
+        }
+
+        .gallery-item:hover .gallery-zoom {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        /* ==============================
+       MAP SECTION
+    ================================ */
+        #map-section {
+            width: 100%;
+            height: 365px;
+            overflow: hidden;
+            line-height: 0;
+        }
+
+        #map-section iframe {
+            width: 100%;
+            height: 365px;
+            border: none;
+            display: block;
+            filter: saturate(0.7) contrast(1.1);
+        }
+
+        /* ==============================
+   FOOTER
+================================ */
+footer {
+    background: var(--black);
+    border-top: 1px solid rgba(232, 82, 10, 0.2);
+    padding: 70px 30px 0;
+}
+
+/* MAIN GRID */
+.footer-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2.2fr 2.8fr; /* Brand | Contact */
+    gap: 70px;
+    padding-bottom: 50px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* BRAND */
+.footer-logo {
+    height: 90px;
+    width: auto;
+    margin-bottom: 16px;
+}
+
+.footer-brand p {
+    font-size: 0.95rem;
+    color: rgba(255, 245, 230, 0.55);
+    line-height: 1.8;
+    max-width: 420px;
+}
+
+/* CONTACT COLUMN */
+.footer-col h4 {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 28px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(232, 82, 10, 0.25);
+    width: 100%;
+}
+
+/* HORIZONTAL GRID FOR LOCATIONS */
+.footer-col {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(220px, 1fr));
+    gap: 45px;
+    align-items: start;
+}
+
+/* EACH LOCATION */
+.footer-contact-item {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+}
+
+/* ICON */
+.footer-contact-item i {
+    color: var(--gold);
+    font-size: 0.95rem;
+    margin-top: 5px;
+    flex-shrink: 0;
+}
+
+/* TEXT */
+.footer-contact-item span {
+    font-size: 0.95rem;
+    color: rgba(255, 245, 230, 0.6);
+    line-height: 1.75;
+}
+
+.footer-contact-item strong {
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+
+/* OPTIONAL DIVIDER (looks premium) */
+.footer-contact-item {
+    padding-right: 25px;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.footer-contact-item:last-child {
+    border-right: none;
+}
+
+/* FOOTER BOTTOM */
+.footer-bottom {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 22px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.footer-bottom p {
+    font-size: 0.8rem;
+    color: rgba(255, 245, 230, 0.35);
+}
+
+.footer-bottom a {
+    color: var(--orange);
+    transition: var(--transition);
+}
+
+.footer-bottom a:hover {
+    color: var(--gold);
+}
+
+/* ==============================
+   RESPONSIVE
+================================ */
+
+/* Tablet */
+@media (max-width: 900px) {
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .footer-col {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+    }
+
+    .footer-contact-item {
+        border-right: none;
+        padding-right: 0;
+    }
+}
+
+/* Mobile */
+@media (max-width: 560px) {
+    footer {
+        padding: 50px 20px 0;
+    }
+
+    .footer-col {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .footer-contact-item span {
+        font-size: 0.9rem;
+    }
+}
+
+        /* ==============================
+       MODALS
+    ================================ */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 8, 6, 0.9);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.35s ease, visibility 0.35s ease;
+        }
+
+        .modal-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-box {
+            background: var(--charcoal);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 6px;
+            padding: 40px;
+            max-width: 520px;
+            width: 100%;
+            position: relative;
+            transform: scale(0.92) translateY(20px);
+            transition: transform 0.35s ease;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+        }
+
+        .modal-overlay.open .modal-box {
+            transform: scale(1) translateY(0);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 18px;
+            background: none;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 1.5rem;
+            line-height: 1;
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            color: var(--orange);
+        }
+
+        .modal-box h2 {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--orange);
+            margin-bottom: 8px;
+        }
+
+        .modal-box .modal-sub {
+            font-family: var(--font-accent);
+            font-style: italic;
+            color: rgba(255, 245, 230, 0.5);
+            font-size: 0.9rem;
+            margin-bottom: 30px;
+        }
+
+        .modal-branches {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .modal-branch-btn {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: 4px;
+            padding: 16px 20px;
+            transition: var(--transition);
+            cursor: pointer;
+            text-align: left;
+            text-decoration: none;
+        }
+
+        .modal-branch-btn:hover {
+            background: rgba(232, 82, 10, 0.1);
+            border-color: var(--orange);
+            transform: translateX(4px);
+        }
+
+        .modal-branch-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--orange), var(--orange-deep));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .modal-branch-info strong {
+            display: block;
+            font-family: var(--font-display);
+            font-size: 0.85rem;
+            letter-spacing: 0.08em;
+            color: var(--cream);
+            margin-bottom: 3px;
+        }
+
+        .modal-branch-info span {
+            font-size: 0.78rem;
+            color: rgba(255, 245, 230, 0.45);
+        }
+
+        .modal-branch-arrow {
+            margin-left: auto;
+            color: var(--gold);
+            font-size: 0.8rem;
+        }
+
+        /* ==============================
+       DECORATIVE MANDALA BG PATTERN
+    ================================ */
+        .mandala-bg {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(107, 63, 160, 0.04) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        /* ==============================
+       BACK TO TOP
+    ================================ */
+        .back-to-top {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            width: 44px;
+            height: 44px;
+            background: var(--orange);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            z-index: 900;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            box-shadow: 0 6px 20px rgba(232, 82, 10, 0.4);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-4px);
+            background: var(--orange-deep);
+        }
+
+        /* ==============================
+       UTILITIES
+    ================================ */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .text-gold {
+            color: var(--gold);
+        }
+
+        .text-orange {
+            color: var(--orange);
+        }
+
+        .text-teal {
+            color: var(--teal-light);
+        }
+
+        /* SCROLLBAR */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--black);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--orange);
+            border-radius: 3px;
+        }
+
+        /* ==============================
+       RESPONSIVE ADJUSTMENTS
+    ================================ */
+        @media (max-width: 1200px) {
+            .nav-links {
+                gap: 2px;
+            }
+
+            .nav-links a {
+                font-size: 0.6rem;
+                padding: 6px 7px;
+            }
+        }
+
+        @media (max-width: 960px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links,
+            .nav-right {
+                display: none;
+            }
+
+            .nav-container {
+                justify-content: space-between;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            #about,
+            #locations,
+            #reservation,
+            #gift-cards,
+            #gallery {
+                padding: 70px 18px;
+            }
+
+            .footer-grid {
+                padding-bottom: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- =============== NAVBAR =============== -->
+    <header id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="nav-logo">
+                <img src="./images/logo.png" alt="Bollywood Stars Logo">
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#locations">Our Locations</a></li>
+                <li><a href="#reservation">Reservation</a></li>
+                <li><a href="#gift-cards">Gift Cards</a></li>
+                <li><a href="#footer">Contact Us</a></li>
+            </ul>
+            <div class="nav-right">
+                <button class="btn-order-nav" onclick="openModal('orderModal')">
+                    Order Online
+                </button>
+            </div>
+            <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile full-width Order Online bar (shown below logo on mobile) -->
+    <div class="mobile-order-bar" id="mobileOrderBar">
+        <button onclick="openModal('orderModal')">
+            Order Online
+        </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#home" onclick="closeMenu()">Home</a>
+        <a href="#about" onclick="closeMenu()">About Us</a>
+        <a href="#locations" onclick="closeMenu()">Locations</a>
+        <a href="#reservation" onclick="closeMenu()">Reservation</a>
+        <a href="#gift-cards" onclick="closeMenu()">Gift Cards</a>
+        <a href="#footer" onclick="closeMenu()">Contact</a>
+        <button class="mobile-order-btn" onclick="openModal('orderModal'); closeMenu();">
+            Order Online
+        </button>
+    </div>
+
+    <!-- =============== HERO SECTION =============== -->
+    <!-- =============== HERO SECTION =============== -->
+    <section id="home">
+        <div class="slider-container" style="position:relative;height:100%;overflow:hidden;">
+
+            <!-- SLIDER TRACK (FIX) -->
+            <div class="slider-track" id="sliderTrack">
+
+                <div class="slide active" id="slide-0">
+                    <div class="slide-bg" style="background-image:url('./images/');"></div>
+                    <div class="slide-overlay"></div>
+                </div>
+
+                <div class="slide" id="slide-1">
+                    <div class="slide-bg" style="background-image:url('./images/');"></div>
+                    <div class="slide-overlay"></div>
+                </div>
+
+                <div class="slide" id="slide-2">
+                    <div class="slide-bg" style="background-image:url('./images/');"></div>
+                    <div class="slide-overlay"></div>
+                </div>
+
+                <div class="slide" id="slide-3">
+                    <div class="slide-bg" style="background-image:url('./images/');"></div>
+                    <div class="slide-overlay"></div>
+                </div>
+
+            </div>
+
+            <!-- Arrows -->
+            <button class="slider-arrow prev" onclick="changeSlide(-1)">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="slider-arrow next" onclick="changeSlide(1)">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+
+            <!-- Dots -->
+            <div class="slider-dots">
+                <div class="slider-dot active" onclick="goToSlide(0)"></div>
+                <div class="slider-dot" onclick="goToSlide(1)"></div>
+                <div class="slider-dot" onclick="goToSlide(2)"></div>
+                <div class="slider-dot" onclick="goToSlide(3)"></div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- =============== ABOUT SECTION =============== -->
+    <section id="about">
+        <div class="mandala-bg" style="top:-100px;right:-100px;"></div>
+        <div class="section-title reveal">
+            <h2>About Bollywood Stars</h2>
+            <div class="ornament"><span class="ornament-sym">✦ ✦ ✦</span></div>
+        </div>
+        <div class="about-grid">
+            <div class="about-text reveal reveal-delay-1">
+                <p>
+                    <strong>Bollywood</strong> — the word that evokes glitter, drama, and the beating heart of Indian
+                    culture — is the informal name for Mumbai's world-famous Hindi film industry. A blend of
+                    Bombay (Mumbai's former name) and Hollywood, Bollywood is where
+                    stories come alive with colour, passion, and soul. At Bollywood Stars, we bring that same magic to
+                    every plate.
+                </p>
+                <p>
+                    We first opened our doors in 1999 in Whanganui, New Zealand, driven by a single
+                    mission: to share the authentic, aromatic flavours of India with New Zealanders. Over two decades
+                    later, that dream has grown into three celebrated restaurants across the North Island — in
+                    <strong>Gisborne, Napier, and Hastings</strong>.
+                </p>
+                <div class="about-badge reveal reveal-delay-2">
+                    <i class="fas fa-fire"></i>
+                    <span>Real Tandoor Clay Oven · Fully Licensed · B.Y.O</span>
+                </div>
+            </div>
+            <div class="about-img-wrap reveal reveal-delay-2">
+                <div class="about-img-frame"></div>
+                <img src="https://images.unsplash.com/photo-1555244162-803834f70033?w=700&q=85&fit=crop"
+                    alt="Bollywood Stars Tandoor Cuisine" loading="lazy">
+            </div>
+        </div>
+    </section>
+
+    <!-- =============== LOCATIONS SECTION =============== -->
+    <section id="locations">
+        <div class="section-title reveal">
+            <h2>Our Locations</h2>
+            <div class="ornament"><span class="ornament-sym">✦ ✦ ✦</span></div>
+        </div>
+        <div class="locations-grid">
+
+            <!-- GISBORNE -->
+            <div class="location-card reveal" onclick="toggleCard(this)">
+                <div class="loc-card-bg" style="background-image:url('./images/gisborne.jpg');">
+                </div>
+                <div class="loc-card-overlay"></div>
+                <div class="loc-card-content">
+                    <h3>Bollywood Gisborne</h3>
+                    <p>The perfect place to dine for delicious Indian curries and authentic Tandoori dishes, where every
+                        meal is a feast for the senses.</p>
+                    <div class="loc-details">
+                        <div class="loc-info-row">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>355 Gladstone Road, Gisborne 4010, New Zealand</span>
+                        </div>
+                        <div class="loc-info-row">
+                            <i class="fas fa-phone"></i>
+                            <span>06-863 2954</span>
+                        </div>
+                        <div class="loc-info-row">
+                            <i class="fas fa-clock"></i>
+                            <span>Monday to Sunday &nbsp;|&nbsp; 10:00 AM – 11:00 PM</span>
+                        </div>
+                    </div>
+                    <div class="loc-card-btns">
+                        <a href="https://www.ordermeal.co.nz/bollywood-stars-gisborne/" target="_blank"
+                            class="btn-loc-order"
+                            style="font-family:var(--font-display);font-size:0.62rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;padding:10px 18px;border-radius:3px;">Order
+                            Online</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NAPIER -->
+            <div class="location-card reveal reveal-delay-1" onclick="toggleCard(this)">
+                <div class="loc-card-bg" style="background-image:url('./images/napier.jpg');">
+                </div>
+                <div class="loc-card-overlay"></div>
+                <div class="loc-card-content">
+                    <h3>Bollywood Napier</h3>
+                    <p>A humble tribute to Indian-style food and spices — a significant and sacred part of life,
+                        culture, and history in India.</p>
+                    <div class="loc-details">
+                        <div class="loc-info-row">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>4 Thackeray Street, Opp. McDonald's, Napier 4110, New Zealand</span>
+                        </div>
+                        <div class="loc-info-row">
+                            <i class="fas fa-phone"></i>
+                            <span>06-835 5060</span>
+                        </div>
+                        <div class="loc-info-row">
+                            <i class="fas fa-clock"></i>
+                            <span>Mon–Sat: 11:00 AM – 10:00 PM &nbsp;|&nbsp; Sun: 12:00 PM – 9:00 PM</span>
+                        </div>
+                    </div>
+                    <div class="loc-card-btns">
+                        <a href="https://www.ordermeal.co.nz/bollywood-napier/" target="_blank" class="btn-loc-order"
+                            style="font-family:var(--font-display);font-size:0.62rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;padding:10px 18px;border-radius:3px;">Order
+                            Online</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HASTINGS -->
+            <div class="location-card reveal reveal-delay-2" onclick="toggleCard(this)">
+                <div class="loc-card-bg" style="background-image:url('./images/hasting-2.jpg');">
+                </div>
+                <div class="loc-card-overlay"></div>
+                <div class="loc-card-content">
+                    <h3>Bollywood Hastings</h3>
+                    <p>Warm welcome and exceptional service in a sultry, intimate setting — the finest Tandoori cuisine
+                        at the heart of Hastings.</p>
+                    <div class="loc-details">
+                        <div class="loc-info-row">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>102 Heretaunga Street East, Opposite Info Centre, Hastings 4122, New Zealand</span>
+                        </div>
+                        <div class="loc-info-row">
+                            <i class="fas fa-phone"></i>
+                            <span>06-876 8196</span>
+                        </div>
+                        <div class="loc-info-row">
+                            <i class="fas fa-clock"></i>
+                            <span>Monday to Saturday &nbsp;|&nbsp; 10:00 AM – 10:00 PM</span>
+                        </div>
+                    </div>
+                    <div class="loc-card-btns">
+                        <a href="https://www.ordermeal.co.nz/bollywood-stars-indian-tandoori-restaurant/"
+                            target="_blank" class="btn-loc-order"
+                            style="font-family:var(--font-display);font-size:0.62rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;padding:10px 18px;border-radius:3px;">Order
+                            Online</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =============== RESERVATION SECTION =============== -->
+    <section id="reservation">
+        <div class="section-title reveal">
+            <h2>Book a Table</h2>
+            <div class="ornament"><span class="ornament-sym">✦ ✦ ✦</span></div>
+        </div>
+        <div class="reservation-wrap reveal">
+            <div class="reservation-iframe-wrap">
+                <iframe src="https://www.ordermeal.co.nz/book/feast-india-restaurant-and-takeaway-onerahi/"
+                    scrolling="no" id="restaurantBooking" name="restaurantBooking" width="100%" height="720"
+                    frameborder="0" style="overflow: hidden; height: 450px;">
+                </iframe>
+            </div>
+        </div>
+        <script src="https://static.omcs.ordermeal.co/js/iframeResizer.min.js"></script>
+        <script>iFrameResize({ log: false, checkOrigin: false }, '#restaurantBooking');</script>
+    </section>
+
+    <!-- =============== GIFT CARDS SECTION =============== -->
+    <section id="gift-cards">
+        <div class="section-title reveal">
+            <h2>Gift Cards</h2>
+            <div class="ornament"><span class="ornament-sym">✦ ✦ ✦</span></div>
+        </div>
+        <div class="gift-inner">
+            <div class="gift-card-visual reveal">
+                <div class="gift-card-mockup">
+                    <div class="gc-logo">
+                        <img src="./images/logo.png" alt="Bollywood Stars">
+                    </div>
+                    <div class="gc-chip"></div>
+                    <div class="gc-number">•••• •••• •••• ✦✦✦✦</div>
+                    <div class="gc-footer">
+                        <div>
+                            <span>GIFT CARD</span><br>
+                            <span style="font-size:0.75rem;color:rgba(212,175,55,0.9);">Bollywood Stars</span>
+                        </div>
+                        <div class="gc-stars">★★★★★</div>
+                    </div>
+                </div>
+            </div>
+            <h3 class="gift-title reveal">Treat Your Loved Ones</h3>
+            <p class="gift-desc reveal">Give the gift of authentic flavour — the perfect present for food lovers,
+                celebrations, and special occasions.</p>
+            <p class="gift-note reveal">Gift Cards valid for online orders and one-time use only</p>
+            <div class="reveal">
+                <button class="btn-gift" onclick="openModal('giftModal')">
+                    <i class="fas fa-gift" style="margin-right:10px;"></i>BUY NOW
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- =============== MAP SECTION =============== -->
+    <div id="map-section">
+        <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3185.3!2d178.0179!3d-38.6617!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6d65b4b6e3a78d47%3A0xf00ef62249d58a0!2s355+Gladstone+Road%2C+Gisborne!5e0!3m2!1sen!2snz!4v1620000000000"
+            allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+    </div>
+
+    <!-- =============== FOOTER =============== -->
+    <footer id="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <img src="./images/logo.png" alt="Bollywood Stars" class="footer-logo">
+                <p>Authentic Tandoori Indian Cuisine since 1999. Three restaurants across New Zealand's North Island —
+                    Gisborne, Napier & Hastings.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <div class="footer-contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span><strong style="color:var(--orange);font-size:0.8rem;">Gisborne</strong><br>355 Gladstone Rd,
+                        4010<br>Ph: 06-863 2954</span>
+                </div>
+                <div class="footer-contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span><strong style="color:var(--orange);font-size:0.8rem;">Napier</strong><br>4 Thackeray St,
+                        4110<br>Ph: 06-835 5060</span>
+                </div>
+                <div class="footer-contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span><strong style="color:var(--orange);font-size:0.8rem;">Hastings</strong><br>102 Heretaunga St
+                        E, 4122<br>Ph: 06-876 8196</span>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>©
+                <script>document.write(new Date().getFullYear());</script> All Rights Reserved. Bollywood Stars.
+            </p>
+            <p>Website designed by <a href="https://www.ordermeal.co.nz" target="_blank">Order Meal</a></p>
+        </div>
+    </footer>
+
+    <!-- Back to top -->
+    <a href="#home" class="back-to-top" id="backToTop"><i class="fas fa-chevron-up"></i></a>
+
+    <!-- =============== MODALS =============== -->
+
+    <!-- Order Online Modal -->
+    <div class="modal-overlay" id="orderModal" onclick="handleModalClick(event,'orderModal')">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeModal('orderModal')">&times;</button>
+            <h2>Order Online</h2>
+            <p class="modal-sub">Select your nearest Bollywood Stars restaurant</p>
+            <div class="modal-branches">
+                <a href="https://www.ordermeal.co.nz/bollywood-stars-gisborne/" target="_blank"
+                    class="modal-branch-btn">
+                    <div class="modal-branch-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <div class="modal-branch-info">
+                        <strong>Bollywood Gisborne</strong>
+                        <span>355 Gladstone Road, Gisborne 4010</span>
+                    </div>
+                    <i class="fas fa-arrow-right modal-branch-arrow"></i>
+                </a>
+                <a href="https://www.ordermeal.co.nz/bollywood-napier/" target="_blank" class="modal-branch-btn">
+                    <div class="modal-branch-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <div class="modal-branch-info">
+                        <strong>Bollywood Napier</strong>
+                        <span>4 Thackeray Street, Napier 4110</span>
+                    </div>
+                    <i class="fas fa-arrow-right modal-branch-arrow"></i>
+                </a>
+                <a href="https://www.ordermeal.co.nz/bollywood-stars-indian-tandoori-restaurant/" target="_blank"
+                    class="modal-branch-btn">
+                    <div class="modal-branch-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <div class="modal-branch-info">
+                        <strong>Bollywood Hastings</strong>
+                        <span>102 Heretaunga Street East, Hastings 4122</span>
+                    </div>
+                    <i class="fas fa-arrow-right modal-branch-arrow"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gift Card Modal -->
+    <div class="modal-overlay" id="giftModal" onclick="handleModalClick(event,'giftModal')">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeModal('giftModal')">&times;</button>
+            <h2>Buy Gift Cards</h2>
+            <p class="modal-sub">Choose your branch to purchase a gift card</p>
+            <div class="modal-branches">
+                <a href="https://www.ordermeal.co.nz/gift-cards/bollywood-stars-gisborne/" target="_blank"
+                    class="modal-branch-btn">
+                    <div class="modal-branch-icon"
+                        style="background:linear-gradient(135deg,var(--gold),var(--gold-dark));"><i
+                            class="fas fa-gift"></i></div>
+                    <div class="modal-branch-info">
+                        <strong>Bollywood Gisborne</strong>
+                        <span>355 Gladstone Road, Gisborne 4010</span>
+                    </div>
+                    <i class="fas fa-arrow-right modal-branch-arrow"></i>
+                </a>
+                <a href="https://www.ordermeal.co.nz/gift-cards/bollywood-napier/" target="_blank"
+                    class="modal-branch-btn">
+                    <div class="modal-branch-icon"
+                        style="background:linear-gradient(135deg,var(--gold),var(--gold-dark));"><i
+                            class="fas fa-gift"></i></div>
+                    <div class="modal-branch-info">
+                        <strong>Bollywood Napier</strong>
+                        <span>4 Thackeray Street, Napier 4110</span>
+                    </div>
+                    <i class="fas fa-arrow-right modal-branch-arrow"></i>
+                </a>
+                <a href="https://www.ordermeal.co.nz/gift-cards/bollywood-stars-hastings/" target="_blank"
+                    class="modal-branch-btn">
+                    <div class="modal-branch-icon"
+                        style="background:linear-gradient(135deg,var(--gold),var(--gold-dark));"><i
+                            class="fas fa-gift"></i></div>
+                    <div class="modal-branch-info">
+                        <strong>Bollywood Hastings</strong>
+                        <span>102 Heretaunga Street East, Hastings 4122</span>
+                    </div>
+                    <i class="fas fa-arrow-right modal-branch-arrow"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- =============== JAVASCRIPT =============== -->
+    <script>
+        // ---- PRELOADER ----
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('preloader').classList.add('hidden');
+            }, 2400);
+        });
+
+        // ---- SLIDER ----
+        let currentSlide = 0;
+        const totalSlides = 4;
+        let sliderInterval;
+
+        const sliderTrack = document.getElementById('sliderTrack');
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.slider-dot');
+
+        function goToSlide(index) {
+            currentSlide = (index + totalSlides) % totalSlides;
+
+            sliderTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
+
+            slides.forEach(s => s.classList.remove('active'));
+            dots.forEach(d => d.classList.remove('active'));
+
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+        }
+
+        function changeSlide(dir) {
+            resetSliderInterval();
+            goToSlide(currentSlide + dir);
+        }
+
+        function resetSliderInterval() {
+            clearInterval(sliderInterval);
+            sliderInterval = setInterval(() => {
+                goToSlide(currentSlide + 1);
+            }, 5500);
+        }
+
+        resetSliderInterval();
+
+        // ---- NAVBAR SCROLL ----
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 60);
+            document.getElementById('backToTop').classList.toggle('visible', window.scrollY > 400);
+        });
+
+        // ---- ACTIVE NAV LINK ----
+        const sections = document.querySelectorAll('section[id], footer[id]');
+        const navLinks = document.querySelectorAll('.nav-links a');
+        function updateActiveLink() {
+            let current = '';
+            sections.forEach(s => {
+                if (window.scrollY >= s.offsetTop - 200) current = s.getAttribute('id');
+            });
+            navLinks.forEach(a => {
+                a.classList.remove('active');
+                if (a.getAttribute('href') === '#' + current) a.classList.add('active');
+            });
+        }
+        window.addEventListener('scroll', updateActiveLink, { passive: true });
+
+        // ---- HAMBURGER MENU ----
+        function toggleMenu() {
+            document.getElementById('hamburger').classList.toggle('open');
+            document.getElementById('mobileMenu').classList.toggle('open');
+            document.body.style.overflow = document.getElementById('mobileMenu').classList.contains('open') ? 'hidden' : '';
+        }
+        function closeMenu() {
+            document.getElementById('hamburger').classList.remove('open');
+            document.getElementById('mobileMenu').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        // ---- LOCATION CARD TOGGLE ----
+        function toggleCard(card) {
+            card.classList.toggle('expanded');
+        }
+
+        // ---- MODALS ----
+        function openModal(id) {
+            document.getElementById(id).classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('open');
+            document.body.style.overflow = '';
+        }
+        function handleModalClick(e, id) {
+            if (e.target === document.getElementById(id)) closeModal(id);
+        }
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal-overlay.open').forEach(m => {
+                    m.classList.remove('open');
+                    document.body.style.overflow = '';
+                });
+                closeMenu();
+            }
+        });
+
+        // ---- SCROLL REVEAL ----
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,2330 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PB10 Yum Town – Ōtāhuhu, Auckland NZ</title>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='%23FF9500'/><text y='.88em' font-size='68' x='50' text-anchor='middle' font-family='Georgia,serif' fill='%23000' font-weight='900'>Y</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;900&family=Barlow+Condensed:wght@400;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* ══════════════════════ VARIABLES ══════════════════════ */
+        :root {
+            --or: #FF9500;
+            --ye: #FFD000;
+            --or2: #FF6B00;
+            --glow: rgba(255, 149, 0, .35);
+            --glow2: rgba(255, 208, 0, .18);
+            --b0: #000000;
+            --b1: #080808;
+            --b2: #0f0f0f;
+            --b3: #161616;
+            --b4: #1e1e1e;
+            --b5: #252525;
+            --w: #ffffff;
+            --w80: rgba(255, 255, 255, .80);
+            --w55: rgba(255, 255, 255, .55);
+            --w30: rgba(255, 255, 255, .30);
+            --w12: rgba(255, 255, 255, .12);
+            --w06: rgba(255, 255, 255, .06);
+            --w03: rgba(255, 255, 255, .03);
+            --ease: cubic-bezier(.25, .46, .45, .94);
+            --bns: cubic-bezier(.34, 1.56, .64, 1);
+        }
+
+        /* ══════════════════════ RESET ══════════════════════ */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+html, body {
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--b0);
+            color: var(--w);
+            overflow-x: hidden;
+            cursor: none
+        }
+
+        img {
+            display: block;
+            max-width: 100%
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit
+        }
+
+        /* ══════════════════════ CURSOR ══════════════════════ */
+        .cur-dot {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--or);
+            pointer-events: none;
+            z-index: 99999;
+            transform: translate(-50%, -50%);
+            transition: transform .12s var(--ease), background .2s
+        }
+
+        .cur-ring {
+            position: fixed;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1.5px solid var(--or);
+            pointer-events: none;
+            z-index: 99998;
+            transform: translate(-50%, -50%);
+            transition: transform .38s var(--ease);
+            opacity: .5
+        }
+
+        .cur-dot.xl {
+            transform: translate(-50%, -50%) scale(3.2);
+            background: var(--ye)
+        }
+
+        .cur-ring.xl {
+            transform: translate(-50%, -50%) scale(1.8);
+            opacity: .14
+        }
+
+        /* ══════════════════════ PRELOADER ══════════════════════ */
+        #pre {
+            position: fixed;
+            inset: 0;
+            z-index: 99990;
+            background: var(--b0);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity .7s, visibility .7s
+        }
+
+        #pre.out {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none
+        }
+
+        .pre-spin {
+            width: 92px;
+            height: 92px;
+            position: relative;
+            margin-bottom: 32px
+        }
+
+        .pre-spin::before,
+        .pre-spin::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 2px solid transparent
+        }
+
+        .pre-spin::before {
+            border-top-color: var(--or);
+            border-right-color: var(--ye);
+            animation: spin 1s linear infinite;
+            box-shadow: 0 0 28px var(--glow)
+        }
+
+        .pre-spin::after {
+            inset: 14px;
+            border-bottom-color: var(--or2);
+            animation: spin .65s linear infinite reverse
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg)
+            }
+        }
+
+        .pre-logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 3.4rem;
+            letter-spacing: 12px;
+            background: linear-gradient(90deg, var(--or), var(--ye));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+            animation: fu .55s .1s both
+        }
+
+        .pre-loc {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 600;
+            font-size: .68rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--w55);
+            margin-top: 6px;
+            animation: fu .55s .25s both
+        }
+
+        .pre-bar {
+            width: 200px;
+            height: 2px;
+            background: var(--w06);
+            border-radius: 2px;
+            overflow: hidden;
+            margin-top: 30px;
+            animation: fu .55s .4s both
+        }
+
+        .pre-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--or2), var(--or), var(--ye));
+            width: 0;
+            animation: pb 2s .5s ease forwards
+        }
+
+        @keyframes pb {
+            to {
+                width: 100%
+            }
+        }
+
+        @keyframes fu {
+            from {
+                opacity: 0;
+                transform: translateY(14px)
+            }
+
+            to {
+                opacity: 1;
+                transform: none
+            }
+        }
+
+        /* ══════════════════════ HEADER ══════════════════════ */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            height: 100px;
+            background: rgba(0, 0, 0, .9);
+            border-bottom: 1px solid rgba(255, 149, 0, .1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            transition: height .4s var(--ease), border-color .4s, background .4s
+        }
+
+        header.sc {
+            height: 72px;
+            background: rgba(0, 0, 0, .98);
+            border-bottom-color: rgba(255, 149, 0, .32)
+        }
+
+        nav {
+            max-width: 1440px;
+            margin: 0 auto;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 48px
+        }
+
+        .logo {
+            display: flex;
+            flex-direction: column;
+            gap: 2px
+        }
+
+        .logo-top {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.1rem;
+            letter-spacing: 4px;
+            background: linear-gradient(90deg, var(--or), var(--ye));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+            filter: drop-shadow(0 0 14px var(--glow));
+            transition: filter .3s
+        }
+
+        .logo:hover .logo-top {
+            filter: drop-shadow(0 0 28px var(--glow))
+        }
+
+        .logo-sub {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 700;
+            font-size: .6rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--w30)
+        }
+
+        .nav-ul {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            list-style: none
+        }
+
+        .nav-ul a {
+            font-family: 'Inter', sans-serif;
+            font-size: .72rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--w80);
+            position: relative;
+            transition: color .25s
+        }
+
+        .nav-ul a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1.5px;
+            background: linear-gradient(90deg, var(--or), var(--ye));
+            transition: width .3s var(--ease)
+        }
+
+        .nav-ul a:hover {
+            color: var(--or)
+        }
+
+        .nav-ul a:hover::after {
+            width: 100%
+        }
+
+        .nav-ob {
+            background: linear-gradient(90deg, var(--or2), var(--or), var(--ye));
+            background-size: 200%;
+            color: var(--b0) !important;
+            font-weight: 700 !important;
+            padding: 10px 22px;
+            border-radius: 4px;
+            font-size: .7rem !important;
+            letter-spacing: 2px;
+            box-shadow: 0 0 24px var(--glow);
+            transition: background-position .4s, box-shadow .3s, transform .25s !important
+        }
+
+        .nav-ob::after {
+            display: none !important
+        }
+
+        .nav-ob:hover {
+            background-position: right;
+            box-shadow: 0 0 44px var(--glow);
+            transform: translateY(-2px);
+            color: var(--b0) !important
+        }
+
+        /* Hamburger */
+        .hbg {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 6px;
+            z-index: 1010
+        }
+
+        .hbg span {
+            display: block;
+            height: 2px;
+            background: var(--or);
+            border-radius: 2px;
+            transition: transform .35s var(--ease), opacity .3s, width .3s
+        }
+
+        .hbg span:nth-child(1) {
+            width: 26px
+        }
+
+        .hbg span:nth-child(2) {
+            width: 19px
+        }
+
+        .hbg span:nth-child(3) {
+            width: 26px
+        }
+
+        .hbg.op span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+            width: 26px
+        }
+
+        .hbg.op span:nth-child(2) {
+            opacity: 0;
+            width: 0
+        }
+
+        .hbg.op span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+            width: 26px
+        }
+
+        /* ══════════════════════ DRAWER ══════════════════════ */
+        .d-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .75);
+            z-index: 990;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .4s;
+            backdrop-filter: blur(4px)
+        }
+
+        .d-overlay.op {
+            opacity: 1;
+            pointer-events: all
+        }
+
+        .drawer {
+            position: fixed;
+            top: 0;
+            right: -340px;
+            width: 310px;
+            height: 100%;
+            background: var(--b1);
+            z-index: 995;
+            border-left: 1px solid rgba(255, 149, 0, .14);
+            transition: right .45s cubic-bezier(.77, 0, .175, 1);
+            display: flex;
+            flex-direction: column;
+            padding: 108px 34px 40px
+        }
+
+        .drawer.op {
+            right: 0
+        }
+
+        .d-ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column
+        }
+
+        .d-ul li a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--w80);
+            padding: 14px 0;
+            border-bottom: 1px solid var(--w03);
+            transition: color .25s, padding-left .3s var(--ease)
+        }
+
+        .d-ul li a:hover {
+            color: var(--or);
+            padding-left: 10px
+        }
+
+        .d-ul li a .di {
+            font-size: 1.1rem
+        }
+
+        .d-ob {
+            display: block;
+            margin-top: 30px;
+            background: linear-gradient(90deg, var(--or2), var(--or), var(--ye));
+            color: var(--b0);
+            text-align: center;
+            padding: 15px;
+            border-radius: 4px;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 800;
+            font-size: .9rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            box-shadow: 0 0 28px var(--glow);
+            transition: box-shadow .3s, transform .25s
+        }
+
+        .d-ob:hover {
+            box-shadow: 0 0 50px var(--glow);
+            transform: translateY(-2px)
+        }
+
+        /* ══════════════════════ MOBILE ORDER STRIP ══════════════════════ */
+        .mob-strip {
+            display: none;
+            position: fixed;
+            top: 100px;
+            left: 0;
+            right: 0;
+            z-index: 999;
+            background: linear-gradient(90deg, var(--or2), var(--or), var(--ye));
+            color: var(--b0);
+            text-align: center;
+            padding: 11px 16px;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 800;
+            font-size: 20px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            box-shadow: 0 4px 22px var(--glow);
+            transition: top .4s
+        }
+
+        header.sc~.mob-strip {
+            top: 72px;
+        }
+
+       /* HERO SECTION */
+#hero {
+    position: relative;
+    width: 100%;
+    height: 500px;
+    overflow: hidden;
+    margin-top: 100px; /* space below fixed navbar */
+}
+
+/* Slides */
+.slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out;
+}
+
+.slide.active {
+    opacity: 1;
+}
+
+/* Images */
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Arrows */
+.arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 2px solid var(--or);
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+    z-index: 10;
+    transition: 0.3s;
+}
+
+.arrow:hover {
+    background: var(--ye);
+}
+
+.prev {
+    left: 25px;
+    color: var(--or2);
+}
+
+.next {
+    right: 25px;
+        color: var(--or2);
+
+}
+
+/* Dots */
+.dots {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    background: rgba(255,255,255,0.5);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.dot.active {
+    background: var(--or2);
+}
+        /* ══════════════════════ SECTION COMMONS ══════════════════════ */
+        .sp {
+            padding: 118px 48px
+        }
+
+        .cn {
+            max-width: 1150px;
+            margin: 0 auto
+        }
+
+        .stag {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: .63rem;
+            font-weight: 700;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--or);
+            margin-bottom: 14px
+        }
+
+        .stag::before {
+            content: '';
+            width: 24px;
+            height: 1.5px;
+            background: linear-gradient(90deg, var(--or), var(--ye));
+            display: inline-block
+        }
+
+        .stit {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(2.8rem, 5vw, 4.8rem);
+            line-height: .95;
+            color: var(--w);
+            margin-bottom: 20px
+        }
+
+        .stit em {
+            background: linear-gradient(90deg, var(--or), var(--ye));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-style: normal
+        }
+
+        .sline {
+            width: 46px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--or), var(--ye));
+            border-radius: 2px;
+            margin-bottom: 28px
+        }
+
+        /* Reveal */
+        .rv,
+        .rv-l,
+        .rv-r {
+            opacity: 0;
+            transition: opacity .85s var(--ease), transform .85s var(--ease)
+        }
+
+        .rv {
+            transform: translateY(40px)
+        }
+
+        .rv-l {
+            transform: translateX(-40px)
+        }
+
+        .rv-r {
+            transform: translateX(40px)
+        }
+
+        .rv.in,
+        .rv-l.in,
+        .rv-r.in {
+            opacity: 1;
+            transform: none
+        }
+
+        /* ══════════════════════ ABOUT ══════════════════════ */
+        #about {
+            background: var(--b1)
+        }
+
+        .ab-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center
+        }
+
+        .ab-vis {
+            position: relative
+        }
+
+        .ab-frame {
+            position: relative;
+            border-radius: 6px;
+            overflow: hidden
+        }
+
+        .ab-frame::before {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            border-radius: 6px;
+            background: linear-gradient(135deg, var(--or), transparent 60%, var(--ye));
+            z-index: 0;
+            opacity: .28
+        }
+
+        .ab-img {
+            position: relative;
+            z-index: 1;
+            height: 480px;
+            background: var(--b3);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 9rem
+        }
+
+        .ab-badge {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            width: 108px;
+            height: 108px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--or2), var(--or), var(--ye));
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 38px var(--glow);
+            z-index: 2
+        }
+
+        .ab-badge b {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.2rem;
+            color: var(--b0);
+            line-height: 1
+        }
+
+        .ab-badge small {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: .52rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: rgba(0, 0, 0, .6);
+            text-align: center;
+            line-height: 1.2;
+            margin-top: 2px
+        }
+
+        .ab-vis::before {
+            content: '';
+            position: absolute;
+            top: -14px;
+            left: -14px;
+            width: 72px;
+            height: 72px;
+            border-top: 2px solid var(--or);
+            border-left: 2px solid var(--or);
+            opacity: .35;
+            border-radius: 2px;
+            z-index: 0
+        }
+
+        .ab-vis::after {
+            content: '';
+            position: absolute;
+            bottom: -14px;
+            right: -36px;
+            width: 56px;
+            height: 56px;
+            border-bottom: 2px solid var(--ye);
+            border-right: 2px solid var(--ye);
+            opacity: .28;
+            border-radius: 2px;
+            z-index: 0
+        }
+
+        .ab-txt p {
+            font-size: .96rem;
+            line-height: 1.85;
+            color: var(--w55);
+            margin-bottom: 16px
+        }
+
+        .ab-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-top: 36px
+        }
+
+        .st-box {
+            padding: 20px 16px;
+            background: var(--b3);
+            border: 1px solid rgba(255, 149, 0, .1);
+            border-radius: 6px;
+            text-align: center;
+            transition: border-color .3s, background .3s, transform .3s, box-shadow .3s
+        }
+
+        .st-box:hover {
+            border-color: var(--or);
+            background: rgba(255, 149, 0, .05);
+            transform: translateY(-5px);
+            box-shadow: 0 14px 36px rgba(255, 149, 0, .1)
+        }
+
+        .st-n {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.4rem;
+            line-height: 1;
+            background: linear-gradient(90deg, var(--or), var(--ye));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text
+        }
+
+        .st-l {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: .6rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--w30);
+            margin-top: 4px
+        }
+
+        /* ══════════════════════ MARQUEE ══════════════════════ */
+        .mq {
+            background: linear-gradient(90deg, var(--or2), var(--or), var(--ye), var(--or), var(--or2));
+            background-size: 300%;
+            animation: mqs 5s linear infinite;
+            padding: 13px 0;
+            overflow: hidden
+        }
+
+        @keyframes mqs {
+            to {
+                background-position: right
+            }
+        }
+
+        .mq-inner {
+            display: flex;
+            white-space: nowrap;
+            animation: mq-scroll 24s linear infinite
+        }
+
+        .mq-inner span {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.05rem;
+            letter-spacing: 4px;
+            color: var(--b0);
+            padding: 0 34px
+        }
+
+        @keyframes mq-scroll {
+            from {
+                transform: translateX(0)
+            }
+
+            to {
+                transform: translateX(-50%)
+            }
+        }
+
+        /* ══════════════════════ MENU ══════════════════════ */
+        #menu {
+            background: var(--b2)
+        }
+
+        .menu-hd {
+            text-align: center;
+            margin-bottom: 58px
+        }
+
+        .menu-hd .sline {
+            margin: 0 auto
+        }
+
+        .mc-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px
+        }
+
+        .mc {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            background: var(--b3);
+            border: 1px solid rgba(255, 149, 0, .09);
+            display: flex;
+            flex-direction: column;
+            transition: transform .45s var(--ease), box-shadow .45s, border-color .45s
+        }
+
+        .mc::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--or2), var(--or), var(--ye));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform .4s var(--ease)
+        }
+
+        .mc:hover {
+            transform: translateY(-12px);
+            border-color: rgba(255, 149, 0, .38);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, .65), 0 0 0 1px rgba(255, 149, 0, .18)
+        }
+
+        .mc:hover::after {
+            transform: scaleX(1)
+        }
+
+        .mc-img {
+            height: 238px;
+            overflow: hidden;
+            position: relative
+        }
+
+        .mc-bg {
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: transform .6s var(--ease)
+        }
+
+        .mc:hover .mc-bg {
+            transform: scale(1.08)
+        }
+
+        .mc-ov {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 30%, rgba(0, 0, 0, .85) 100%)
+        }
+
+        .mc-ico {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--or2), var(--ye));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            z-index: 2;
+            box-shadow: 0 4px 16px var(--glow)
+        }
+
+        .mc-body {
+            padding: 26px 24px;
+            flex: 1;
+            display: flex;
+            flex-direction: column
+        }
+
+        .mc-lbl {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: .56rem;
+            font-weight: 700;
+            letter-spacing: 3.5px;
+            text-transform: uppercase;
+            color: var(--or);
+            margin-bottom: 7px
+        }
+
+        .mc-tit {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.75rem;
+            color: var(--w);
+            line-height: 1.05;
+            margin-bottom: 12px
+        }
+
+        .mc-div {
+            width: 34px;
+            height: 1.5px;
+            background: linear-gradient(90deg, var(--or), var(--ye));
+            margin-bottom: 16px;
+            border-radius: 2px
+        }
+
+        .mc-list {
+            list-style: none;
+            margin-bottom: 22px;
+            flex: 1
+        }
+
+        .mc-list li {
+            font-size: .79rem;
+            color: var(--w55);
+            padding: 7px 0;
+            border-bottom: 1px solid var(--w03);
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            transition: color .25s
+        }
+
+        .mc-list li:hover {
+            color: var(--w80)
+        }
+
+        .mc-list li::before {
+            content: '';
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--or);
+            flex-shrink: 0
+        }
+
+        .mc-cta {
+            display: block;
+            background: linear-gradient(90deg, var(--or2), var(--or), var(--ye));
+            background-size: 200%;
+            color: var(--b0);
+            text-align: center;
+            padding: 12px;
+            border-radius: 4px;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 800;
+            font-size: .7rem;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            box-shadow: 0 4px 20px var(--glow);
+            transition: background-position .4s, box-shadow .3s, transform .25s;
+            margin-top: auto
+        }
+
+        .mc-cta:hover {
+            background-position: right;
+            box-shadow: 0 6px 32px var(--glow);
+            transform: translateY(-2px)
+        }
+
+
+        /* ══════════════════════ GALLERY ══════════════════════ */
+        #gallery {
+            background: var(--b2)
+        }
+
+        .gal-hd {
+            text-align: center;
+            margin-bottom: 54px
+        }
+
+        .gal-hd .sline {
+            margin: 0 auto
+        }
+
+        .gal-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: 280px 220px;
+            gap: 14px
+        }
+
+        .gi {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 1px solid rgba(255, 149, 0, .05);
+            transition: border-color .3s
+        }
+
+        .gi:nth-child(1) {
+            grid-column: span 2;
+            grid-row: span 2
+        }
+
+        .gi:nth-child(6) {
+            grid-column: span 2
+        }
+
+        .gi:hover {
+            border-color: rgba(255, 149, 0, .3)
+        }
+
+        .gi-bg {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform .65s var(--ease)
+        }
+
+        .gi-emoji {
+            font-size: 3.5rem;
+            pointer-events: none
+        }
+
+        .gi:nth-child(1) .gi-emoji {
+            font-size: 5.5rem
+        }
+
+        .gi:hover .gi-bg {
+            transform: scale(1.1)
+        }
+
+        .gi-ov {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 38%, rgba(0, 0, 0, .9) 100%);
+            opacity: 0;
+            transition: opacity .4s;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 18px
+        }
+
+        .gi:hover .gi-ov {
+            opacity: 1
+        }
+
+        .gi-lbl {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: .64rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--or)
+        }
+
+        .gi-tit {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.3rem;
+            color: var(--w);
+            margin-top: 2px
+        }
+
+        .gi::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 0 52px 52px 0;
+            border-color: transparent var(--or) transparent transparent;
+            opacity: 0;
+            z-index: 3;
+            transition: opacity .3s
+        }
+
+        .gi:hover::before {
+            opacity: .65
+        }
+
+        /* ══════════════════════ TESTIMONIALS ══════════════════════ */
+        #testi {
+            background: var(--b1);
+            position: relative
+        }
+
+        #testi::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--or), var(--ye), transparent)
+        }
+
+        .ts-hd {
+            text-align: center;
+            margin-bottom: 58px
+        }
+
+        .ts-hd .sline {
+            margin: 0 auto
+        }
+
+        .ts-wrap {
+            position: relative
+        }
+
+        .ts-track {
+            overflow: hidden
+        }
+
+        .ts-row {
+            display: flex;
+            gap: 22px;
+            transition: transform .65s var(--ease)
+        }
+
+        .ts-card {
+            flex: 0 0 calc(33.333% - 15px);
+            background: var(--b2);
+            border: 1px solid rgba(255, 149, 0, .09);
+            border-radius: 8px;
+            padding: 32px 26px;
+            position: relative;
+            overflow: hidden;
+            transition: border-color .3s, transform .3s, box-shadow .3s
+        }
+
+        .ts-card::before {
+            content: '\201C';
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 7rem;
+            position: absolute;
+            top: -14px;
+            right: 18px;
+            background: linear-gradient(180deg, var(--or), transparent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            opacity: .2;
+            line-height: 1;
+            pointer-events: none
+        }
+
+        .ts-card:hover {
+            border-color: rgba(255, 149, 0, .38);
+            box-shadow: 0 20px 52px rgba(0, 0, 0, .55)
+        }
+
+        .ts-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--or2), var(--or), var(--ye));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform .4s var(--ease)
+        }
+
+        .ts-card:hover::after {
+            transform: scaleX(1)
+        }
+
+        .ts-stars {
+            color: var(--or);
+            letter-spacing: 2px;
+            font-size: .88rem;
+            margin-bottom: 13px
+        }
+
+        .ts-txt {
+            font-size: .87rem;
+            color: var(--w55);
+            line-height: 1.8;
+            margin-bottom: 22px;
+            font-style: italic
+        }
+
+        .ts-auth {
+            display: flex;
+            align-items: center;
+            gap: 12px
+        }
+
+        .ts-av {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--or2), var(--ye));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.15rem;
+            color: var(--b0);
+            flex-shrink: 0
+        }
+
+        .ts-name {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 700;
+            font-size: .87rem;
+            letter-spacing: 1px;
+            color: var(--w)
+        }
+
+        .ts-meta {
+            font-size: .67rem;
+            color: var(--w30);
+            margin-top: 2px
+        }
+
+        .ts-nav {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            margin-top: 46px
+        }
+
+        .ts-btn {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: var(--b3);
+            border: 1.5px solid rgba(255, 149, 0, .2);
+            color: var(--or);
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background .3s, border-color .3s, transform .3s
+        }
+
+        .ts-btn:hover {
+            background: var(--or);
+            color: var(--b0);
+            border-color: var(--or);
+            transform: scale(1.1)
+        }
+
+        .ts-dots {
+            display: flex;
+            gap: 7px
+        }
+
+        .td {
+            width: 6px;
+            height: 6px;
+            border-radius: 3px;
+            border: none;
+            cursor: pointer;
+            background: var(--w30);
+            transition: background .3s, width .4s var(--bns)
+        }
+
+        .td.act {
+            background: var(--or);
+            width: 22px
+        }
+
+        /* ══════════════════════ MAP ══════════════════════ */
+        #map {
+            line-height: 0;
+            position: relative
+        }
+
+        #map::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--or), var(--ye), transparent);
+            z-index: 2
+        }
+
+        #map iframe {
+            display: block;
+            width: 100%;
+            height: 365px;
+            border: none;
+            filter: invert(.88) hue-rotate(180deg) saturate(.75) brightness(.88)
+        }
+
+        /* ══════════════════════ FOOTER ══════════════════════ */
+        footer {
+            background: var(--b0);
+            border-top: 1px solid rgba(255, 149, 0, .1);
+            padding: 72px 48px 30px
+        }
+
+        .ft-grid {
+            max-width: 1150px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.6fr 1fr 1fr 1fr;
+            gap: 52px;
+            margin-bottom: 52px
+        }
+
+        .ft-name {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.7rem;
+            letter-spacing: 5px;
+            background: linear-gradient(90deg, var(--or), var(--ye));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: .9;
+            margin-bottom: 5px
+        }
+
+        .ft-sub {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 700;
+            font-size: .6rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--w30);
+            margin-bottom: 18px
+        }
+
+        .ft-desc {
+            font-size: .86rem;
+            color: var(--w55);
+            line-height: 1.75;
+            margin-bottom: 24px
+        }
+
+        .ft-socs {
+            display: flex;
+            gap: 10px
+        }
+
+        .ft-soc {
+            width: 38px;
+            height: 38px;
+            border-radius: 6px;
+            background: var(--b3);
+            border: 1px solid rgba(255, 149, 0, .14);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: .78rem;
+            font-weight: 700;
+            font-family: 'Barlow Condensed', sans-serif;
+            color: var(--or);
+            transition: background .3s, border-color .3s, transform .3s, box-shadow .3s
+        }
+
+        .ft-soc:hover {
+            background: linear-gradient(135deg, var(--or2), var(--ye));
+            color: var(--b0);
+            border-color: transparent;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 22px var(--glow)
+        }
+
+        .ft-col h5 {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: .62rem;
+            font-weight: 700;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--or);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 149, 0, .1)
+        }
+
+        .ft-col ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px
+        }
+
+        .ft-col ul li a {
+            font-size: .84rem;
+            color: var(--w55);
+            transition: color .25s;
+            display: flex;
+            align-items: center;
+            gap: 6px
+        }
+
+        .ft-col ul li a:hover {
+            color: var(--or)
+        }
+
+        .ft-col address {
+            font-style: normal;
+            font-size: .84rem;
+            color: var(--w55);
+            line-height: 1.9
+        }
+
+        .ft-bot {
+            max-width: 1150px;
+            margin: 0 auto;
+            border-top: 1px solid var(--w06);
+            padding-top: 26px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px
+        }
+
+        .ft-copy {
+            font-size: .74rem;
+            color: var(--w30)
+        }
+
+        .ft-copy a {
+            color: var(--or);
+            transition: color .25s
+        }
+
+        .ft-copy a:hover {
+            color: var(--ye)
+        }
+
+        .ft-badge {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: .63rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--w30);
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        .ft-badge::before {
+            content: '';
+            width: 18px;
+            height: 1px;
+            background: linear-gradient(90deg, var(--or), var(--ye))
+        }
+
+        /* ══════════════════════ SCROLL TOP ══════════════════════ */
+        .stb {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 44px;
+            height: 44px;
+            border-radius: 6px;
+            background: linear-gradient(135deg, var(--or2), var(--or), var(--ye));
+            border: none;
+            color: var(--b0);
+            font-size: .95rem;
+            font-weight: 700;
+            cursor: pointer;
+            z-index: 990;
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity .4s, transform .4s, box-shadow .3s;
+            box-shadow: 0 6px 22px var(--glow);
+            display: flex;
+            align-items: center;
+            justify-content: center
+        }
+
+        .stb.sh {
+            opacity: 1;
+            transform: none
+        }
+
+        .stb:hover {
+            box-shadow: 0 10px 36px var(--glow);
+            transform: translateY(-3px)
+        }
+
+        /* ══════════════════════ PARTICLES ══════════════════════ */
+        .pt {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            animation: ptf linear infinite
+        }
+
+        @keyframes ptf {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0
+            }
+
+            8% {
+                opacity: var(--op)
+            }
+
+            92% {
+                opacity: calc(var(--op)*.25)
+            }
+
+            100% {
+                transform: translateY(-10vh) rotate(720deg);
+                opacity: 0
+            }
+        }
+
+        /* ══════════════════════ RESPONSIVE ══════════════════════ */
+        @media(max-width:1100px) {
+            .mc-grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .gal-grid {
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: auto
+            }
+
+            .gi:nth-child(1) {
+                grid-column: span 2;
+                grid-row: span 1
+            }
+
+            .gi:nth-child(6) {
+                grid-column: span 2
+            }
+
+            .ft-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 36px
+            }
+        }
+
+        @media(max-width:900px) {
+            .ab-grid {
+                grid-template-columns: 1fr;
+                gap: 48px
+            }
+
+            .ts-card {
+                flex: 0 0 calc(50% - 11px)
+            }
+        }
+
+        @media(max-width:768px) {
+            header {
+                height: 70px
+            }
+
+            header.sc {
+                height: 60px
+            }
+
+            nav {
+                padding: 0 20px
+            }
+
+            .nav-ul {
+                display: none
+            }
+
+            .hbg {
+                display: flex
+            }
+
+            .mob-strip {
+                display: block;
+                top: 70px
+            }
+
+            header.sc~.mob-strip {
+                top: 60px
+            }
+
+            #hero {
+                height: 520px;
+                margin-top: calc(70px + 44px)
+            }
+
+            .sld-content {
+                padding: 0 5% 60px
+            }
+
+            .h-counter {
+                display: none
+            }
+
+            .h-arrow {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem
+            }
+
+            .h-prev {
+                left: 12px
+            }
+
+            .h-next {
+                right: 12px
+            }
+
+            .sp {
+                padding: 76px 22px
+            }
+
+            .mc-grid {
+                grid-template-columns: 1fr
+            }
+
+            .gal-grid {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .gi:nth-child(1) {
+                grid-column: span 2
+            }
+
+            .ts-card {
+                flex: 0 0 100%
+            }
+
+            .ft-grid {
+                grid-template-columns: 1fr;
+                gap: 26px
+            }
+
+            footer {
+                padding: 54px 22px 26px
+            }
+
+            .ft-bot {
+                flex-direction: column;
+                text-align: center
+            }
+
+            .ab-stats {
+                grid-template-columns: 1fr 1fr
+            }
+        }
+
+        @media(max-width:480px) {
+            .gal-grid {
+                grid-template-columns: 1fr
+            }
+
+            .gi:nth-child(1),
+            .gi:nth-child(6) {
+                grid-column: span 1
+            }
+
+            .ab-stats {
+                grid-template-columns: 1fr
+            }
+
+            .sp {
+                padding: 60px 16px
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- CURSOR -->
+    <div class="cur-dot" id="curDot"></div>
+
+    <!-- PRELOADER -->
+    <div id="pre">
+        <div class="pre-spin"></div>
+        <div class="pre-logo">YUM TOWN</div>
+        <div class="pre-loc">PB10 · Ōtāhuhu · Auckland NZ</div>
+        <div class="pre-bar">
+            <div class="pre-fill"></div>
+        </div>
+    </div>
+
+    <!-- ═══════ HEADER ═══════ -->
+    <header id="hdr">
+        <nav>
+            <a href="Yumtown.html" class="logo">
+                <span class="logo-top">YUM TOWN</span>
+                <span class="logo-sub">PB10 · Auckland NZ</span>
+            </a>
+            <ul class="nav-ul">
+                <li><a href="#about">About</a></li>
+                <li><a href="https://ordermeal.co.nz/pb10-yum-town">Menu</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#testi">Reviews</a></li>
+                <li><a href="#map">Find Us</a></li>
+                <li><a href="https://ordermeal.co.nz/pb10-yum-town" target="_blank" class="nav-ob">Order Online</a></li>
+            </ul>
+            <button class="hbg" id="hbg" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Mobile strip -->
+    <a href="https://ordermeal.co.nz/pb10-yum-town" target="_blank" class="mob-strip">Order Online</a>
+
+    <!-- Drawer -->
+    <div class="d-overlay" id="dov"></div>
+    <nav class="drawer" id="drw">
+        <ul class="d-ul">
+            <li><a href="#about" class="dl"><span class="di"> About</a></li>
+            <li><a href="https://ordermeal.co.nz/pb10-yum-town" class="dl"><span class="di"> Menu</a></li>
+            <li><a href="#gallery" class="dl"><span class="di"> Gallery</a></li>
+            <li><a href="#testi" class="dl"><span class="di"> Reviews</a></li>
+            <li><a href="#map" class="dl"><span class="di"> Find Us</a></li>
+                 <a href="https://ordermeal.co.nz/pb10-yum-town" target="_blank" class="d-ob">Order Online</a>
+        </ul>
+       
+    </nav>
+
+<!-- ═══════ HERO SLIDER ═══════ -->
+<section id="hero">
+
+    <div class="slide active">
+        <img src="./images/slide.jpg" alt="Burger 1">
+    </div>
+
+    <div class="slide">
+        <img src="./images/slide1.jpg" alt="Burger 2">
+    </div>
+
+    <div class="slide">
+        <img src="./images/slide2.jpg" alt="Burger 3">
+    </div>
+
+    <!-- Arrows -->
+    <button class="arrow prev">&#10094;</button>
+    <button class="arrow next">&#10095;</button>
+
+    <!-- Dots -->
+    <div class="dots">
+        <span class="dot active" data-index="0"></span>
+        <span class="dot" data-index="1"></span>
+        <span class="dot" data-index="2"></span>
+    </div>
+
+</section>
+
+    <!-- ═══════ ABOUT ═══════ -->
+    <section id="about" class="sp" style="background:var(--b1)">
+        <div class="cn">
+            <div class="ab-grid">
+
+                <div class="ab-vis rv-l">
+                    <div class="ab-frame">
+                        <img src="./images/2026-01-03.webp" alt="">
+                    </div>
+                </div>
+
+                <div class="ab-txt rv-r">
+                    <span class="stag">Our Story</span>
+                    <h2 class="stit">Born in <em>Ōtāhuhu</em>,<br>Built on Flavour</h2>
+                    <div class="sline"></div>
+                    <p>PB10 Yum Town is Ōtāhuhu's most beloved burger joint, nestled right at the heart of Auckland's
+                        vibrant south. Since opening our doors, we've been on a single-minded mission — to deliver the
+                        most outrageously delicious burgers, crispy fries, and loaded meals that leave you craving more.
+                    </p>
+                    <p>Every patty we serve is crafted from fresh, quality ingredients — hand-pressed, seasoned with our
+                        secret blend, and flame-grilled to juicy perfection. We believe great food should be bold,
+                        honest, and unforgettable. That's the Yum Town promise.</p>
+                    <p>From family dinners to after-school snacks and late-night cravings, our menu has something for
+                        everyone. We're more than a restaurant — we're a community staple, bringing people together over
+                        the universal language of really, really good food.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════ MARQUEE ═══════ -->
+    <div class="mq" aria-hidden="true">
+        <div class="mq-inner">
+            <span>🍔 SMASH BURGER</span><span>🔥 FLAME GRILLED</span><span>🍟 CRISPY FRIES</span><span>🌶️ LOADED
+                MEALS</span><span>⭐ 4.8 STARS</span><span>📍 ŌTĀHUHU AKL</span><span>🥤 FAMILY DEALS</span><span>🍗
+                CRISPY WINGS</span>
+            <span>🍔 SMASH BURGER</span><span>🔥 FLAME GRILLED</span><span>🍟 CRISPY FRIES</span><span>🌶️ LOADED
+                MEALS</span><span>⭐ 4.8 STARS</span><span>📍 ŌTĀHUHU AKL</span><span>🥤 FAMILY DEALS</span><span>🍗
+                CRISPY WINGS</span>
+        </div>
+    </div>
+
+    <!-- ═══════ MENU ═══════ -->
+    <section id="menu" class="sp" style="background:var(--b2)">
+        <div class="cn">
+            <div class="menu-hd rv">
+                <span class="stag" style="justify-content:center">What We Serve</span>
+                <h2 class="stit">Explore Our <em>Menu</em></h2>
+                <div class="sline"></div>
+            </div>
+            <div class="mc-grid">
+
+                <div class="mc rv" style="transition-delay:.07s">
+                    <div class="mc-img">
+                        <div class="mc-bg"
+                            style="background-image:url('./images/entree.jpg');background-color:var(--b3)">
+                        </div>
+                        <div class="mc-ov"></div>
+                    </div>
+                    <div class="mc-body">
+                        <div class="mc-lbl">Crowd Favourites</div>
+                        <h3 class="mc-tit">Entrée Starters</h3>
+                        <div class="mc-div"></div>
+                        <ul class="mc-list">
+                            <li>PB10 Special Paneer Naanwich</li>
+                            <li>Veg Spring Roll</li>
+                            <li>Fish Pakora</li>
+                            <li>Roasted Chicken</li>
+                            <li> Aloo Tikki </li>
+                        </ul>
+                        <a href="https://ordermeal.co.nz/pb10-yum-town" target="_blank" class="mc-cta">Order Online</a>
+                    </div>
+                </div>
+
+                <div class="mc rv" style="transition-delay:.17s">
+                    <div class="mc-img">
+                        <div class="mc-bg"
+                            style="background-image:url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=700&q=80');background-color:var(--b3)">
+                        </div>
+                        <div class="mc-ov"></div>
+                    </div>
+                    <div class="mc-body">
+                        <div class="mc-lbl">The Real Deal</div>
+                        <h3 class="mc-tit">Mains & Burgers</h3>
+                        <div class="mc-div"></div>
+                        <ul class="mc-list">
+                            <li>Beyond Plant Base Burger</li>
+                            <li>Veggie Classic Burger</li>
+                            <li>BBQ Bacon Beef Burger</li>
+                            <li>Ultimate PB10 Burger</li>
+                            <li> Schezwan Noodles (Veg/Chicken)</li>
+                        </ul>
+                        <a href="https://ordermeal.co.nz/pb10-yum-town" target="_blank" class="mc-cta">Order Online</a>
+                    </div>
+                </div>
+
+                <div class="mc rv" style="transition-delay:.27s">
+                    <div class="mc-img">
+                        <div class="mc-bg"
+                            style="background-image:url('./images/2026-01-03.webp');background-color:var(--b3)">
+                            📍</div>
+                        <div class="mc-ov"></div>
+                    </div>
+                    <div class="mc-body">
+                        <div class="mc-lbl">Get In Touch</div>
+                        <h3 class="mc-tit">Contact Us</h3>
+                        <div class="mc-div"></div>
+                        <ul class="mc-list">
+                            <li>10/70 Atkinson Ave, Ōtāhuhu</li>
+                            <li>Auckland 1062, New Zealand</li>
+                            <li>Mon – Sun: 10:30 am–11:10 pm</li>
+                            <li>Order via Order Meal</li>
+                            <li>Google Rating ⭐⭐⭐⭐⭐ 4.8</li>
+                        </ul>
+                        <a href="https://ordermeal.co.nz/pb10-yum-town" target="_blank" class="mc-cta">Contact Us</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════ GALLERY ═══════ -->
+    <section id="gallery" class="sp" style="background:var(--b2)">
+        <div class="cn">
+            <div class="gal-hd rv">
+                <span class="stag" style="justify-content:center">Visual Feast</span>
+                <h2 class="stit">Our <em>Gallery</em></h2>
+                <div class="sline"></div>
+            </div>
+            <div class="gal-grid">
+                <div class="gi rv" style="transition-delay:.04s">
+                    <img src="./images/gallery0.jpg" alt="" srcset="">
+                    <div class="gi-bg" style="background:linear-gradient(135deg,#1a1200,#0a0a0a)"><span
+                            class="gi-emoji"></span></div>
+
+                </div>
+                <div class="gi rv" style="transition-delay:.09s">
+                    <img src="./images/gallery2.jpg" alt="" srcset="">
+                    <div class="gi-bg" style="background:linear-gradient(135deg,#0f0f0f,#1a1000)"><span
+                            class="gi-emoji"></span></div>
+
+                </div>
+                <div class="gi rv" style="transition-delay:.14s">
+                    <img src="./images/gallery3.jpg" alt="" srcset="">
+                    <div class="gi-bg" style="background:linear-gradient(135deg,#120800,#1a0d00)"><span
+                            class="gi-emoji"></span></div>
+
+                </div>
+                <div class="gi rv" style="transition-delay:.19s">
+                                        <img src="./images/gallery4.jpg" alt="" srcset="">
+
+                    <div class="gi-bg" style="background:linear-gradient(135deg,#0a0f1a,#0a0a0a)"><span
+                            class="gi-emoji"></span></div>
+                </div>
+                <div class="gi rv" style="transition-delay:.24s">
+                                                            <img src="./images/gallery5.jpg" alt="" srcset="">
+
+                    <div class="gi-bg" style="background:linear-gradient(135deg,#1a0800,#0f0f0f)"><span
+                            class="gi-emoji"></span></div>
+
+                </div>
+                <div class="gi rv" style="transition-delay:.29s">
+                    <div class="gi-bg" style="background:linear-gradient(135deg,#100800,#1a1200,#100800)"><span
+                            class="gi-emoji" style="font-size:3.5rem"></span></div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════ TESTIMONIALS ═══════ -->
+    <section id="testi" class="sp" style="background:var(--b1)">
+        <div class="cn">
+            <div class="ts-hd rv">
+                <span class="stag" style="justify-content:center">What Our Customers Say</span>
+                <h2 class="stit">Real <em>Reviews</em></h2>
+                <div class="sline"></div>
+            </div>
+            <div class="ts-wrap">
+                <div class="ts-track">
+                    <div class="ts-row" id="tsRow">
+
+                        <div class="ts-card">
+                            <div class="ts-stars">★★★★★</div>
+                            <p class="ts-txt">"Best burgers in Ōtāhuhu hands down! The smash burger is absolutely
+                                incredible — juicy, flavourful and perfectly cooked every time. Staff are super
+                                friendly. Will definitely keep coming back!"</p>
+                            <div class="ts-auth">
+                                <div class="ts-av">S</div>
+                                <div>
+                                    <div class="ts-name">Sarah M.</div>
+                                    <div class="ts-meta">Google Review · Auckland · 2024</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="ts-card">
+                            <div class="ts-stars">★★★★★</div>
+                            <p class="ts-txt">"Ordered through Order Meal and the food arrived hot and fresh. The loaded
+                                fries are next level. PB10 Yum Town is our family's go-to Friday night treat. Can't
+                                recommend enough!"</p>
+                            <div class="ts-auth">
+                                <div class="ts-av">J</div>
+                                <div>
+                                    <div class="ts-name">James T.</div>
+                                    <div class="ts-meta">Google Review · Auckland · 2024</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="ts-card">
+                            <div class="ts-stars">★★★★★</div>
+                            <p class="ts-txt">"Absolutely love this place! The chicken double stack is a game changer.
+                                Portions are generous, prices are fair and the vibe is always great. Five stars well
+                                deserved!"</p>
+                            <div class="ts-auth">
+                                <div class="ts-av">P</div>
+                                <div>
+                                    <div class="ts-name">Priya K.</div>
+                                    <div class="ts-meta">Google Review · Auckland · 2024</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="ts-card">
+                            <div class="ts-stars">★★★★★</div>
+                            <p class="ts-txt">"Consistently amazing food every single visit. The BBQ Bacon Cheeseburger
+                                is my personal favourite — I dream about it! Fast service and always fresh. Yum Town for
+                                life!"</p>
+                            <div class="ts-auth">
+                                <div class="ts-av">D</div>
+                                <div>
+                                    <div class="ts-name">David R.</div>
+                                    <div class="ts-meta">Google Review · Auckland · 2024</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="ts-card">
+                            <div class="ts-stars">★★★★★</div>
+                            <p class="ts-txt">"Took the whole whanau here for a Friday feed — everyone left happy and
+                                stuffed! Combo deals are incredible value and the food quality is top notch. This is our
+                                local spot now."</p>
+                            <div class="ts-auth">
+                                <div class="ts-av">L</div>
+                                <div>
+                                    <div class="ts-name">Leilani F.</div>
+                                    <div class="ts-meta">Google Review · Auckland · 2024</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="ts-card">
+                            <div class="ts-stars">★★★★☆</div>
+                            <p class="ts-txt">"Great burger joint with an awesome atmosphere. Onion rings are crispy
+                                perfection and burgers are massive. Good value for money and quick service even during
+                                busy times."</p>
+                            <div class="ts-auth">
+                                <div class="ts-av">M</div>
+                                <div>
+                                    <div class="ts-name">Mike H.</div>
+                                    <div class="ts-meta">Google Review · Auckland · 2024</div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="ts-nav">
+                    <button class="ts-btn" id="tsPrev">&#8592;</button>
+                    <div class="ts-dots" id="tsDots"></div>
+                    <button class="ts-btn" id="tsNext">&#8594;</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════ MAP ═══════ -->
+    <div id="map">
+        <iframe src="https://www.google.com/maps?q=10+Atkinson+Avenue,+Otahuhu,+Auckland+1062,+New+Zealand&output=embed"
+            width="100%" height="365" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            title="PB10 Yum Town - Find Us">
+        </iframe>
+    </div>
+
+    <!-- ═══════ FOOTER ═══════ -->
+    <footer>
+        <div class="ft-grid">
+            <div>
+                <div class="ft-name">YUM TOWN</div>
+                <div class="ft-sub">PB10 · Ōtāhuhu · Auckland NZ</div>
+                <p class="ft-desc">Flame-grilled burgers, crispy fries and bold flavours right in the heart of Ōtāhuhu,
+                    Auckland.</p>
+            </div>
+            <div class="ft-col">
+                <h5>Contact Us</h5>
+                <ul>
+                    <li><a href="#">+64 22 307 4095</a></li>
+                </ul>
+
+                </p>
+            </div>
+            <div class="ft-col">
+                <h5>Opening Hours</h5>
+                <ul>
+                    <li><a href="#">Mon – Fri: 10:30 am–11:10 pm</a></li>
+                    <li><a href="#">Saturday: 10:30 am–11:10 pm</a></li>
+                </ul>
+            </div>
+            <div class="ft-col">
+                <h5>Find Us</h5>
+                <address>
+                    10/70 Atkinson Avenue<br>
+                    Ōtāhuhu, Auckland 1062<br>
+                    New Zealand<br><br>
+                </address>
+            </div>
+        </div>
+        <div class="ft-bot">                
+   <p class="ft-copy">
+  © <script>document.write(new Date().getFullYear())</script> PB10 Yum Town. All rights reserved.
+  <a href="https://www.ordermeal.com/" target="_blank">Website designed by Order Meal</a>
+</p>
+            <span class="ft-badge">Made with 🔥 in Auckland, NZ</span>
+        </div>
+    </footer>
+
+    <button class="stb" id="stb" aria-label="Back to top">↑</button>
+
+    <!-- ═══════ SCRIPTS ═══════ -->
+    <script>
+        /* PRELOADER */
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('pre').classList.add('out');
+                initReveal();
+                spawnParticles();
+            }, 2300);
+        });
+
+        /* CURSOR */
+        const dot = document.getElementById('curDot');
+        // const ring = document.getElementById('curRing');
+        let mx = 0, my = 0, rx = 0, ry = 0;
+        document.addEventListener('mousemove', e => {
+            mx = e.clientX; my = e.clientY;
+            dot.style.left = mx + 'px'; dot.style.top = my + 'px';
+        });
+        // (function loop() {
+        //     rx += (mx - rx) * .1; ry += (my - ry) * .1;
+        //     ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+        //     requestAnimationFrame(loop);
+        // })();
+        // document.querySelectorAll('a,button,.mc,.ts-card,.gi,.st-box').forEach(el => {
+        //     el.addEventListener('mouseenter', () => { dot.classList.add('xl'); ring.classList.add('xl') });
+        //     el.addEventListener('mouseleave', () => { dot.classList.remove('xl'); ring.classList.remove('xl') });
+        // });
+
+        /* HEADER SCROLL */
+        const hdr = document.getElementById('hdr');
+        const stb = document.getElementById('stb');
+        window.addEventListener('scroll', () => {
+            hdr.classList.toggle('sc', window.scrollY > 55);
+            stb.classList.toggle('sh', window.scrollY > 380);
+        });
+        stb.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        /* DRAWER */
+        const hbg = document.getElementById('hbg');
+        const drw = document.getElementById('drw');
+        const dov = document.getElementById('dov');
+        function tog(s) {
+            hbg.classList.toggle('op', s);
+            drw.classList.toggle('op', s);
+            dov.classList.toggle('op', s);
+            document.body.style.overflow = s ? 'hidden' : '';
+        }
+        hbg.addEventListener('click', () => tog(!drw.classList.contains('op')));
+        dov.addEventListener('click', () => tog(false));
+        document.querySelectorAll('.dl, .d-ob').forEach(a => a.addEventListener('click', () => tog(false)));
+
+      const slides = document.querySelectorAll(".slide");
+const dots = document.querySelectorAll(".dot");
+const prevBtn = document.querySelector(".prev");
+const nextBtn = document.querySelector(".next");
+
+let current = 0;
+let interval = 3000;
+let slideTimer;
+
+/* Show Slide */
+function showSlide(index) {
+    slides.forEach(slide => slide.classList.remove("active"));
+    dots.forEach(dot => dot.classList.remove("active"));
+
+    current = (index + slides.length) % slides.length;
+
+    slides[current].classList.add("active");
+    dots[current].classList.add("active");
+}
+
+/* Next / Prev */
+function nextSlide() {
+    showSlide(current + 1);
+}
+
+function prevSlide() {
+    showSlide(current - 1);
+}
+
+/* Auto Slide */
+function startAutoSlide() {
+    slideTimer = setInterval(nextSlide, interval);
+}
+
+function resetAutoSlide() {
+    clearInterval(slideTimer);
+    startAutoSlide();
+}
+
+/* Event Listeners */
+nextBtn.addEventListener("click", () => {
+    nextSlide();
+    resetAutoSlide();
+});
+
+prevBtn.addEventListener("click", () => {
+    prevSlide();
+    resetAutoSlide();
+});
+
+dots.forEach(dot => {
+    dot.addEventListener("click", () => {
+        showSlide(parseInt(dot.dataset.index));
+        resetAutoSlide();
+    });
+});
+
+/* Start */
+startAutoSlide();
+
+        /* REVEAL */
+        function initReveal() {
+            const io = new IntersectionObserver(entries => {
+                entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } });
+            }, { threshold: .1 });
+            document.querySelectorAll('.rv,.rv-l,.rv-r').forEach(el => io.observe(el));
+        }
+
+        /* TESTIMONIALS */
+        const tsCards = document.querySelectorAll('.ts-card');
+        const tsRow = document.getElementById('tsRow');
+        const tsDots = document.getElementById('tsDots');
+        let tp = 0, tAuto;
+
+        function tPP() {
+            if (window.innerWidth < 768) return 1;
+            if (window.innerWidth < 980) return 2;
+            return 3;
+        }
+        function buildTs() {
+            const pp = tPP();
+            const pages = Math.ceil(tsCards.length / pp);
+            if (tp >= pages) tp = pages - 1;
+            const gap = 22;
+            tsCards.forEach(c => { c.style.flex = `0 0 calc(${100 / pp}% - ${gap * (pp - 1) / pp}px)` });
+            const cw = tsRow.querySelector('.ts-card').offsetWidth + gap;
+            tsRow.style.transform = `translateX(-${tp * pp * cw}px)`;
+            tsDots.innerHTML = '';
+            for (let i = 0; i < pages; i++) {
+                const d = document.createElement('button');
+                d.className = 'td' + (i === tp ? ' act' : '');
+                d.addEventListener('click', () => { tp = i; buildTs(); resetTA() });
+                tsDots.appendChild(d);
+            }
+        }
+        function tsNext() { const pp = tPP(), pages = Math.ceil(tsCards.length / pp); tp = (tp + 1) % pages; buildTs() }
+        function tsPrev() { const pp = tPP(), pages = Math.ceil(tsCards.length / pp); tp = (tp - 1 + pages) % pages; buildTs() }
+        function resetTA() { clearInterval(tAuto); tAuto = setInterval(tsNext, 4800) }
+        document.getElementById('tsNext').addEventListener('click', () => { tsNext(); resetTA() });
+        document.getElementById('tsPrev').addEventListener('click', () => { tsPrev(); resetTA() });
+        window.addEventListener('resize', buildTs);
+        buildTs(); resetTA();
+
+        /* PARTICLES */
+        function spawnParticles() {
+            const colors = ['#FF9500', '#FFD000', '#FF6B00', 'rgba(255,255,255,.4)'];
+            for (let i = 0; i < 14; i++) {
+                const p = document.createElement('div');
+                p.className = 'pt';
+                const sz = Math.random() * 5 + 2;
+                const op = (Math.random() * .22 + .04).toFixed(2);
+                p.style.cssText = `width:${sz}px;height:${sz}px;left:${Math.random() * 100}vw;background:${colors[Math.floor(Math.random() * colors.length)]};--op:${op};animation-duration:${Math.random() * 22 + 14}s;animation-delay:-${Math.random() * 20}s`;
+                document.body.appendChild(p);
+            }
+        }
+    </script>
+</body>
+
+</html>

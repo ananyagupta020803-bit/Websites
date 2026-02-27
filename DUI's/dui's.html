@@ -1,0 +1,2095 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Dui's Restaurant of Fine Thai Cuisine</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Raleway:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --ink: #1a1208;
+            --ink-mid: #2c1f0a;
+            --ink-soft: #3d2b10;
+            --gold: #c9902a;
+            --gold-lt: #e8b84b;
+            --gold-dim: #a0721e;
+            --ivory: #f5f0e8;
+            --ivory-2: #ede5d5;
+            --ivory-3: #e4d8c2;
+            --white: #fff;
+            --teal: #1b4a47;
+            --teal-lt: #2e7a74;
+            --fh: 'Playfair Display', serif;
+            --fb: 'Raleway', sans-serif;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            font-family: var(--fb);
+            background: var(--ivory);
+            color: var(--ink);
+            overflow-x: hidden
+        }
+
+        img {
+            max-width: 100%;
+            display: block
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit
+        }
+
+        /* PRELOADER */
+        #preloader {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: var(--ink);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: opacity .8s ease, visibility .8s ease;
+        }
+
+        #preloader.gone {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none
+        }
+
+        .pl-hand {
+            font-size: 3rem;
+            animation: plF 1.6s ease-in-out infinite
+        }
+
+        .pl-name {
+            font-family: var(--fh);
+            font-size: clamp(1.6rem, 4vw, 2.6rem);
+            color: var(--ivory);
+            letter-spacing: .15em;
+            animation: plPu 1.6s ease-in-out infinite
+        }
+
+        .pl-sub {
+            font-family: var(--fb);
+            font-size: .58rem;
+            letter-spacing: .4em;
+            text-transform: uppercase;
+            color: var(--gold-lt);
+            margin-top: 2px
+        }
+
+        .pl-bar {
+            width: 120px;
+            height: 1px;
+            background: rgba(201, 144, 42, .2);
+            margin-top: 20px;
+            position: relative;
+            overflow: hidden
+        }
+
+        .pl-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -40%;
+            width: 40%;
+            height: 100%;
+            background: var(--gold-lt);
+            animation: plS 1.4s ease-in-out infinite
+        }
+
+        @keyframes plF {
+
+            0%,
+            100% {
+                transform: translateY(0)
+            }
+
+            50% {
+                transform: translateY(-8px)
+            }
+        }
+
+        @keyframes plPu {
+
+            0%,
+            100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: .5
+            }
+        }
+
+        @keyframes plS {
+            0% {
+                left: -40%
+            }
+
+            100% {
+                left: 140%
+            }
+        }
+
+        /* NAVBAR */
+        #navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--white);
+            height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 44px;
+            border-bottom: 1px solid rgba(201, 144, 42, .15);
+        }
+
+        .nav-logo a {
+            display: flex;
+            align-items: center;
+            gap: 12px
+        }
+
+        .nav-logo img {
+            height: 60px;
+            width: 60px;
+            object-fit: cover;
+            border: 1.5px solid var(--gold)
+        }
+
+        .nav-logo-text {
+            display: flex;
+            flex-direction: column
+        }
+
+        .nav-logo-name {
+            font-family: var(--fh);
+            font-size: 1.4rem;
+            color: var(--ink);
+            letter-spacing: .08em;
+            font-weight: 700;
+            line-height: 1
+        }
+
+        .nav-logo-sub {
+            font-family: var(--fb);
+            font-size: .44rem;
+            letter-spacing: .28em;
+            text-transform: uppercase;
+            color: var(--ink-mid);
+            margin-top: 3px
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+            list-style: none
+        }
+
+        .nav-links a {
+            font-family: var(--ink);
+            font-weight: 600;
+            font-size: .65rem;
+            text-transform: uppercase;
+            letter-spacing: .18em;
+            color: rgb(0, 0, 0);
+            padding: 8px 10px;
+            position: relative;
+            transition: color .3s
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            left: 10px;
+            right: 10px;
+            height: 1px;
+            background: var(--gold-lt);
+            transform: scaleX(0);
+            transition: transform .3s;
+            transform-origin: center
+        }
+
+        .nav-links a:hover {
+            color: var(--gold-lt)
+        }
+
+        .nav-links a:hover::after {
+            transform: scaleX(1)
+        }
+
+        .nav-cta {
+            background: var(--gold) !important;
+            color: var(--ink) !important;
+            border-radius: 2px;
+            padding: 10px 18px !important;
+            font-weight: 700 !important;
+            transition: background .3s, transform .3s !important
+        }
+
+        .nav-cta::after {
+            display: none !important
+        }
+
+        .nav-cta:hover {
+            background: var(--gold-lt) !important;
+            transform: translateY(-1px) !important
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 6px;
+            z-index: 1010
+        }
+
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 1.5px;
+            background: var(--ink);
+            border-radius: 2px;
+            transition: transform .3s, opacity .3s
+        }
+
+        .hamburger.open span:nth-child(1) {
+            transform: translateY(6.5px) rotate(45deg)
+        }
+
+        .hamburger.open span:nth-child(2) {
+            opacity: 0
+        }
+
+        .hamburger.open span:nth-child(3) {
+            transform: translateY(-6.5px) rotate(-45deg)
+        }
+
+        .nav-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .65);
+            z-index: 1004
+        }
+
+        .nav-overlay.open {
+            display: block
+        }
+
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 265px;
+            background: var(--ink);
+            z-index: 1005;
+            padding: 80px 0 30px;
+            transform: translateX(100%);
+            transition: transform .4s cubic-bezier(.77, 0, .18, 1);
+            display: flex;
+            flex-direction: column;
+            border-left: 1px solid rgba(201, 144, 42, .15)
+        }
+
+        .mobile-nav.open {
+            transform: translateX(0)
+        }
+
+        .mobile-nav a {
+            font-family: var(--fb);
+            font-weight: 600;
+            font-size: .7rem;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            color: rgba(245, 240, 232, .75);
+            padding: 14px 28px;
+            border-bottom: 1px solid rgba(255, 255, 255, .05);
+            transition: color .25s, background .25s
+        }
+
+        .mobile-nav a:hover {
+            color: var(--gold-lt);
+            background: rgba(255, 255, 255, .03)
+        }
+
+        .mob-cta {
+            margin: 20px 28px 0;
+            background: var(--gold) !important;
+            color: var(--ink) !important;
+            text-align: center;
+            padding: 12px !important;
+            border-radius: 2px;
+            border-bottom: none !important;
+            font-weight: 700 !important
+        }
+
+        .mob-order-bar {
+            display: none;
+            background: var(--gold);
+            padding: 11px;
+            text-align: center
+        }
+
+        .mob-order-bar a {
+            font-family: var(--fb);
+            font-weight: 700;
+            font-size: .80rem;
+            letter-spacing: .10em;
+            text-transform: uppercase;
+            color: var(--ink)
+        }
+
+        /* HERO */
+        #hero {
+            position: relative;
+            height: 510px;
+            overflow: hidden;
+            background: var(--ink)
+        }
+
+        .hero-slides {
+            position: absolute;
+            inset: 0
+        }
+
+        .h-slide {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1.6s ease-in-out
+        }
+
+        .h-slide.on {
+            opacity: 1
+        }
+
+        .h-slide::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(26, 18, 8, .25) 0%, rgba(26, 18, 8, .05) 35%, rgba(26, 18, 8, .78) 100%)
+        }
+
+        .h-slide:nth-child(1) {
+            background-image: url('./images/slider.jpg')
+        }
+
+        .h-slide:nth-child(2) {
+            background-image: url('./images/slider1.jpg')
+        }
+
+        .h-slide:nth-child(3) {
+            background-image: url('./images/slider2.jpg')
+        }
+
+        .h-slide:nth-child(4) {
+            background-image: url('./images/slider3.jpg')
+        }
+
+        .hero-content {
+            position: absolute;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 4;
+            text-align: center;
+            width: 90%;
+            max-width: 700px
+        }
+
+        .hero-ey {
+            font-family: var(--fb);
+            font-size: .58rem;
+            letter-spacing: .5em;
+            text-transform: uppercase;
+            color: var(--gold-lt);
+            display: block;
+            margin-bottom: 16px
+        }
+
+        .hero-title {
+            font-family: var(--fh);
+            font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+            color: var(--ivory);
+            font-weight: 400;
+            line-height: 1.15;
+            text-shadow: 0 2px 30px rgba(0, 0, 0, .4)
+        }
+
+        .hero-title em {
+            color: var(--gold-lt);
+            font-style: italic
+        }
+
+        .hero-line {
+            width: 50px;
+            height: 1px;
+            background: var(--gold);
+            margin: 20px auto
+        }
+
+        .hero-sub {
+            font-family: var(--fb);
+            font-size: .75rem;
+            letter-spacing: .18em;
+            color: rgb(255, 255, 255);
+            text-transform: uppercase
+        }
+
+        .hero-btn {
+            display: inline-block;
+            margin-top: 28px;
+            border: 1px solid var(--gold-lt);
+            color: var(--gold-lt);
+            font-family: var(--fb);
+            font-size: .66rem;
+            letter-spacing: .22em;
+            text-transform: uppercase;
+            padding: 13px 32px;
+            transition: background .35s, color .35s, border-color .35s
+        }
+
+        .hero-btn:hover {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: var(--ink)
+        }
+
+        .h-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 5;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(26, 18, 8, .45);
+            border: 1px solid rgba(201, 144, 42, .3);
+            color: var(--gold-lt);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all .3s;
+            backdrop-filter: blur(4px)
+        }
+
+        .h-arrow:hover {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: var(--ink)
+        }
+
+        .h-arrow.prev {
+            left: 24px
+        }
+
+        .h-arrow.next {
+            right: 24px
+        }
+
+        .h-dots {
+            position: absolute;
+            bottom: 32px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 5;
+            display: flex;
+            gap: 9px
+        }
+
+        .h-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: rgba(245, 240, 232, .25);
+            cursor: pointer;
+            border: 1px solid rgba(201, 144, 42, .4);
+            transition: all .3s
+        }
+
+        .h-dot.on {
+            background: var(--gold-lt);
+            border-color: var(--gold-lt);
+            transform: scale(1.4)
+        }
+
+        .hero-mob {
+            display: none;
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            overflow: hidden
+        }
+
+        .hero-mob-track {
+            display: flex;
+            height: 100%;
+            transition: transform .7s cubic-bezier(.77, 0, .18, 1)
+        }
+
+        .hero-mob-slide {
+            min-width: 100%;
+            height: 100%
+        }
+
+        .hero-mob-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        /* SHARED SECTION */
+        .sec {
+            padding: 96px 40px
+        }
+
+        .sec-head {
+            text-align: center;
+            margin-bottom: 60px
+        }
+
+        .sec-eye {
+            font-family: var(--fb);
+            font-size: .56rem;
+            font-weight: 700;
+            letter-spacing: .5em;
+            text-transform: uppercase;
+            color: var(--gold);
+            display: block;
+            margin-bottom: 10px
+        }
+
+        .sec-title {
+            font-family: var(--fh);
+            font-size: clamp(1.9rem, 3.5vw, 3rem);
+            font-weight: 400;
+            line-height: 1.15;
+            color: var(--ink)
+        }
+
+        .sec-title .hl {
+            color: var(--gold)
+        }
+
+        .ornament {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin-top: 18px
+        }
+
+        .orn-line {
+            flex: 1;
+            max-width: 70px;
+            height: 1px;
+            background: var(--gold);
+            opacity: .4
+        }
+
+        .orn-sym {
+            font-size: .68rem;
+            color: var(--gold);
+            letter-spacing: 6px;
+            font-family: var(--fh)
+        }
+
+        /* ABOUT */
+        #about {
+            background: var(--ivory-2)
+        }
+
+        .about-wrap {
+            max-width: 1120px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+            gap: 72px;
+            align-items: start
+        }
+
+        .about-img-stack {
+            position: relative;
+            padding-bottom: 48px;
+            padding-right: 32px
+        }
+
+        .about-img-main {
+            width: 100%;
+            border-radius: 2px;
+            border: 1px solid rgba(201, 144, 42, .3);
+            box-shadow: 0 24px 60px rgba(26, 18, 8, .18)
+        }
+
+        .about-img-accent {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 55%;
+            border-radius: 2px;
+            border: 3px solid var(--ivory-2);
+            box-shadow: 0 12px 32px rgba(26, 18, 8, .22)
+        }
+
+        .about-badge2 {
+            position: absolute;
+            top: 24px;
+            left: -18px;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--ink);
+            border: 2px solid var(--gold);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 24px rgba(26, 18, 8, .3)
+        }
+
+        .ab-num {
+            font-family: var(--fh);
+            font-size: 1.4rem;
+            color: var(--gold-lt);
+            line-height: 1
+        }
+
+        .ab-lbl {
+            font-family: var(--fb);
+            font-size: .35rem;
+            font-weight: 700;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: rgba(245, 240, 232, .55);
+            text-align: center;
+            padding: 0 6px;
+            margin-top: 2px
+        }
+
+        .about-kicker {
+            font-family: var(--fh);
+            font-size: 1.3rem;
+            font-style: italic;
+            color: var(--gold-dim);
+            margin-bottom: 20px;
+            line-height: 1.5
+        }
+
+        .about-body p {
+            font-size: .92rem;
+            line-height: 1.9;
+            color: var(--ink-soft);
+            margin-bottom: 14px;
+            font-weight: 400
+        }
+
+        .about-body p:first-of-type::first-letter {
+            font-family: var(--fh);
+            font-size: 3.2rem;
+            float: left;
+            line-height: .72;
+            margin-right: 9px;
+            color: var(--teal);
+            margin-top: 6px
+        }
+
+        .about-stats {
+            display: flex;
+            margin-top: 32px;
+            border: 1px solid rgba(201, 144, 42, .2);
+            border-radius: 2px;
+            overflow: hidden
+        }
+
+        .about-stat {
+            flex: 1;
+            text-align: center;
+            padding: 18px 10px;
+            border-right: 1px solid rgba(201, 144, 42, .15);
+            background: rgba(201, 144, 42, .04)
+        }
+
+        .about-stat:last-child {
+            border-right: none
+        }
+
+        .s-n {
+            font-family: var(--fh);
+            font-size: 1.8rem;
+            color: var(--teal);
+            display: block;
+            line-height: 1
+        }
+
+        .s-l {
+            font-size: .56rem;
+            font-weight: 700;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            color: var(--gold-dim);
+            display: block;
+            margin-top: 5px
+        }
+
+        /* MENU */
+        #menu {
+            background: var(--ink);
+            padding: 96px 60px
+        }
+
+        .menu-wrap {
+            max-width: 1360px;
+            margin: 0 auto
+        }
+
+        .menu-wrap .sec-head .sec-title {
+            color: var(--ivory)
+        }
+
+        .menu-wrap .sec-head .sec-eye {
+            color: var(--gold-lt)
+        }
+
+        .menu-wrap .sec-head .orn-sym {
+            color: var(--gold-lt)
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px
+        }
+
+        .m-card {
+            position: relative;
+            height: 460px;
+            border-radius: 3px;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+            transition: transform .55s cubic-bezier(.23, 1, .32, 1), box-shadow .55s;
+            cursor: pointer
+        }
+
+        .m-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 32px 64px rgba(0, 0, 0, .6)
+        }
+
+        .m-bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            transition: transform .7s cubic-bezier(.23, 1, .32, 1)
+        }
+
+        .m-card:hover .m-bg {
+            transform: scale(1.07)
+        }
+
+        .m-grad {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(26, 18, 8, .96) 0%, rgba(26, 18, 8, .5) 40%, transparent 100%)
+        }
+
+        .m-border {
+            position: absolute;
+            inset: 0;
+            border: 1px solid rgba(201, 144, 42, .18);
+            border-radius: 3px;
+            pointer-events: none;
+            transition: border-color .4s
+        }
+
+        .m-card:hover .m-border {
+            border-color: rgba(201, 144, 42, .55)
+        }
+
+        .m-content {
+            position: relative;
+            z-index: 2;
+            padding: 28px 24px;
+            width: 100%
+        }
+
+        .m-cat {
+            font-family: var(--fb);
+            font-size: .56rem;
+            font-weight: 700;
+            letter-spacing: .35em;
+            text-transform: uppercase;
+            color: var(--gold);
+            display: block;
+            margin-bottom: 8px
+        }
+
+        .m-name {
+            font-family: var(--fh);
+            font-size: 2rem;
+            color: var(--ivory);
+            font-weight: 400;
+            line-height: 1;
+            transition: color .3s
+        }
+
+        .m-card:hover .m-name {
+            color: var(--gold-lt)
+        }
+
+        .m-rule {
+            width: 36px;
+            height: 1px;
+            background: var(--gold);
+            margin: 14px 0;
+            transition: width .4s
+        }
+
+        .m-card:hover .m-rule {
+            width: 60px
+        }
+
+        .m-desc {
+            font-size: .74rem;
+            color: rgba(245, 240, 232, .55);
+            line-height: 1.55
+        }
+
+        /* GALLERY */
+        #gallery {
+            background: var(--ivory);
+            padding: 96px 40px
+        }
+
+        .gallery-wrap {
+            max-width: 1320px;
+            margin: 0 auto
+        }
+
+        .g-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            grid-template-rows: 220px 220px;
+            gap: 10px
+        }
+
+        .g-item {
+            border-radius: 3px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(26, 18, 8, .1)
+        }
+
+        .g-item:nth-child(1) {
+            grid-column: 1/6
+        }
+
+        .g-item:nth-child(2) {
+            grid-column: 6/9
+        }
+
+        .g-item:nth-child(3) {
+            grid-column: 9/13
+        }
+
+        .g-item:nth-child(4) {
+            grid-column: 1/4;
+            grid-row: 2
+        }
+
+        .g-item:nth-child(5) {
+            grid-column: 4/9;
+            grid-row: 2
+        }
+
+        .g-item:nth-child(6) {
+            grid-column: 9/13;
+            grid-row: 2
+        }
+
+        .g-img {
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: transform .6s cubic-bezier(.23, 1, .32, 1)
+        }
+
+        .g-item:hover .g-img {
+            transform: scale(1.07)
+        }
+
+        .g-ov {
+            position: absolute;
+            inset: 0;
+            background: rgba(26, 18, 8, 0);
+            transition: background .35s;
+            display: flex;
+            align-items: center;
+            justify-content: center
+        }
+
+        .g-item:hover .g-ov {
+            background: rgba(26, 18, 8, .45)
+        }
+
+        .g-sym {
+            font-family: var(--fh);
+            font-size: 1.8rem;
+            color: var(--gold-lt);
+            opacity: 0;
+            transform: scale(.6);
+            transition: opacity .35s, transform .35s
+        }
+
+        .g-item:hover .g-sym {
+            opacity: 1;
+            transform: scale(1)
+        }
+
+        .g-item:nth-child(1) .g-img {
+            background-image: url('https://images.unsplash.com/photo-1559314809-0d155014e29e?w=900&auto=format&fit=crop&q=80')
+        }
+
+        .g-item:nth-child(2) .g-img {
+            background-image: url('https://images.unsplash.com/photo-1539755530862-00f623c00f52?w=600&auto=format&fit=crop&q=80')
+        }
+
+        .g-item:nth-child(3) .g-img {
+            background-image: url('./images/gallery3.jpg')
+        }
+
+        .g-item:nth-child(4) .g-img {
+            background-image: url('https://images.unsplash.com/photo-1562565652-a0d8f0c59eb4?w=600&auto=format&fit=crop&q=80')
+        }
+
+        .g-item:nth-child(5) .g-img {
+            background-image: url('./images/gallery.jpg')
+        }
+
+        .g-item:nth-child(6) .g-img {
+            background-image: url('./images/gallery4.jpg')
+        }
+
+        /* TESTIMONIALS */
+        #testimonials {
+            background: var(--ink-mid);
+            padding: 96px 40px;
+            position: relative;
+            overflow: hidden
+        }
+
+        #testimonials::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 80% 60% at 50% 100%, rgba(201, 144, 42, .07) 0%, transparent 70%);
+            pointer-events: none
+        }
+
+        .testi-wrap {
+            max-width: 860px;
+            margin: 0 auto
+        }
+
+        .testi-wrap .sec-head .sec-title {
+            color: var(--ivory)
+        }
+
+        .testi-wrap .sec-head .sec-eye {
+            color: var(--gold-lt)
+        }
+
+        .testi-wrap .sec-head .orn-sym {
+            color: var(--gold-lt)
+        }
+
+        .testi-viewport {
+            overflow: hidden
+        }
+
+        .testi-track {
+            display: flex;
+            transition: transform .65s cubic-bezier(.77, 0, .18, 1)
+        }
+
+        .testi-slide {
+            min-width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 0 16px
+        }
+
+        .t-open {
+            font-family: var(--fh);
+            font-size: 6rem;
+            line-height: .5;
+            color: var(--gold);
+            opacity: .2;
+            user-select: none;
+            margin-bottom: 20px
+        }
+
+        .t-stars {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 22px;
+            justify-content: center
+        }
+
+        .t-stars i {
+            color: var(--gold-lt);
+            font-size: .95rem;
+            font-style: normal
+        }
+
+        .t-body {
+            font-family: var(--fh);
+            font-size: clamp(1rem, 2.2vw, 1.35rem);
+            font-style: italic;
+            font-weight: 400;
+            color: rgba(245, 240, 232, .88);
+            line-height: 1.8;
+            max-width: 680px;
+            margin: 0 auto 28px
+        }
+
+        .t-rule {
+            width: 36px;
+            height: 1px;
+            background: var(--gold);
+            margin: 0 auto 22px
+        }
+
+        .t-name {
+            font-family: var(--fb);
+            font-size: .7rem;
+            font-weight: 700;
+            letter-spacing: .22em;
+            text-transform: uppercase;
+            color: var(--gold-lt);
+            margin-bottom: 4px
+        }
+
+        .t-loc {
+            font-family: var(--fb);
+            font-size: .62rem;
+            color: rgba(245, 240, 232, .35);
+            letter-spacing: .08em;
+            margin-bottom: 12px
+        }
+
+        .t-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: rgba(245, 240, 232, .04);
+            border: 1px solid rgba(201, 144, 42, .12);
+            border-radius: 30px;
+            padding: 4px 14px
+        }
+
+        .t-badge .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #34e0a1
+        }
+
+        .t-badge span {
+            font-size: .58rem;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: rgba(245, 240, 232, .3)
+        }
+
+        .testi-nav {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 44px
+        }
+
+        .t-arrow {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: transparent;
+            border: 1px solid rgba(201, 144, 42, .3);
+            color: var(--gold-lt);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all .3s
+        }
+
+        .t-arrow:hover {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: var(--ink)
+        }
+
+        .t-dots {
+            display: flex;
+            gap: 8px
+        }
+
+        .t-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: rgba(201, 144, 42, .2);
+            border: 1px solid rgba(201, 144, 42, .3);
+            cursor: pointer;
+            transition: all .3s
+        }
+
+        .t-dot.on {
+            background: var(--gold-lt);
+            border-color: var(--gold-lt);
+            transform: scale(1.4)
+        }
+
+        /* MAP */
+        #map {
+            line-height: 0
+        }
+
+        #map iframe {
+            display: block;
+            width: 100%;
+            height: 360px;
+            border: 0
+        }
+
+        /* FOOTER */
+        #footer {
+            background: var(--ink);
+            padding: 72px 40px 0;
+            border-top: 1px solid rgba(201, 144, 42, .15)
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.6fr 1fr 1fr;
+            gap: 52px;
+            padding-bottom: 52px;
+            border-bottom: 1px solid rgba(201, 144, 42, .1)
+        }
+
+        .f-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px
+        }
+
+        .f-logo img {
+            height: 58px;
+            width: 58px;
+            object-fit: cover;
+            border: 1px solid rgba(201, 144, 42, .2)
+        }
+
+        .f-logo-name {
+            font-family: var(--fh);
+            font-size: 1.1rem;
+            color: var(--ivory);
+            font-weight: 500
+        }
+
+        .f-logo-sub {
+            font-size: .44rem;
+            letter-spacing: .22em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-top: 3px;
+            display: block
+        }
+
+        .f-desc {
+            font-size: .83rem;
+            line-height: 1.85;
+            color: rgb(254, 254, 254);
+            max-width: 270px
+        }
+
+        .f-col-title {
+            font-family: var(--fh);
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--gold-lt);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(201, 144, 42, .15)
+        }
+
+        .f-row {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+            align-items: flex-start
+        }
+
+        .f-icon {
+            color: var(--gold);
+            font-size: .85rem;
+            flex-shrink: 0;
+            margin-top: 1px
+        }
+
+        .f-info {
+            font-size: .81rem;
+            color: rgb(255, 255, 255);
+            line-height: 1.65
+        }
+
+        .f-label {
+            font-family: var(--fb);
+            font-size: .56rem;
+            font-weight: 700;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            color: rgb(255, 255, 255);
+            display: block;
+            margin-bottom: 3px
+        }
+
+        .f-info a {
+            color: rgb(255, 255, 255);
+            transition: color .25s
+        }
+
+        .f-info a:hover {
+            color: var(--gold-lt)
+        }
+
+        .f-order {
+            display: inline-block;
+            margin-top: 8px;
+            background: var(--gold);
+            color: var(--ink);
+            font-family: var(--fb);
+            font-weight: 700;
+            font-size: .64rem;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            padding: 11px 22px;
+            border-radius: 2px;
+            transition: background .3s, transform .3s
+        }
+
+        /* .f-order:hover {
+            background: var(--gold-lt);
+            color: var(--ivory);
+            transform: translateY(-2px)
+        } */
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin-left: 35%;
+            margin-right: auto;
+            padding: 20px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px
+        }
+
+        .footer-bottom p,
+        .footer-bottom a {
+            font-size: .72rem;
+            color: rgb(255, 255, 255);
+            letter-spacing: .04em
+        }
+
+        .footer-bottom a:hover {
+            color: var(--gold-lt)
+        }
+
+        /* REVEAL */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity .75s ease, transform .75s ease
+        }
+
+        .reveal.up {
+            opacity: 1;
+            transform: translateY(0)
+        }
+
+        .reveal-l {
+            opacity: 0;
+            transform: translateX(-30px);
+            transition: opacity .75s ease, transform .75s ease
+        }
+
+        .reveal-l.up {
+            opacity: 1;
+            transform: translateX(0)
+        }
+
+        .reveal-r {
+            opacity: 0;
+            transform: translateX(30px);
+            transition: opacity .75s ease, transform .75s ease
+        }
+
+        .reveal-r.up {
+            opacity: 1;
+            transform: translateX(0)
+        }
+
+        /* RESPONSIVE */
+        @media(max-width:1100px) {
+            .menu-grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .f-brand-col {
+                grid-column: span 2
+            }
+
+            .g-grid {
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: auto
+            }
+
+            .g-item,
+            .g-item:nth-child(n) {
+                grid-column: auto !important;
+                grid-row: auto !important;
+                height: 200px
+            }
+        }
+
+        @media(max-width:900px) {
+            .about-wrap {
+                grid-template-columns: 1fr;
+                gap: 48px
+            }
+
+            .about-img-stack {
+                padding-right: 20px;
+                max-width: 420px;
+                margin: 0 auto
+            }
+        }
+
+        @media(max-width:768px) {
+            #navbar {
+                height: 68px;
+                padding: 0 18px
+            }
+
+            .nav-logo img {
+                height: 44px;
+                width: 44px
+            }
+
+            .nav-links {
+                display: none
+            }
+
+            .hamburger {
+                display: flex
+            }
+
+            .mob-order-bar {
+                display: block
+            }
+
+            #hero {
+                height: 480px
+            }
+
+            .hero-slides {
+                display: none
+            }
+
+            .hero-mob {
+                display: block
+            }
+
+            .h-arrow {
+                display: none
+            }
+
+            .hero-content {
+                bottom: 60px
+            }
+
+            .sec {
+                padding: 70px 20px
+            }
+
+            #menu {
+                padding: 70px 20px
+            }
+
+            #gallery {
+                padding: 70px 20px
+            }
+
+            #testimonials {
+                padding: 70px 20px
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 14px
+            }
+
+            .m-card {
+                height: 280px
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 28px
+            }
+
+            .f-brand-col {
+                grid-column: 1
+            }
+
+            #footer {
+                padding: 44px 20px 0
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                margin-left: 1%;
+                text-align: center
+            }
+        }
+
+        @media(max-width:480px) {
+            #hero {
+                height: 360px
+            }
+
+            .hero-title {
+                font-size: 2rem
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr
+            }
+
+            .m-card {
+                height: 240px
+            }
+
+            .g-grid {
+                grid-template-columns: 1fr
+            }
+
+            .g-item {
+                height: 200px !important
+            }
+
+            .about-stats {
+                flex-wrap: wrap
+            }
+
+            .about-stat {
+                min-width: 50%
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- PRELOADER -->
+    <div id="preloader">
+        <div class="pl-hand">🙏</div>
+        <div class="pl-name">Dui's</div>
+        <div class="pl-sub">Restaurant of Fine Thai Cuisine</div>
+        <div class="pl-bar"></div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav id="navbar">
+        <div class="nav-logo">
+            <a href="#hero">
+                <img src="duis-restaurant-of-fine-thai-cuisine.png" alt="Dui's Logo"
+                    onerror="this.style.display='none'">
+                <div class="nav-logo-text">
+                    <span class="nav-logo-name">Dui's</span>
+                    <span class="nav-logo-sub">Restaurant of Fine Thai Cuisine</span>
+                </div>
+            </a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="https://www.ordermeal.co.nz/duis-restaurant-of-fine-thai-cuisine/" target="_blank">Menu</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#testimonials">Reviews</a></li>
+            <li><a href="#footer">Contact</a></li>
+            <li><a href="https://www.ordermeal.co.nz/duis-restaurant-of-fine-thai-cuisine/" target="_blank"
+                    class="nav-cta">Order Online</a></li>
+        </ul>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+    <div class="mob-order-bar">
+        <a href="https://www.ordermeal.co.nz/duis-restaurant-of-fine-thai-cuisine/" target="_blank">Order Online Now</a>
+    </div>
+    <div class="nav-overlay" id="navOverlay"></div>
+    <nav class="mobile-nav" id="mobileNav">
+        <a href="#hero" onclick="closeMob()">Home</a>
+        <a href="#about" onclick="closeMob()">About Us</a>
+        <a href="https://www.ordermeal.co.nz/duis-restaurant-of-fine-thai-cuisine/" target="_blank" onclick="closeMob()">Menu</a>
+        <a href="#gallery" onclick="closeMob()">Gallery</a>
+        <a href="#testimonials" onclick="closeMob()">Reviews</a>
+        <a href="#footer" onclick="closeMob()">Contact</a>
+        <a href="https://www.ordermeal.co.nz/duis-restaurant-of-fine-thai-cuisine/" target="_blank"
+            class="mob-cta">Order Online</a>
+    </nav>
+
+    <!-- HERO -->
+    <section id="hero">
+        <div class="hero-slides">
+            <div class="h-slide on"></div>
+            <div class="h-slide"></div>
+            <div class="h-slide"></div>
+            <div class="h-slide"></div>
+        </div>
+        <div class="hero-mob" id="heroMob">
+            <div class="hero-mob-track" id="heroMobTrack">
+                <div class="hero-mob-slide"><img
+                        src="./images/slider.jpg"
+                        alt="Thai food 1"></div>
+                <div class="hero-mob-slide"><img
+                        src="./images/slider1.jpg"
+                        alt="Thai food 2"></div>
+                <div class="hero-mob-slide"><img
+                        src="./images/slider2.jpg"
+                        alt="Thai food 3"></div>
+                <div class="hero-mob-slide"><img
+                        src="./images/slider3.jpg"
+                        alt="Thai food 4"></div>
+            </div>
+        </div>
+        <button class="h-arrow prev" id="hPrev">&#8592;</button>
+        <button class="h-arrow next" id="hNext">&#8594;</button>
+        <div class="h-dots" id="hDots">
+            <div class="h-dot on" data-i="0"></div>
+            <div class="h-dot" data-i="1"></div>
+            <div class="h-dot" data-i="2"></div>
+            <div class="h-dot" data-i="3"></div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="sec">
+        <div class="sec-head reveal">
+            <span class="sec-eye">Our Heritage</span>
+            <h2 class="sec-title">The Story Behind <span class="hl">Dui's</span></h2>
+            <div class="ornament">
+                <div class="orn-line"></div><span class="orn-sym">✦ ✦ ✦</span>
+                <div class="orn-line"></div>
+            </div>
+        </div>
+        <div class="about-wrap">
+            <div class="about-img-stack reveal-l">
+                <img src="https://images.unsplash.com/photo-1562565652-a0d8f0c59eb4?w=700&auto=format&fit=crop&q=80"
+                    alt="Dui's Restaurant" class="about-img-main">
+                <img src="https://images.unsplash.com/photo-1583417319070-4a69db38a482?w=500&auto=format&fit=crop&q=80"
+                    alt="Thai spices" class="about-img-accent">
+            </div>
+            <div class="about-body reveal-r">
+                <p class="about-kicker">"Where every dish tells the story of Thailand…"</p>
+                <p>Welcome to Dui's Restaurant of Fine Thai Cuisine — a beloved destination at 14A Pacific Avenue, Mount
+                    Maunganui, where authentic Thai flavours have been delighting guests for over 15 years. You'll be
+                    warmly welcomed by host Moon Hargreaves, whose passion for hospitality is unmistakable from the
+                    moment you walk through our door.</p>
+                <p>Chef Dui trained in Bangkok and holds an NZQA qualification in hospitality. Every dish that leaves
+                    our kitchen is crafted from the freshest ingredients, finest herbs, and most aromatic spices — a
+                    reflection of Dui's five-star culinary experience. Over 15 years, Moon has travelled and worked
+                    extensively around the world, collecting and refining her expertise in Thai cuisine.</p>
+                <p>From our renowned Tom Yum Goong and celebrated Roast Duck to perfectly crafted Pad Thai and fragrant
+                    green curries — every plate is an invitation to experience Thailand, right here in the Bay of
+                    Plenty.</p>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- MENU -->
+    <section id="menu">
+        <div class="menu-wrap">
+            <div class="sec-head reveal">
+                <span class="sec-eye">Explore Our</span>
+                <h2 class="sec-title" style="color:var(--ivory)">Fine Thai <span class="hl">Menu</span></h2>
+                <div class="ornament">
+                    <div class="orn-line"></div><span class="orn-sym" style="color:var(--gold-lt)">✦ ✦ ✦</span>
+                    <div class="orn-line"></div>
+                </div>
+            </div>
+            <div class="menu-grid">
+                <a href="https://www.ordermeal.co.nz/duis-restaurant-of-fine-thai-cuisine/" target="_blank"
+                    class="m-card reveal">
+                    <div class="m-bg"
+                        style="background-image:url('https://images.unsplash.com/photo-1563245372-f21724e3856d?w=800&auto=format&fit=crop&q=80')">
+                    </div>
+                    <div class="m-grad"></div>
+                    <div class="m-border"></div>
+                    <div class="m-content">
+                        <span class="m-cat">Starters</span>
+                        <div class="m-name">Entrées</div>
+                        <div class="m-rule"></div>
+                        <p class="m-desc">Spring Rolls · Satay · Tom Yum Soup · Fish Cakes</p>
+                    </div>
+                </a>
+                <a href="https://www.ordermeal.co.nz/duis-restaurant-of-fine-thai-cuisine/" target="_blank"
+                    class="m-card reveal" style="transition-delay:.12s">
+                    <div class="m-bg"
+                        style="background-image:url('https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?w=800&auto=format&fit=crop&q=80')">
+                    </div>
+                    <div class="m-grad"></div>
+                    <div class="m-border"></div>
+                    <div class="m-content">
+                        <span class="m-cat">Main Course</span>
+                        <div class="m-name">Mains</div>
+                        <div class="m-rule"></div>
+                        <p class="m-desc">Green Curry · Pad Thai · Massaman · Stir Fries</p>
+                    </div>
+                </a>
+                <a href="https://www.ordermeal.co.nz/duis-restaurant-of-fine-thai-cuisine/" target="_blank"
+                    class="m-card reveal" style="transition-delay:.24s">
+                    <div class="m-bg"
+                        style="background-image:url('https://images.unsplash.com/photo-1559339352-11d035aa65de?w=800&auto=format&fit=crop&q=80')">
+                    </div>
+                    <div class="m-grad"></div>
+                    <div class="m-border"></div>
+                    <div class="m-content">
+                        <span class="m-cat">From the Sea</span>
+                        <div class="m-name">Seafood</div>
+                        <div class="m-rule"></div>
+                        <p class="m-desc">Whole Fish · King Prawns · Chilli Squid · Crab</p>
+                    </div>
+                </a>
+                <a href="#footer"
+                    class="m-card reveal" style="transition-delay:.24s">
+                    <div class="m-bg"
+                        style="background-image:url('./contact.webp')">
+                    </div>
+                    <div class="m-grad"></div>
+                    <div class="m-border"></div>
+                    <div class="m-content">
+                        <span class="m-cat">Get In Touch</span>
+                        <div class="m-name">Contact Us</div>
+                        <div class="m-rule"></div>
+                        <p class="m-desc">Phone: 09 414 2222 <br> Email: info@duis.co.nz</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" class="sec">
+        <div class="sec-head reveal">
+            <span class="sec-eye">Visual Stories</span>
+            <h2 class="sec-title">Our <span class="hl">Gallery</span></h2>
+            <div class="ornament">
+                <div class="orn-line"></div><span class="orn-sym">✦ ✦ ✦</span>
+                <div class="orn-line"></div>
+            </div>
+        </div>
+        <div class="gallery-wrap">
+            <div class="g-grid">
+                <div class="g-item reveal">
+                    <div class="g-img"></div>
+                    <div class="g-ov"><span class="g-sym">✦</span></div>
+                </div>
+                <div class="g-item reveal" style="transition-delay:.08s">
+                    <div class="g-img"></div>
+                    <div class="g-ov"><span class="g-sym">✦</span></div>
+                </div>
+                <div class="g-item reveal" style="transition-delay:.15s">
+                    <div class="g-img"></div>
+                    <div class="g-ov"><span class="g-sym">✦</span></div>
+                </div>
+                <div class="g-item reveal" style="transition-delay:.22s">
+                    <div class="g-img"></div>
+                    <div class="g-ov"><span class="g-sym">✦</span></div>
+                </div>
+                <div class="g-item reveal" style="transition-delay:.29s">
+                    <div class="g-img"></div>
+                    <div class="g-ov"><span class="g-sym">✦</span></div>
+                </div>
+                <div class="g-item reveal" style="transition-delay:.36s">
+                    <div class="g-img"></div>
+                    <div class="g-ov"><span class="g-sym">✦</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials">
+        <div class="testi-wrap">
+            <div class="sec-head reveal">
+                <span class="sec-eye" style="color:var(--gold-lt)">Guest Reviews</span>
+                <h2 class="sec-title" style="color:var(--ivory)">What People <span class="hl">Say About Us</span></h2>
+                <div class="ornament">
+                    <div class="orn-line"></div><span class="orn-sym" style="color:var(--gold-lt)">✦ ✦ ✦</span>
+                    <div class="orn-line"></div>
+                </div>
+            </div>
+            <div class="testi-viewport reveal">
+                <div class="testi-track" id="testiTrack">
+
+                    <div class="testi-slide">
+                        <div class="t-open">"</div>
+                        <div class="t-stars"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></div>
+                        <p class="t-body">My wife and I go to Dui's weekly. The ambience is second to none, host Moon is
+                            absolutely charming. Dui's food — I cannot think of words to describe how good it is. Dui is
+                            an amazing Thai chef.</p>
+                        <div class="t-rule"></div>
+                        <div class="t-name">Barry, Regular Guest</div>
+                        <div class="t-loc">Mount Maunganui, New Zealand</div>
+                        <div class="t-badge">
+                            <div class="dot"></div><span>Via TripAdvisor</span>
+                        </div>
+                    </div>
+
+                    <div class="testi-slide">
+                        <div class="t-open">"</div>
+                        <div class="t-stars"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></div>
+                        <p class="t-body">My partner and I have been going to this place for over 12 years. We have
+                            tried Thai food at other places and decided with great certainty that we love Dui's better
+                            than anywhere else. The veges are always cooked to perfection. Meat is always tender and
+                            full of flavour.</p>
+                        <div class="t-rule"></div>
+                        <div class="t-name">Ant S.</div>
+                        <div class="t-loc">Mount Maunganui, New Zealand · 12-year Regular</div>
+                        <div class="t-badge">
+                            <div class="dot"></div><span>Via TripAdvisor</span>
+                        </div>
+                    </div>
+
+                    <div class="testi-slide">
+                        <div class="t-open">"</div>
+                        <div class="t-stars"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></div>
+                        <p class="t-body">I love this restaurant very much and I am a frequent diner. I have tried many
+                            items on the menu and it is the best authentic Thai I have ever tasted. Top quality and
+                            always so fresh. The staff are a beautiful and friendly Thai family. I will continue to go
+                            back.</p>
+                        <div class="t-rule"></div>
+                        <div class="t-name">Cashy96</div>
+                        <div class="t-loc">New Zealand · Frequent Diner</div>
+                        <div class="t-badge">
+                            <div class="dot"></div><span>Via TripAdvisor</span>
+                        </div>
+                    </div>
+
+                    <div class="testi-slide">
+                        <div class="t-open">"</div>
+                        <div class="t-stars"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></div>
+                        <p class="t-body">The food, presentation and service is always perfect at Dui's. Moon will
+                            ensure your dining experience will be pleasurable and memorable. It is our go-to Thai
+                            Restaurant. From a quick lunch to a long dinner, you will never go wrong at Dui's.</p>
+                        <div class="t-rule"></div>
+                        <div class="t-name">kdchown</div>
+                        <div class="t-loc">New Zealand · Long-time Regular</div>
+                        <div class="t-badge">
+                            <div class="dot"></div><span>Via TripAdvisor</span>
+                        </div>
+                    </div>
+
+                    <div class="testi-slide">
+                        <div class="t-open">"</div>
+                        <div class="t-stars"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></div>
+                        <p class="t-body">The best Thai food I have ever had! Excellent food from appetiser to dessert —
+                            especially the Tom Yum Goong and Roast Duck. Just beautiful. Every meal made us so happy.
+                            Moon always has a big smile. We recommend Dui's to all our friends.</p>
+                        <div class="t-rule"></div>
+                        <div class="t-name">Mari &amp; Ippei</div>
+                        <div class="t-loc">Visited from Japan</div>
+                        <div class="t-badge">
+                            <div class="dot"></div><span>Via TripAdvisor</span>
+                        </div>
+                    </div>
+
+                    <div class="testi-slide">
+                        <div class="t-open">"</div>
+                        <div class="t-stars"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></div>
+                        <p class="t-body">Dropped into Dui's on a whim and discovered an unknown jewel. Clean, stylish,
+                            and owner-operated — Dui's is passionate Thai food. The Duck Special: what an amazing meal,
+                            the best Thai duck ever. Well worth every dollar. Don't miss it.</p>
+                        <div class="t-rule"></div>
+                        <div class="t-name">Damianation</div>
+                        <div class="t-loc">Queenstown, New Zealand</div>
+                        <div class="t-badge">
+                            <div class="dot"></div><span>Via TripAdvisor</span>
+                        </div>
+                    </div>
+
+                    <div class="testi-slide">
+                        <div class="t-open">"</div>
+                        <div class="t-stars"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></div>
+                        <p class="t-body">Amazing authentic Thai food for very reasonable prices! The owner is a
+                            friendly and very funny lady. Had a delicious mixed starter followed by green curry and Pad
+                            Thai noodles. Best Thai in the Mount — best Thai in the region. Absolutely will be back.</p>
+                        <div class="t-rule"></div>
+                        <div class="t-name">Local Guest</div>
+                        <div class="t-loc">Mount Maunganui, Bay of Plenty</div>
+                        <div class="t-badge">
+                            <div class="dot"></div><span>Via Foursquare</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="testi-nav">
+                <button class="t-arrow" id="tPrev">&#8592;</button>
+                <div class="t-dots" id="tDots">
+                    <div class="t-dot on" data-i="0"></div>
+                    <div class="t-dot" data-i="1"></div>
+                    <div class="t-dot" data-i="2"></div>
+                    <div class="t-dot" data-i="3"></div>
+                    <div class="t-dot" data-i="4"></div>
+                    <div class="t-dot" data-i="5"></div>
+                    <div class="t-dot" data-i="6"></div>
+                </div>
+                <button class="t-arrow" id="tNext">&#8594;</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAP -->
+    <section id="map">
+        <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.1!2d176.1785!3d-37.6372!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6d6d20008d32bc81%3A0x34deaa9c5c3daf32!2s14A%20Pacific%20Ave%2C%20Mount%20Maunganui%203116%2C%20New%20Zealand!5e0!3m2!1sen!2snz!4v1700000000000!5m2!1sen!2snz"
+            width="100%" height="360" style="border:0;display:block;" allowfullscreen="" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade" title="Dui's Restaurant Location">
+        </iframe>
+    </section>
+
+<!-- FOOTER -->
+<footer id="footer">
+    <div class="footer-grid">
+        <div class="f-brand-col">
+            <div class="f-logo">
+                <img src="duis-restaurant-of-fine-thai-cuisine.png" alt="Dui's Logo"
+                    onerror="this.style.display='none'">
+                <div>
+                    <div class="f-logo-name">Dui's Restaurant</div>
+                    <span class="f-logo-sub">of Fine Thai Cuisine</span>
+                </div>
+            </div>
+            <p class="f-desc">Bringing the authentic essence of Thailand to Mount Maunganui for over 15 years. Chef
+                Dui trained in Bangkok — every dish a labour of love, every visit a journey.</p>
+        </div>
+
+        <div>
+            <div class="f-col-title">Location &amp; Hours</div>
+            <div class="f-row">
+                <span class="f-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+                        <circle cx="12" cy="9" r="2.5"/>
+                    </svg>
+                </span>
+                <div class="f-info">
+                    <span class="f-label">Address</span>
+                    14A Pacific Avenue<br>Mount Maunganui<br>Tauranga 3116, New Zealand
+                </div>
+            </div>
+            <div class="f-row">
+                <span class="f-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                </span>
+                <div class="f-info">
+                    <span class="f-label">Opening Hours</span>
+                    Monday – Friday: 4:00 pm – 9:00 pm<br>Saturday &amp; Sunday: 12:00 pm – 9:00 pm
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <div class="f-col-title">Get in Touch</div>
+            <div class="f-row">
+                <span class="f-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8 19.79 19.79 0 01.07 2.18 2 2 0 012.07 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+                    </svg>
+                </span>
+                <div class="f-info">
+                    <span class="f-label">Phone</span>
+                    <a href="tel:075723545">(07) 572-3545</a>
+                </div>
+            </div>
+            <div class="f-row">
+                <span class="f-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                        <polyline points="22,6 12,13 2,6"/>
+                    </svg>
+                </span>
+                <div class="f-info">
+                    <span class="f-label">Email</span>
+                    <a href="mailto:moon.hargreaves@gmail.com">moon.hargreaves@gmail.com</a>
+                </div>
+            </div>
+            <div class="f-row">
+                <span class="f-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="9" cy="21" r="1"/>
+                        <circle cx="20" cy="21" r="1"/>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/>
+                    </svg>
+                </span>
+                <div class="f-info">
+                    <span class="f-label">Online Orders</span>
+                    <a href="https://www.ordermeal.co.nz/duis-restaurant-of-fine-thai-cuisine/" target="_blank"
+                        class="f-order">Order Online</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>©&nbsp;
+            <script>document.write(new Date().getFullYear())</script>&nbsp;All Rights Reserved.&nbsp;
+            <a href="https://www.ordermeal.co.nz" target="_blank">Website Designed by Order Meal</a>
+        </p>
+    </div>
+</footer>
+    <script>
+        /* Preloader */
+        window.addEventListener('load', () => {
+            setTimeout(() => document.getElementById('preloader').classList.add('gone'), 1000);
+        });
+
+        /* Mobile nav */
+        const ham = document.getElementById('hamburger');
+        const mobNav = document.getElementById('mobileNav');
+        const ov = document.getElementById('navOverlay');
+        function openMob() { ham.classList.add('open'); mobNav.classList.add('open'); ov.classList.add('open'); document.body.style.overflow = 'hidden' }
+        function closeMob() { ham.classList.remove('open'); mobNav.classList.remove('open'); ov.classList.remove('open'); document.body.style.overflow = '' }
+        ham.addEventListener('click', () => mobNav.classList.contains('open') ? closeMob() : openMob());
+        ov.addEventListener('click', closeMob);
+
+        /* Hero slider */
+        (function () {
+            const slides = document.querySelectorAll('.h-slide');
+            const dots = document.querySelectorAll('.h-dot');
+            const N = slides.length;
+            let cur = 0, tmr;
+            function go(n) {
+                slides[cur].classList.remove('on'); dots[cur].classList.remove('on');
+                cur = (n + N) % N;
+                slides[cur].classList.add('on'); dots[cur].classList.add('on');
+            }
+            function start() { tmr = setInterval(() => go(cur + 1), 5000) }
+            function reset() { clearInterval(tmr); start() }
+            dots.forEach(d => d.addEventListener('click', () => { go(+d.dataset.i); reset() }));
+            document.getElementById('hPrev').addEventListener('click', () => { go(cur - 1); reset() });
+            document.getElementById('hNext').addEventListener('click', () => { go(cur + 1); reset() });
+            start();
+        })();
+
+        /* Mobile hero swipe */
+        (function () {
+            const track = document.getElementById('heroMobTrack');
+            if (!track) return;
+            const N = 4; let idx = 0, sx = 0, tmr;
+            function go(n) { idx = (n + N) % N; track.style.transform = `translateX(-${idx * 100}%)` }
+            function start() { tmr = setInterval(() => go(idx + 1), 4500) }
+            function reset() { clearInterval(tmr); start() }
+            track.parentElement.addEventListener('touchstart', e => { sx = e.touches[0].clientX }, { passive: true });
+            track.parentElement.addEventListener('touchend', e => { const d = sx - e.changedTouches[0].clientX; if (Math.abs(d) > 40) { go(d > 0 ? idx + 1 : idx - 1); reset() } });
+            start();
+        })();
+
+        /* Testimonials carousel */
+        (function () {
+            const track = document.getElementById('testiTrack');
+            const dots = document.querySelectorAll('.t-dot');
+            const N = 7; let cur = 0, sx = 0, tmr;
+            function go(n) {
+                cur = (n + N) % N;
+                track.style.transform = `translateX(-${cur * 100}%)`;
+                dots.forEach((d, i) => d.classList.toggle('on', i === cur));
+            }
+            function start() { tmr = setInterval(() => go(cur + 1), 5500) }
+            function reset() { clearInterval(tmr); start() }
+            dots.forEach(d => d.addEventListener('click', () => { go(+d.dataset.i); reset() }));
+            document.getElementById('tPrev').addEventListener('click', () => { go(cur - 1); reset() });
+            document.getElementById('tNext').addEventListener('click', () => { go(cur + 1); reset() });
+            track.addEventListener('touchstart', e => { sx = e.touches[0].clientX }, { passive: true });
+            track.addEventListener('touchend', e => { const d = sx - e.changedTouches[0].clientX; if (Math.abs(d) > 40) { go(d > 0 ? cur + 1 : cur - 1); reset() } });
+            start();
+        })();
+
+        /* Scroll reveal */
+        (function () {
+            const els = document.querySelectorAll('.reveal,.reveal-l,.reveal-r');
+            const obs = new IntersectionObserver(entries => {
+                entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('up'); obs.unobserve(e.target) } });
+            }, { threshold: 0.08 });
+            els.forEach(el => obs.observe(el));
+        })();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,2037 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ADDA NZ | The Spot Where Curry Happens – Ponsonby, Auckland</title>
+    <meta name="description"
+        content="Authentic Indian cuisine at ADDA Restaurant, 236 Ponsonby Road, Auckland. Bold flavours, warm hospitality.">
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="56x56" href="./Images/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Outfit:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --orange: #FF6C02;
+            --cream: #FFF1DE;
+            --brown: #512E24;
+            --brown-light: #7a4a3d;
+            --white: #ffffff;
+        }
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--cream);
+            color: var(--brown);
+            overflow-x: hidden;
+        }
+
+        /* HEADER */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgb(255, 255, 255);
+            border-bottom: 2px solid transparent;
+            transition: border-color .3s, box-shadow .3s, background .3s;
+            padding: 0 2rem;
+        }
+
+        header.scrolled {
+            border-color: var(--orange);
+            box-shadow: 0 4px 30px rgba(255, 108, 2, .15);
+            background: rgb(255, 255, 255);
+            backdrop-filter: blur(8px);
+        }
+
+        .nav-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 76px;
+        }
+
+        .logo img {
+            height: 60px;
+            transition: transform .3s;
+        }
+
+        .logo:hover img {
+            transform: scale(1.05) rotate(-2deg);
+        }
+
+        nav.desktop-nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        nav.desktop-nav ul li a {
+            text-decoration: none;
+            color: var(--brown);
+            font-size: .95rem;
+            font-weight: 500;
+            letter-spacing: .04em;
+            position: relative;
+            transition: color .3s;
+        }
+
+        nav.desktop-nav ul li a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 0;
+            height: 2px;
+            background: var(--orange);
+            transition: width .3s;
+        }
+
+        nav.desktop-nav ul li a:hover {
+            color: var(--orange);
+        }
+
+        nav.desktop-nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: var(--orange) !important;
+            color: var(--white) !important;
+            padding: .55rem 1.4rem;
+            border-radius: 50px;
+            box-shadow: 0 4px 20px rgba(255, 108, 2, .35);
+        }
+
+        .nav-cta::after {
+            display: none !important;
+        }
+
+        .nav-cta:hover {
+            background: var(--brown) !important;
+            color: var(--cream) !important;
+            transform: translateY(-2px);
+        }
+
+        /* MOBILE ORDER BAR — hidden on desktop */
+        .mobile-order-bar {
+            display: none;
+            background: var(--orange);
+            padding: 11px 16px;
+            text-align: center;
+            position: fixed;
+            top: 76px;
+            left: 0;
+            right: 0;
+            z-index: 999;
+        }
+
+        .mobile-order-bar a {
+            font-weight: 700;
+            font-size: .85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--white);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: .5rem;
+        }
+
+        /* HAMBURGER */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 6px;
+            z-index: 1010;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 26px;
+            height: 2px;
+            background: var(--brown);
+            border-radius: 2px;
+            transition: transform .35s, opacity .35s;
+        }
+
+        .hamburger.open span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+
+        .hamburger.open span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.open span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
+        /* OVERLAY */
+        .nav-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .5);
+            z-index: 1004;
+        }
+
+        .nav-overlay.open {
+            display: block;
+        }
+
+        /* SIDE DRAWER */
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 270px;
+            background: var(--brown);
+            z-index: 1005;
+            padding: 90px 0 40px;
+            transform: translateX(100%);
+            transition: transform .4s cubic-bezier(.77, 0, .18, 1);
+            box-shadow: -8px 0 32px rgba(0, 0, 0, .4);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .mobile-nav.open {
+            transform: translateX(0);
+        }
+
+        .mobile-nav a {
+            font-weight: 600;
+            font-size: .88rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--cream);
+            padding: 15px 30px;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(255, 241, 222, .08);
+            transition: background .25s, color .25s;
+        }
+
+        .mobile-nav a:hover {
+            background: rgba(255, 241, 222, .06);
+            color: var(--orange);
+        }
+
+        .mob-order-link {
+            margin: 22px 30px 0;
+            background: var(--orange) !important;
+            color: var(--white) !important;
+            text-align: center;
+            padding: 13px 16px !important;
+            border-radius: 50px;
+            font-size: .85rem !important;
+            letter-spacing: 1.5px !important;
+            border-bottom: none !important;
+            box-shadow: 0 4px 20px rgba(255, 108, 2, .35);
+            transition: background .3s !important;
+        }
+
+        .mob-order-link:hover {
+            background: var(--cream) !important;
+            color: var(--brown) !important;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            nav.desktop-nav {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .mobile-order-bar {
+                display: block;
+            }
+
+            /* push page content down to account for header + order bar */
+            body {
+                padding-top: calc(76px + 40px);
+            }
+        }
+
+        /* HERO CAROUSEL */
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 560px;
+            overflow: hidden;
+        }
+
+        .hero-slides {
+            position: absolute;
+            inset: 0;
+        }
+
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 1.2s ease-in-out;
+        }
+
+        .hero-slide.active {
+            opacity: 1;
+        }
+
+        /* video and picture/img fill the slide */
+        .hero-slide video,
+        .hero-slide picture,
+        .hero-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* picture element must also stretch */
+        .hero-slide picture {
+            position: absolute;
+            inset: 0;
+        }
+
+        .hero-slide picture img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .hero-slide-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg,
+                    rgba(81, 46, 36, .6) 0%,
+                    rgba(255, 108, 2, .25) 50%,
+                    rgba(81, 46, 36, .55) 100%);
+            z-index: 1;
+        }
+
+        /* ARROWS */
+        .hero-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 10;
+            background: rgba(255, 241, 222, .18);
+            border: 2px solid rgba(255, 241, 222, .5);
+            color: #FFF1DE;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: background .3s, transform .3s, border-color .3s;
+            backdrop-filter: blur(4px);
+        }
+
+        .hero-arrow:hover {
+            background: #FF6C02;
+            border-color: #FF6C02;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .hero-arrow.prev {
+            left: 1.8rem;
+        }
+
+        .hero-arrow.next {
+            right: 1.8rem;
+        }
+
+        /* DOTS */
+        .hero-dots {
+            position: absolute;
+            bottom: 1.8rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            display: flex;
+            gap: .6rem;
+        }
+
+        .hero-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 241, 222, .45);
+            cursor: pointer;
+            transition: background .3s, transform .3s;
+            border: none;
+        }
+
+        .hero-dot.active {
+            background: #FF6C02;
+            transform: scale(1.3);
+        }
+
+        /* ── MOBILE RESPONSIVE ── */
+        @media (max-width: 768px) {
+            .hero {
+                height: 100svh;
+                min-height: 480px;
+            }
+
+            /* slightly smaller arrows on mobile */
+            .hero-arrow {
+                width: 38px;
+                height: 38px;
+                font-size: 1.1rem;
+            }
+
+            .hero-arrow.prev {
+                left: .9rem;
+            }
+
+            .hero-arrow.next {
+                right: .9rem;
+            }
+
+            .hero-dot {
+                width: 8px;
+                height: 8px;
+            }
+
+            .hero-dots {
+                bottom: 1.2rem;
+                gap: .5rem;
+            }
+
+            .hero-slide picture img,
+            .hero-slide img {
+                object-position: center center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                height: 52vw;
+                min-height: unset;
+            }
+
+            .hero-slide picture img,
+            .hero-slide video,
+            .hero-slide img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                object-position: center;
+            }
+
+            .hero-arrow {
+                width: 30px;
+                height: 34px;
+                font-size: 1rem;
+            }
+
+            .hero-arrow.prev {
+                left: .6rem;
+            }
+
+            .hero-arrow.next {
+                right: .6rem;
+            }
+
+            .hero-dot {
+                width: 7px;
+                height: 7px;
+            }
+
+            .hero-dots {
+                bottom: .8rem;
+                gap: .4rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                height: 60vw;
+                min-height: unset;
+            }
+        }
+
+        /* MARQUEE */
+        .marquee-strip {
+            background: var(--orange);
+            color: var(--white);
+            padding: .8rem 0;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .marquee-track {
+            display: inline-flex;
+            animation: marquee 22s linear infinite;
+        }
+
+        .marquee-item {
+            font-size: .85rem;
+            font-weight: 500;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            padding: 0 2.5rem;
+        }
+
+        .marquee-dot {
+            color: var(--cream);
+            opacity: .7;
+        }
+
+        /* COMMONS */
+        .section {
+            padding: 7rem 1.5rem;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            font-size: .8rem;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            color: var(--orange);
+            font-weight: 600;
+            margin-bottom: .8rem;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.2rem, 4vw, 3.4rem);
+            font-weight: 900;
+            line-height: 1.15;
+            color: var(--brown);
+        }
+
+        .section-title span {
+            color: var(--orange);
+            font-style: italic;
+        }
+
+        /* ABOUT */
+        .about {
+            background: var(--white);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .about-img-wrap {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            aspect-ratio: 4/5;
+        }
+
+        .about-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .8s;
+        }
+
+        .about-img-wrap:hover img {
+            transform: scale(1.04);
+        }
+
+        .about-badge {
+            position: absolute;
+            bottom: -1.5rem;
+            right: -1.5rem;
+            width: 120px;
+            height: 120px;
+            background: var(--orange);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-family: 'Playfair Display', serif;
+            box-shadow: 0 8px 30px rgba(255, 108, 2, .4);
+            animation: rotateBadge 10s linear infinite;
+        }
+
+        .about-badge .num {
+            font-size: 2rem;
+            font-weight: 900;
+            line-height: 1;
+        }
+
+        .about-badge .lbl {
+            font-size: .65rem;
+            letter-spacing: .1em;
+            text-align: center;
+        }
+
+        .about-content p {
+            font-size: 1.05rem;
+            line-height: 1.85;
+            color: var(--brown-light);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-stats {
+            display: flex;
+            gap: 2.5rem;
+            margin-top: 2.5rem;
+        }
+
+        .stat-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.4rem;
+            font-weight: 900;
+            color: var(--orange);
+            line-height: 1;
+        }
+
+        .stat-lbl {
+            font-size: .85rem;
+            color: var(--brown-light);
+            margin-top: .3rem;
+        }
+
+        /* SHOWCASE — small auto-scroll */
+        .showcase {
+            background: var(--brown);
+            padding: 5rem 0 4rem;
+            overflow: hidden;
+        }
+
+        .showcase-title-wrap {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 0 1.5rem;
+        }
+
+        .showcase-title-wrap .section-title {
+            color: var(--cream);
+        }
+
+        .showcase-track-wrap {
+            overflow: hidden;
+            padding: 0 0;
+        }
+
+        .showcase-track {
+            display: flex;
+            gap: 1rem;
+            animation: showcaseScroll 24s linear infinite;
+            width: max-content;
+        }
+
+        .showcase-track:hover {
+            animation-play-state: paused;
+        }
+
+        .food-item {
+            width: 190px;
+            flex-shrink: 0;
+            border-radius: 14px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: transform .35s;
+        }
+
+        .food-item:hover {
+            transform: scale(1.06);
+        }
+
+        .food-item img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            display: block;
+            transition: transform .5s;
+        }
+
+        .food-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .food-item-label {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(81, 46, 36, .9));
+            color: var(--cream);
+            padding: 1.5rem .8rem .7rem;
+            font-weight: 600;
+            font-size: .85rem;
+        }
+
+        /* MENU */
+        .menu-section {
+            background: var(--cream);
+        }
+
+        .menu-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .menu-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform .35s cubic-bezier(.175, .885, .32, 1.275), box-shadow .35s;
+            box-shadow: 0 4px 20px rgba(81, 46, 36, .06);
+        }
+
+        .menu-card:hover {
+            transform: translateY(-12px) scale(1.01);
+            box-shadow: 0 20px 60px rgba(255, 108, 2, .2);
+        }
+
+        .menu-card-img {
+            width: 100%;
+            aspect-ratio: 4/3;
+            object-fit: cover;
+            display: block;
+            transition: transform .5s;
+        }
+
+        .menu-card:hover .menu-card-img {
+            transform: scale(1.08);
+        }
+
+        .menu-card-body {
+            padding: 1.5rem;
+        }
+
+        .menu-card-tag {
+            font-size: .75rem;
+            font-weight: 600;
+            color: var(--orange);
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            margin-bottom: .4rem;
+        }
+
+        .menu-card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--brown);
+            margin-bottom: .5rem;
+        }
+
+        .menu-card-desc {
+            font-size: .9rem;
+            color: var(--brown-light);
+            line-height: 1.6;
+        }
+
+        .menu-card-arrow {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: .55rem 1.4rem;
+            background: var(--orange);
+            color: var(--white);
+            border-radius: 50px;
+            font-size: .85rem;
+            font-weight: 600;
+            letter-spacing: .05em;
+            margin-top: 1rem;
+            transition: background .3s, transform .2s, box-shadow .3s;
+            text-decoration: none;
+            gap: .4rem;
+        }
+
+        .menu-card:hover .menu-card-arrow {
+            background: var(--brown);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(81, 46, 36, .3);
+        }
+
+        /* GALLERY */
+        .gallery-section {
+            background: var(--cream);
+            padding: 5rem 1.5rem;
+        }
+
+        .gallery-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+
+        .gallery-item {
+            border-radius: 14px;
+            overflow: hidden;
+            cursor: pointer;
+            aspect-ratio: 1;
+            position: relative;
+        }
+
+        .gallery-item:nth-child(1) {
+            grid-column: span 2;
+            aspect-ratio: 2/1;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform .5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+
+        .gallery-item-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(255, 108, 2, 0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background .3s;
+        }
+
+        .gallery-item:hover .gallery-item-overlay {
+            background: rgba(255, 108, 2, .25);
+        }
+
+        .gallery-item-overlay i {
+            color: var(--white);
+            font-size: 2rem;
+            opacity: 0;
+            transform: scale(.7);
+            transition: opacity .3s, transform .3s;
+        }
+
+        .gallery-item:hover .gallery-item-overlay i {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            background: rgba(0, 0, 0, .92);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox.open {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 90vw;
+            max-height: 90vh;
+            border-radius: 8px;
+            object-fit: contain;
+        }
+
+        .lightbox-close {
+            position: fixed;
+            top: 1.5rem;
+            right: 1.5rem;
+            color: var(--white);
+            font-size: 2.5rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+            z-index: 2001;
+            line-height: 1;
+        }
+
+        /* TESTIMONIALS */
+        .testimonials-section {
+            background: var(--brown);
+            padding: 5rem 0 4rem;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .testimonials-header {
+            text-align: center;
+            margin-bottom: 3.5rem;
+            padding: 0 1.5rem;
+        }
+
+        .testimonials-header .section-title {
+            color: var(--cream);
+        }
+
+        .testimonials-header .section-label {
+            color: var(--orange);
+        }
+
+        .testimonials-track-outer {
+            overflow: hidden;
+        }
+
+        .testimonials-track {
+            display: flex;
+            gap: 1.5rem;
+            animation: testimonialsScroll 32s linear infinite;
+            width: max-content;
+        }
+
+        .testimonials-track:hover {
+            animation-play-state: paused;
+        }
+
+        .tcard {
+            background: rgba(255, 241, 222, .06);
+            border: 1px solid rgba(255, 241, 222, .12);
+            border-radius: 18px;
+            padding: 2rem;
+            width: 340px;
+            flex-shrink: 0;
+            transition: background .3s, transform .3s, box-shadow .3s;
+            backdrop-filter: blur(4px);
+        }
+
+        .tcard:hover {
+            background: rgba(255, 108, 2, .12);
+            transform: translateY(-6px);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, .2);
+        }
+
+        .tcard-stars {
+            color: var(--orange);
+            font-size: 1.1rem;
+            margin-bottom: .8rem;
+        }
+
+        .tcard-text {
+            font-size: .95rem;
+            line-height: 1.75;
+            color: rgba(255, 241, 222, .85);
+            font-style: italic;
+            margin-bottom: 1.2rem;
+        }
+
+        .tcard-author {
+            display: flex;
+            align-items: center;
+            gap: .8rem;
+        }
+
+        .tcard-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--orange);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--white);
+            flex-shrink: 0;
+        }
+
+        .tcard-name {
+            font-weight: 600;
+            color: var(--cream);
+            font-size: .95rem;
+        }
+
+        .tcard-date {
+            font-size: .78rem;
+            color: rgba(255, 241, 222, .5);
+        }
+
+        .tcard-google {
+            font-size: .7rem;
+            color: rgba(255, 241, 222, .4);
+            margin-top: .2rem;
+            display: flex;
+            align-items: center;
+            gap: .3rem;
+        }
+
+        /* INFO */
+        .info-section {
+            background: var(--cream);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .info-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: transform .35s, box-shadow .35s;
+            box-shadow: 0 4px 20px rgba(81, 46, 36, .06);
+        }
+
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--orange);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform .4s;
+        }
+
+        .info-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 50px rgba(255, 108, 2, .15);
+        }
+
+        .info-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .info-icon {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .info-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--brown);
+            margin-bottom: .8rem;
+        }
+
+        .info-card p,
+        .info-card a {
+            font-size: .95rem;
+            color: var(--brown-light);
+            line-height: 1.7;
+            text-decoration: none;
+            display: block;
+        }
+
+        .info-card a:hover {
+            color: var(--orange);
+        }
+
+        .hours-table {
+            width: 100%;
+        }
+
+        .hours-table td {
+            font-size: .9rem;
+            color: var(--brown-light);
+            padding: .3rem 0;
+        }
+
+        .hours-table td:first-child {
+            font-weight: 600;
+            color: var(--brown);
+            padding-right: 1rem;
+        }
+
+        .hours-table tr.closed td {
+            opacity: .4;
+        }
+
+        /* CTA */
+        .cta-banner {
+
+            background-image: url("./Images/ctabg.avif");
+            background-size: cover;
+            background-attachment: fixed;
+            padding: 6rem 1.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 6px;
+        }
+
+        .cta-banner::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, .62);
+            z-index: 0;
+        }
+
+        .cta-circle {
+            position: absolute;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, .15);
+            animation: pulse-ring 4s ease-in-out infinite;
+        }
+
+        .cta-circle-1 {
+            width: 300px;
+            height: 300px;
+            top: -150px;
+            right: -100px;
+        }
+
+        .cta-circle-2 {
+            width: 200px;
+            height: 200px;
+            bottom: -100px;
+            left: -80px;
+            animation-delay: 2s;
+        }
+
+        .cta-banner h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            color: var(--white);
+            margin-bottom: 1.2rem;
+        }
+
+        .cta-banner p {
+            color: rgba(255, 255, 255, .85);
+            font-size: 1.1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .btn-white {
+            background: var(--white);
+            color: var(--orange);
+            padding: .85rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            display: inline-block;
+            transition: background .3s, transform .2s, box-shadow .3s;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, .15);
+        }
+
+        .btn-white:hover {
+            background: var(--cream);
+            transform: translateY(-3px);
+        }
+
+        /* MAP */
+        .map-section {
+            padding: 0;
+        }
+
+        .map-section iframe {
+            display: block;
+            width: 100%;
+            height: 350px;
+            border: none;
+            filter: sepia(20%) saturate(120%);
+        }
+
+        /* FOOTER */
+        .footer-area {
+            background: var(--brown);
+            padding: 3.5rem 0 0;
+            color: var(--cream);
+        }
+
+        .footer-area .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .footer-area .row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            padding-bottom: 2.5rem;
+        }
+
+        .footer-wiget-title h5 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--cream);
+            margin-bottom: 1.3rem;
+            position: relative;
+            padding-bottom: .6rem;
+        }
+
+        .footer-wiget-title h5::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 30px;
+            height: 2px;
+            background: var(--orange);
+        }
+
+        .footer-wiget-contact-menu ul {
+            list-style: none;
+        }
+
+        .footer-wiget-contact-menu ul li {
+            color: rgba(255, 241, 222, .7);
+            font-size: .9rem;
+            line-height: 1.8;
+            margin-bottom: .4rem;
+            display: flex;
+            align-items: flex-start;
+            gap: .6rem;
+        }
+
+        .footer-wiget-contact-menu ul li a {
+            color: rgba(255, 241, 222, .7);
+            text-decoration: none;
+            transition: color .2s;
+        }
+
+        .footer-wiget-contact-menu ul li a:hover {
+            color: var(--orange);
+        }
+
+        .footer-wiget-contact-menu ul li i {
+            color: var(--orange);
+            margin-top: .25rem;
+            flex-shrink: 0;
+        }
+
+        .footer-line {
+            border-top: 1px solid rgba(255, 241, 222, .12);
+            padding: 1.2rem 0;
+        }
+
+        .copyright-text p {
+            text-align: center;
+            font-size: .82rem;
+            color: rgba(255, 241, 222, .45);
+        }
+
+        .copyright-text p a {
+            color: rgba(255, 241, 222, .45);
+            text-decoration: none;
+            transition: color .2s;
+        }
+
+        .copyright-text p a:hover {
+            color: var(--orange);
+        }
+
+        /* REVEAL */
+        .reveal {
+            opacity: 0;
+            transform: translateY(48px);
+            transition: opacity .8s ease, transform .8s ease;
+        }
+
+        .reveal.left {
+            transform: translateX(-48px);
+        }
+
+        .reveal.right {
+            transform: translateX(48px);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translate(0);
+        }
+
+        .reveal-delay-1 {
+            transition-delay: .1s;
+        }
+
+        .reveal-delay-2 {
+            transition-delay: .22s;
+        }
+
+        .reveal-delay-3 {
+            transition-delay: .34s;
+        }
+
+        /* KEYFRAMES */
+        @keyframes marquee {
+            from {
+                transform: translateX(0)
+            }
+
+            to {
+                transform: translateX(-50%)
+            }
+        }
+
+        @keyframes showcaseScroll {
+            from {
+                transform: translateX(0)
+            }
+
+            to {
+                transform: translateX(-50%)
+            }
+        }
+
+        @keyframes testimonialsScroll {
+            from {
+                transform: translateX(0)
+            }
+
+            to {
+                transform: translateX(-50%)
+            }
+        }
+
+        @keyframes rotateBadge {
+            from {
+                transform: rotate(0deg)
+            }
+
+            to {
+                transform: rotate(360deg)
+            }
+        }
+
+        @keyframes pulse-ring {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: .3
+            }
+
+            50% {
+                transform: scale(1.06);
+                opacity: .5
+            }
+        }
+
+        /* RESPONSIVE */
+        @media(max-width:900px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-area .row {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gallery-item:nth-child(1) {
+                grid-column: span 2;
+            }
+        }
+
+        @media(max-width:768px) {
+            nav.desktop-nav {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hero-arrow {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header id="header">
+        <div class="nav-inner">
+            <a href="adda.html" class="logo">
+                <img src="./Images/logo.jpg" alt="ADDA NZ">
+            </a>
+            <nav class="desktop-nav">
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="https://www.ordermeal.co.nz/adda-ponsonby/" target="_blank">Menu</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                     <li><a href="#testimonials">Testimonials</a></li>
+                    <li><a href="#contactus">Contact</a></li>
+                    <li><a href="https://www.ordermeal.co.nz/adda-ponsonby/" class="nav-cta" target="_blank">Order
+                            Online</a></li>
+                </ul>
+            </nav>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile order bar — always visible below header on mobile -->
+    <div class="mobile-order-bar">
+        <a href="https://www.ordermeal.co.nz/adda-ponsonby/" target="_blank">
+            Order Online
+        </a>
+    </div>
+
+    <!-- Overlay -->
+    <div class="nav-overlay" id="navOverlay"></div>
+
+    <!-- Side drawer -->
+    <div class="mobile-nav" id="mobileNav">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="https://www.ordermeal.co.nz/adda-ponsonby/" target="_blank">Menu</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#contactus">Contact</a>
+        <a href="https://www.ordermeal.co.nz/adda-ponsonby/" target="_blank" class="mob-order-link">Order Online ↗</a>
+    </div>
+
+    <!-- HERO — 5-slide carousel, no text, arrows on sides -->
+    <section class="hero" id="home">
+        <div class="hero-slides" id="heroSlides">
+            <div class="hero-slide active">
+                <video autoplay muted loop playsinline>
+                    <source src="./videos/cover.mp4" type="video/mp4">
+                </video>
+                <div class="hero-slide-overlay"></div>
+            </div>
+        </div>
+        <button class="hero-arrow prev" id="heroPrev" aria-label="Previous">&#8249;</button>
+        <button class="hero-arrow next" id="heroNext" aria-label="Next">&#8250;</button>
+        <div class="hero-dots" id="heroDots"></div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee-strip" aria-hidden="true">
+        <div class="marquee-track">
+            <span class="marquee-item">Butter Chicken</span><span class="marquee-dot">✦</span>
+            <span class="marquee-item">Dal Makhani</span><span class="marquee-dot">✦</span>
+            <span class="marquee-item">Tandoori Platter</span><span class="marquee-dot">✦</span>
+            <span class="marquee-item">Palak Paneer</span><span class="marquee-dot">✦</span>
+            <span class="marquee-item">Chicken Tikka</span><span class="marquee-dot">✦</span>
+            <span class="marquee-item">Biryani</span><span class="marquee-dot">✦</span>
+            <span class="marquee-item">Garlic Naan</span><span class="marquee-dot">✦</span>
+            <span class="marquee-item">Mango Lassi</span><span class="marquee-dot">✦</span>
+            <span class="marquee-item">Butter Chicken</span><span class="marquee-dot">✦</span>
+            <span class="marquee-item">Dal Makhani</span><span class="marquee-dot">✦</span>
+            <span class="marquee-item">Tandoori Platter</span><span class="marquee-dot">✦</span>
+            <span class="marquee-item">Palak Paneer</span><span class="marquee-dot">✦</span>
+            <span class="marquee-item">Chicken Tikka</span><span class="marquee-dot">✦</span>
+            <span class="marquee-item">Biryani</span><span class="marquee-dot">✦</span>
+            <span class="marquee-item">Garlic Naan</span><span class="marquee-dot">✦</span>
+            <span class="marquee-item">Mango Lassi</span><span class="marquee-dot">✦</span>
+        </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section class="about section" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="reveal left" style="position:relative">
+                    <div class="about-img-wrap">
+                        <img src="./Images/about.avif" alt="ADDA NZ Food"
+                            onerror="this.src='https:/images.unsplash.com/photo-1585937421612-70a008356fbe?w=700&q=80'">
+                    </div>
+                </div>
+                <div class="reveal right">
+                    <div class="section-label">About Us</div>
+                    <h2 class="section-title" style="margin-bottom:1.5rem">Where Every Dish<br><span>Tells a
+                            Story</span></h2>
+                    <p>Nestled in the vibrant heart of Ponsonby, ADDA Restaurant is Auckland's destination for bold,
+                        authentic Indian flavours wrapped in a warm, contemporary atmosphere. Located at 236 Ponsonby
+                        Road, we bring the rich culinary heritage of India to your table — crafted with love, served
+                        with pride, and experienced with all your senses.</p>
+                    <br>
+                    <p>Our menu draws deeply from traditional recipes passed down through generations, each dish
+                        thoughtfully reimagined with a modern touch that honours its roots. From the first whiff of
+                        fragrant spices to the last spoonful of a rich, slow-cooked curry — every detail is intentional.
+                        Whether it's our signature butter chicken, smoky tandoori platters, pillowy freshly baked naan,
+                        or indulgent Indian desserts, every bite tells a story of craft and passion.</p>
+                    <br>
+                    <p>At ADDA, we believe great food is best enjoyed in great company. Our space is designed to feel
+                        welcoming — whether you're dropping in for a quick lunch, gathering with family for a special
+                        occasion, or ordering in for a cosy night at home. We source only the finest local and imported
+                        ingredients, ensuring every plate that leaves our kitchen is fresh, flavourful, and made with
+                        care.</p>
+                    <br>
+                    <p>Beyond the food, ADDA is a feeling. It's the warmth of being welcomed, the comfort of familiar
+                        flavours, and the joy of discovering something new. Come as a stranger, leave as family — that's
+                        the spirit of ADDA, and that's what keeps our guests coming back. We can't wait to share our
+                        table with you.</p>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOD SHOWCASE — small auto-scroll carousel -->
+    <section class="showcase">
+        <div class="showcase-title-wrap reveal">
+            <div class="section-label" style="color:var(--orange)">Taste the Difference</div>
+            <h2 class="section-title">Crafted with <span>Passion</span></h2>
+        </div>
+        <div class="showcase-track-wrap">
+            <div class="showcase-track">
+                <div class="food-item"><img src="./Images/classiccurry'.avif" alt="Butter Chicken">
+                    <div class="food-item-label">Curries</div>
+                </div>
+                <div class="food-item"><img src="./Images/tandoori.avif" alt="Tandoori Platter">
+                    <div class="food-item-label">Chicken Tikka </div>
+                </div>
+                <div class="food-item"><img src="./Images/biryani.avif" alt="Biryani">
+                    <div class="food-item-label">Biryani</div>
+                </div>
+                <div class="food-item"><img src="./Images/paneerroll.jpg" alt="Palak Paneer">
+                    <div class="food-item-label">Paneer roll</div>
+                </div>
+                <div class="food-item"><img src="./Images/tandoori.avif" alt="Chicken Tikka">
+                    <div class="food-item-label">Chicken Tikka</div>
+                </div>
+                <div class="food-item"><img src="./Images/naan.avif" alt="Naan">
+                    <div class="food-item-label">Fresh Naan</div>
+                </div>
+                <div class="food-item"><img src="./Images/samosa.avif" alt="Samosas">
+                    <div class="food-item-label">Samosas</div>
+                </div>
+                <div class="food-item"><img src="./Images/dalmakhani.avif" alt="Dal Makhani">
+                    <div class="food-item-label">Dal Makhani</div>
+                </div>
+                <div class="food-item"><img src="./Images/classiccurry'.avif" alt="Butter Chicken">
+                    <div class="food-item-label">Curries</div>
+                </div>
+                <div class="food-item"><img src="./Images/tandoori.avif" alt="Tandoori Platter">
+                    <div class="food-item-label">Chicken Tikka</div>
+                </div>
+                <div class="food-item"><img src="./Images/biryani.avif" alt="Biryani">
+                    <div class="food-item-label">Biryani</div>
+                </div>
+                <div class="food-item"><img src="./Images/paneerroll.jpg" alt="Palak Paneer">
+                    <div class="food-item-label">Paneer roll</div>
+                </div>
+                <div class="food-item"><img src="./Images/tandoori.avif" alt="Chicken Tikka">
+                    <div class="food-item-label">Chicken Tikka</div>
+                </div>
+                <div class="food-item"><img src="./Images/naan.avif" alt="Naan">
+                    <div class="food-item-label">Fresh Naan</div>
+                </div>
+                <div class="food-item"><img src="./Images/samosa.avif" alt="Samosas">
+                    <div class="food-item-label">Samosas</div>
+                </div>
+                <div class="food-item"><img src="./Images/dalmakhani.avif" alt="Dal Makhani">
+                    <div class="food-item-label">Dal Makhani</div>
+                </div>
+            </div>
+        </div>
+        </div>
+    </section>
+
+    <!-- MENU CATEGORIES -->
+    <section class="menu-section section" id="menu">
+        <div class="container">
+            <div class="menu-header reveal">
+                <div class="section-label">What we serve</div>
+                <h2 class="section-title">Our <span>Menu</span></h2>
+            </div>
+            <div class="menu-grid">
+                <div class="menu-card reveal reveal-delay-1">
+                    <img class="menu-card-img" src="./Images/quickies.avif" alt="Quickie">
+                    <div class="menu-card-body">
+                        <div class="menu-card-tag">Starters</div>
+                        <div class="menu-card-title">Quickie</div>
+                        <div class="menu-card-desc">Snappy bites and starters — samosas, tikki, and more crispy
+                            favourites.</div>
+                        <a href="https://www.ordermeal.co.nz/adda-ponsonby/" class="menu-card-arrow" target="_blank">
+                            Order Online
+                        </a>
+                    </div>
+                </div>
+                <div class="menu-card reveal reveal-delay-2">
+                    <img class="menu-card-img" src="./Images/classiccurry'.avif" alt="Mains">
+                    <div class="menu-card-body">
+                        <div class="menu-card-tag">Signature</div>
+                        <div class="menu-card-title">Forever Favourites</div>
+                        <div class="menu-card-desc">Classic curries and mains — butter chicken, dal makhani, palak
+                            paneer.</div>
+                        <a href="https://www.ordermeal.co.nz/adda-ponsonby/" class="menu-card-arrow" target="_blank">
+                            Order Online
+                        </a>
+                    </div>
+                </div>
+                <div class="menu-card reveal reveal-delay-3">
+                    <img class="menu-card-img" src="./Images/tandoori.avif" alt="Grill">
+                    <div class="menu-card-body">
+                        <div class="menu-card-tag">Tandoor</div>
+                        <div class="menu-card-title">From the Grill</div>
+                        <div class="menu-card-desc">Tandoori platters and skewers charred to smoky perfection.</div>
+                        <a href="https://www.ordermeal.co.nz/adda-ponsonby/" class="menu-card-arrow" target="_blank">
+                            Order Online
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- MARQUEE -->
+    <div class="marquee-strip" aria-hidden="true">
+        <div class="marquee-track">
+            <span class="marquee-item">Butter Chicken</span><span class="marquee-dot">✦</span>
+            <span class="marquee-item">Dal Makhani</span><span class="marquee-dot">✦</span>
+            <span class="marquee-item">Tandoori Platter</span><span class="marquee-dot">✦</span>
+            <span class="marquee-item">Palak Paneer</span><span class="marquee-dot">✦</span>
+            <span class="marquee-item">Chicken Tikka</span><span class="marquee-dot">✦</span>
+            <span class="marquee-item">Biryani</span><span class="marquee-dot">✦</span>
+            <span class="marquee-item">Garlic Naan</span><span class="marquee-dot">✦</span>
+            <span class="marquee-item">Mango Lassi</span><span class="marquee-dot">✦</span>
+            <span class="marquee-item">Butter Chicken</span><span class="marquee-dot">✦</span>
+            <span class="marquee-item">Dal Makhani</span><span class="marquee-dot">✦</span>
+            <span class="marquee-item">Tandoori Platter</span><span class="marquee-dot">✦</span>
+            <span class="marquee-item">Palak Paneer</span><span class="marquee-dot">✦</span>
+            <span class="marquee-item">Chicken Tikka</span><span class="marquee-dot">✦</span>
+            <span class="marquee-item">Biryani</span><span class="marquee-dot">✦</span>
+            <span class="marquee-item">Garlic Naan</span><span class="marquee-dot">✦</span>
+            <span class="marquee-item">Mango Lassi</span><span class="marquee-dot">✦</span>
+        </div>
+    </div>
+    <!-- GALLERY -->
+    <section class="gallery-section" id="gallery">
+        <div class="container">
+            <div class="gallery-header reveal">
+                <div class="section-label"></div>
+                <h2 class="section-title">Our <span>Gallery</span></h2>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item reveal reveal-delay-1" onclick="openLightbox(this)">
+                    <img src="food-hero.jpeg" alt="ADDA Food Spread"
+                        onerror="this.src='https:/img.freepik.com/free-photo/different-indian-food-wooden-background_1220-7969.jpg?uid=R233232658&ga=GA1.1.1375146658.1771370033&semt=ais_hybrid&w=740&q=80'">
+                    <div class="gallery-item-overlay"></div>
+                </div>
+                <div class="gallery-item reveal reveal-delay-2" onclick="openLightbox(this)">
+                    <img src="./Images/paneerroll.jpg" alt="Bpaneer roll">
+                    <div class="gallery-item-overlay"></div>
+                </div>
+                <div class="gallery-item reveal reveal-delay-3" onclick="openLightbox(this)">
+                    <img src="./Images/tandoori.avif" alt="Tandoori">
+                    <div class="gallery-item-overlay"></div>
+                </div>
+                <div class="gallery-item reveal reveal-delay-1" onclick="openLightbox(this)">
+                    <img src="./Images/biryani.avif" alt="Biryani">
+                    <div class="gallery-item-overlay"></div>
+                </div>
+                <div class="gallery-item reveal reveal-delay-2" onclick="openLightbox(this)">
+                    <img src="./Images/dalmakhani.avif" alt="Dal Makhani">
+                    <div class="gallery-item-overlay"></div>
+                </div>
+                <div class="gallery-item reveal reveal-delay-3" onclick="openLightbox(this)">
+                    <img src="./Images/chicken.avif" alt="Chicken">
+                    <div class="gallery-item-overlay"></i></div>
+                </div>
+                <div class="gallery-item reveal reveal-delay-1" onclick="openLightbox(this)">
+                    <img src="./Images/samosa.avif" alt="Samosas">
+                    <div class="gallery-item-overlay"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" onclick="closeLightbox()">×</button>
+        <img id="lightboxImg" src="" alt="">
+    </div>
+
+    <!-- CTA BANNER -->
+    <section class="cta-banner">
+        <div class="cta-circle cta-circle-1"></div>
+        <div class="cta-circle cta-circle-2"></div>
+        <div style="position:relative;z-index:1" class="reveal">
+            <h2>Ready to taste something <em>extraordinary?</em></h2>
+            <p>Order online for pickup or dine with us at 236 Ponsonby Road, Auckland.</p>
+            <a href="https://www.ordermeal.co.nz/adda-ponsonby/" class="btn-white" target="_blank">Order Online</a>
+        </div>
+    </section>
+    <!-- TESTIMONIALS -->
+    <section class="testimonials-section" id="testimonials">
+        <div class="testimonials-header reveal">
+            <div class="section-label">Flavours captured beautifully</div>
+            <h2 class="section-title">Our <span>Testimonials</span></h2>
+        </div>
+        <div class="testimonials-track-outer">
+            <div class="testimonials-track">
+                <div class="tcard">
+                    <div class="tcard-stars">★★★★★</div>
+                    <div class="tcard-text">"Absolutely loved the butter chicken — rich, creamy, and full of flavour.
+                        The naan was fresh out of the tandoor and perfectly soft. Definitely our new go-to Indian in
+                        Ponsonby!"</div>
+                    <div class="tcard-author">
+                        <div class="tcard-avatar">P</div>
+                        <div>
+                            <div class="tcard-name">Priya S.</div>
+                            <div class="tcard-date">January 2025</div>
+                            <div class="tcard-google"><i class="fa-brands fa-google"></i> Google Review</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tcard">
+                    <div class="tcard-stars">★★★★★</div>
+                    <div class="tcard-text">"Best Indian takeaway in Auckland without a doubt. The biryani is
+                        outstanding — fragrant rice, tender chicken, and the right amount of spice. Quick service too!"
+                    </div>
+                    <div class="tcard-author">
+                        <div class="tcard-avatar">J</div>
+                        <div>
+                            <div class="tcard-name">James K.</div>
+                            <div class="tcard-date">February 2025</div>
+                            <div class="tcard-google"><i class="fa-brands fa-google"></i> Google Review</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tcard">
+                    <div class="tcard-stars">★★★★★</div>
+                    <div class="tcard-text">"We ordered the tandoori platter for two and it was incredible. The portion
+                        size was generous and everything was cooked to perfection. Great value for money on Ponsonby
+                        Road!"</div>
+                    <div class="tcard-author">
+                        <div class="tcard-avatar">A</div>
+                        <div>
+                            <div class="tcard-name">Aroha T.</div>
+                            <div class="tcard-date">December 2024</div>
+                            <div class="tcard-google"><i class="fa-brands fa-google"></i> Google Review</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tcard">
+                    <div class="tcard-stars">★★★★★</div>
+                    <div class="tcard-text">"Palak paneer was phenomenal — creamy and well-spiced. The garlic naan is
+                        the best I've had in NZ. ADDA has quickly become a regular spot for our family. Highly
+                        recommended!"</div>
+                    <div class="tcard-author">
+                        <div class="tcard-avatar">M</div>
+                        <div>
+                            <div class="tcard-name">Maya R.</div>
+                            <div class="tcard-date">November 2024</div>
+                            <div class="tcard-google"><i class="fa-brands fa-google"></i> Google Review</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tcard">
+                    <div class="tcard-stars">★★★★★</div>
+                    <div class="tcard-text">"Ordered via the app and food arrived hot and fresh. Dal makhani was silky
+                        smooth with a perfect smoky flavour. ADDA never disappoints — consistent quality every single
+                        time."</div>
+                    <div class="tcard-author">
+                        <div class="tcard-avatar">S</div>
+                        <div>
+                            <div class="tcard-name">Sam W.</div>
+                            <div class="tcard-date">October 2024</div>
+                            <div class="tcard-google"><i class="fa-brands fa-google"></i> Google Review</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tcard">
+                    <div class="tcard-stars">★★★★★</div>
+                    <div class="tcard-text">"The chicken tikka skewers are simply divine — perfectly marinated and
+                        charred. Service was warm and friendly. This is authentic Indian food done right in the heart of
+                        Auckland."</div>
+                    <div class="tcard-author">
+                        <div class="tcard-avatar">N</div>
+                        <div>
+                            <div class="tcard-name">Nina P.</div>
+                            <div class="tcard-date">September 2024</div>
+                            <div class="tcard-google"><i class="fa-brands fa-google"></i> Google Review</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- duplicate for seamless loop -->
+                <div class="tcard">
+                    <div class="tcard-stars">★★★★★</div>
+                    <div class="tcard-text">"Absolutely loved the butter chicken — rich, creamy, and full of flavour.
+                        The naan was fresh out of the tandoor and perfectly soft. Definitely our new go-to Indian in
+                        Ponsonby!"</div>
+                    <div class="tcard-author">
+                        <div class="tcard-avatar">P</div>
+                        <div>
+                            <div class="tcard-name">Priya S.</div>
+                            <div class="tcard-date">January 2025</div>
+                            <div class="tcard-google"><i class="fa-brands fa-google"></i> Google Review</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tcard">
+                    <div class="tcard-stars">★★★★★</div>
+                    <div class="tcard-text">"Best Indian takeaway in Auckland without a doubt. The biryani is
+                        outstanding — fragrant rice, tender chicken, and the right amount of spice. Quick service too!"
+                    </div>
+                    <div class="tcard-author">
+                        <div class="tcard-avatar">J</div>
+                        <div>
+                            <div class="tcard-name">James K.</div>
+                            <div class="tcard-date">February 2025</div>
+                            <div class="tcard-google"><i class="fa-brands fa-google"></i> Google Review</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tcard">
+                    <div class="tcard-stars">★★★★★</div>
+                    <div class="tcard-text">"We ordered the tandoori platter for two and it was incredible. The portion
+                        size was generous and everything was cooked to perfection. Great value for money on Ponsonby
+                        Road!"</div>
+                    <div class="tcard-author">
+                        <div class="tcard-avatar">A</div>
+                        <div>
+                            <div class="tcard-name">Aroha T.</div>
+                            <div class="tcard-date">December 2024</div>
+                            <div class="tcard-google"><i class="fa-brands fa-google"></i> Google Review</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tcard">
+                    <div class="tcard-stars">★★★★★</div>
+                    <div class="tcard-text">"Palak paneer was phenomenal — creamy and well-spiced. The garlic naan is
+                        the best I've had in NZ. ADDA has quickly become a regular spot for our family. Highly
+                        recommended!"</div>
+                    <div class="tcard-author">
+                        <div class="tcard-avatar">M</div>
+                        <div>
+                            <div class="tcard-name">Maya R.</div>
+                            <div class="tcard-date">November 2024</div>
+                            <div class="tcard-google"><i class="fa-brands fa-google"></i> Google Review</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tcard">
+                    <div class="tcard-stars">★★★★★</div>
+                    <div class="tcard-text">"Ordered via the app and food arrived hot and fresh. Dal makhani was silky
+                        smooth with a perfect smoky flavour. ADDA never disappoints — consistent quality every single
+                        time."</div>
+                    <div class="tcard-author">
+                        <div class="tcard-avatar">S</div>
+                        <div>
+                            <div class="tcard-name">Sam W.</div>
+                            <div class="tcard-date">October 2024</div>
+                            <div class="tcard-google"><i class="fa-brands fa-google"></i> Google Review</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tcard">
+                    <div class="tcard-stars">★★★★★</div>
+                    <div class="tcard-text">"The chicken tikka skewers are simply divine — perfectly marinated and
+                        charred. Service was warm and friendly. This is authentic Indian food done right in the heart of
+                        Auckland."</div>
+                    <div class="tcard-author">
+                        <div class="tcard-avatar">N</div>
+                        <div>
+                            <div class="tcard-name">Nina P.</div>
+                            <div class="tcard-date">September 2024</div>
+                            <div class="tcard-google"><i class="fa-brands fa-google"></i> Google Review</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- MAP -->
+    <div class="map-section">
+        <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3192.6024541402157!2d174.7447703!3d-36.85199600000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6d0d472bed75a993%3A0x8e740d7f88006b04!2sADDA!5e0!3m2!1sen!2snz!4v1760678918515!5m2!1sen!2snz"
+            allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="ADDA Location"></iframe>
+    </div>
+
+    <!-- FOOTER — matches original structure exactly -->
+    <div class="footer-area" id="contactus">
+        <div class="container">
+            <div class="row">
+                <div>
+                    <div class="footer-wiget-quick-contanct">
+                        <div class="footer-wiget-title">
+                            <h5>Contact Us</h5>
+                        </div>
+                        <div class="footer-wiget-contact-menu">
+                            <ul>
+                                <li><i class="fa-solid fa-phone"></i><a href="tel:+092182189">09 218 2189</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="footer-wiget-quick-contanct">
+                        <div class="footer-wiget-title">
+                            <h5>Location</h5>
+                        </div>
+                        <div class="footer-wiget-contact-menu">
+                            <ul>
+                                <li><i class="fa-solid fa-location-dot"></i>236 Ponsonby Road, Ponsonby, <br>Auckland
+                                    1011,
+                                    New Zealand</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="footer-wiget-quick-contanct">
+                        <div class="footer-wiget-title">
+                            <h5>Opening Hours</h5>
+                        </div>
+                        <div class="footer-wiget-contact-menu">
+                            <ul>
+                                <li><i class="fa-regular fa-clock"></i>Monday: Closed</li>
+                                <li><i class="fa-regular fa-clock"></i>Tuesday To Sunday: 11:00am – 2:00pm, <br> 3:00pm
+                                    –
+                                    11:00pm</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-line">
+                <div class="copyright-text">
+                    <p>©
+                        <script>document.write(new Date().getFullYear())</script> all rights reserved. <a
+                            href="https://www.ordermeal.co.nz" target="_blank">Website designed by Order Meal</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script>
+        // Sticky header
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 60));
+
+        const ham = document.getElementById('hamburger');
+        const mobileNav = document.getElementById('mobileNav');
+        const navOverlay = document.getElementById('navOverlay');
+
+        function openNav() {
+            ham.classList.add('open');
+            mobileNav.classList.add('open');
+            navOverlay.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeNav() {
+            ham.classList.remove('open');
+            mobileNav.classList.remove('open');
+            navOverlay.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        ham.addEventListener('click', () => {
+            ham.classList.contains('open') ? closeNav() : openNav();
+        });
+
+        navOverlay.addEventListener('click', closeNav);
+
+        mobileNav.querySelectorAll('a').forEach(a => {
+            a.addEventListener('click', closeNav);
+        });
+
+        // Hero Carousel
+        const slides = document.querySelectorAll('.hero-slide');
+        const dotsWrap = document.getElementById('heroDots');
+        let cur = 0, heroTimer;
+        slides.forEach((_, i) => {
+            const d = document.createElement('button');
+            d.className = 'hero-dot' + (i === 0 ? ' active' : '');
+            d.addEventListener('click', () => goTo(i));
+            dotsWrap.appendChild(d);
+        });
+        function goTo(n) {
+            slides[cur].classList.remove('active');
+            dotsWrap.children[cur].classList.remove('active');
+            cur = (n + slides.length) % slides.length;
+            slides[cur].classList.add('active');
+            dotsWrap.children[cur].classList.add('active');
+            clearInterval(heroTimer); heroTimer = setInterval(() => goTo(cur + 1), 5000);
+        }
+        document.getElementById('heroNext').addEventListener('click', () => goTo(cur + 1));
+        document.getElementById('heroPrev').addEventListener('click', () => goTo(cur - 1));
+        heroTimer = setInterval(() => goTo(cur + 1), 5000);
+
+        // Scroll reveal
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Lightbox
+        function openLightbox(el) {
+            document.getElementById('lightboxImg').src = el.querySelector('img').src;
+            document.getElementById('lightbox').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+        document.getElementById('lightbox').addEventListener('click', function (e) { if (e.target === this) closeLightbox(); });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+    </script>
+</body>
+
+</html>

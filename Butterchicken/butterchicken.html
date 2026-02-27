@@ -1,0 +1,1790 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Butter Chicken Factory</title>
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='12' fill='%23302820'/><text y='.9em' font-size='72' x='14' font-family='Georgia,serif' fill='%23e8a020'>B</text></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Montserrat:wght@300;400;500;600;700;800&family=Bebas+Neue&display=swap"
+        rel="stylesheet" />
+    <style>
+        :root {
+            --dark: #2c2218;
+            --dark2: #3a2e22;
+            --dark3: #251d15;
+            --gold: #d4922a;
+            --gold2: #e8b04a;
+            --cream: #f5ead8;
+            --cream2: #fdf6ec;
+            --rust: #b85c1a;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--dark);
+            color: var(--cream);
+            overflow-x: hidden;
+        }
+
+        /* PRELOADER */
+        #preloader {
+            position: fixed;
+            inset: 0;
+            background: var(--dark3);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity .7s ease, visibility .7s ease;
+        }
+
+        #preloader.hide {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .pre-logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 5.5rem;
+            color: var(--gold);
+            letter-spacing: 8px;
+            animation: pulse 1.3s ease-in-out infinite;
+        }
+
+        .pre-tagline {
+            color: var(--cream);
+            font-size: .7rem;
+            letter-spacing: 5px;
+            margin-top: 6px;
+            opacity: .7;
+        }
+
+        .pre-bar {
+            width: 200px;
+            height: 3px;
+            background: var(--dark2);
+            border-radius: 2px;
+            margin-top: 28px;
+            overflow: hidden;
+        }
+
+        .pre-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--gold), var(--rust));
+            animation: loadbar 2.1s ease-out forwards;
+        }
+
+        @keyframes loadbar {
+            from {
+                width: 0
+            }
+
+            to {
+                width: 100%
+            }
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1)
+            }
+
+            50% {
+                transform: scale(1.07)
+            }
+        }
+
+        /* HEADER */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            height: 100px;
+            background: linear-gradient(180deg, rgba(37, 29, 21, 0.98) 0%, rgba(37, 29, 21, 0.93) 100%);
+            border-bottom: 2px solid rgba(212, 146, 42, 0.22);
+            backdrop-filter: blur(10px);
+            transition: height .4s ease, background .4s ease, border-color .4s;
+        }
+
+        header.scrolled {
+            height: 100px;
+            background: rgba(37, 29, 21, 0.99);
+            border-bottom-color: var(--gold);
+        }
+
+        nav {
+            max-width: 1440px;
+            margin: 0 auto;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 48px;
+        }
+
+        .nav-logo img {
+            height: 70px;
+            transition: height .4s ease;
+            filter: drop-shadow(0 2px 10px rgba(212, 146, 42, 0.4));
+        }
+
+        header.scrolled .nav-logo img {
+            height: 70px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--cream);
+            text-decoration: none;
+            font-size: .68rem;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            padding: 8px 14px;
+            position: relative;
+            transition: color .3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            left: 14px;
+            right: 14px;
+            height: 2px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transition: transform .3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold2);
+        }
+
+        .nav-links a:hover::after {
+            transform: scaleX(1);
+        }
+
+        .btn-order {
+            background: linear-gradient(135deg, var(--gold), var(--rust)) !important;
+            color: var(--dark) !important;
+            font-weight: 800 !important;
+            padding: 11px 24px !important;
+            border-radius: 3px;
+            letter-spacing: 2px !important;
+            box-shadow: 0 4px 20px rgba(212, 146, 42, 0.5);
+            transition: transform .25s, box-shadow .25s !important;
+        }
+
+        .btn-order::after {
+            display: none !important;
+        }
+
+        .btn-order:hover {
+            transform: translateY(-3px) !important;
+            box-shadow: 0 10px 30px rgba(212, 146, 42, 0.7) !important;
+        }
+
+        /* Hamburger */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 8px;
+            z-index: 1100;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 28px;
+            height: 3px;
+            background: var(--gold);
+            border-radius: 2px;
+            transition: transform .35s, opacity .35s;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: translateY(-8px) rotate(-45deg);
+        }
+
+        /* Overlay & Mobile Drawer */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(37, 29, 21, .78);
+            z-index: 1040;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .4s;
+        }
+
+        .overlay.show {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: min(320px, 100vw);
+            height: 100vh;
+            background: var(--dark2);
+            z-index: 1050;
+            transform: translateX(100%);
+            transition: transform .42s cubic-bezier(.77, 0, .175, 1);
+            display: flex;
+            flex-direction: column;
+            padding: 120px 36px 40px;
+            border-left: 2px solid rgba(212, 146, 42, 0.2);
+        }
+
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+
+        .mobile-menu a {
+            color: var(--cream);
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(212, 146, 42, 0.12);
+            transition: color .3s, padding-left .3s;
+        }
+
+        .mobile-menu a:hover {
+            color: var(--gold);
+            padding-left: 10px;
+        }
+
+        .mob-order-btn {
+            margin-top: 24px;
+            background: linear-gradient(135deg, var(--gold), var(--rust));
+            color: var(--dark) !important;
+            text-align: center;
+            padding: 15px !important;
+            border-radius: 3px;
+            font-weight: 800 !important;
+            letter-spacing: 3px !important;
+        }
+
+        /* Mobile Order Bar */
+        .mobile-order-bar {
+            display: none;
+            width: 100%;
+            background: linear-gradient(135deg, var(--gold), var(--rust));
+            color: var(--dark);
+            text-align: center;
+            padding: 14px;
+            font-weight: 800;
+            font-size: .82rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            text-decoration: none;
+            position: fixed;
+            top: 100px;
+            z-index: 999;
+            transition: top .4s ease;
+            box-shadow: 0 4px 14px rgba(212, 146, 42, 0.5);
+        }
+
+        header.scrolled~.mobile-order-bar {
+            top: 100px;
+        }
+
+        #hero {
+            position: relative;
+            width: 100%;
+            height: 650px;
+            overflow: hidden;
+            margin-top: 0px;
+        }
+
+        .slider-track {
+            display: flex;
+            height: 100%;
+            transition: transform .95s cubic-bezier(.77, 0, .175, 1);
+            will-change: transform;
+        }
+
+        .slide {
+            min-width: 100%;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide-bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            transform: scale(1.1);
+            transition: transform 7s ease;
+        }
+
+        .slide.active .slide-bg {
+            transform: scale(1);
+        }
+
+        .slide-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(37, 29, 21, 0.15);
+        }
+
+        .slide:nth-child(1) .slide-bg {
+            background-image: url('https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=1920&q=85');
+        }
+
+        .slide:nth-child(2) .slide-bg {
+            background-image: url('./images/slide1.jpg');
+        }
+
+        .slide:nth-child(3) .slide-bg {
+            background-image: url('./images/slide3.jpg');
+        }
+
+        .slider-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 10;
+            width: 52px;
+            height: 52px;
+            border: 2px solid rgba(212, 146, 42, 0.55);
+            background: rgba(37, 29, 21, 0.5);
+            color: var(--gold);
+            font-size: 1.4rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+            transition: background .3s, border-color .3s;
+        }
+
+        .slider-arrow:hover {
+            background: var(--gold);
+            color: var(--dark);
+            border-color: var(--gold);
+        }
+
+        .arrow-prev {
+            left: 24px;
+        }
+
+        .arrow-next {
+            right: 24px;
+        }
+
+        .slider-dots {
+            position: absolute;
+            bottom: 26px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(245, 234, 216, .35);
+            cursor: pointer;
+            transition: background .3s, transform .3s;
+        }
+
+        .dot.active {
+            background: var(--gold);
+            transform: scale(1.5);
+        }
+
+        /* SECTIONS COMMON */
+        section {
+            padding: 100px 40px;
+        }
+
+        .section-eyebrow {
+            font-size: .63rem;
+            letter-spacing: 5px;
+            color: var(--gold);
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+        }
+
+        .section-eyebrow::before,
+        .section-eyebrow::after {
+            content: '';
+            flex: 1;
+            max-width: 50px;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.9rem, 4vw, 3.1rem);
+            font-weight: 900;
+            color: var(--cream2);
+            text-align: center;
+            margin-bottom: 14px;
+        }
+
+        .section-title em {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .section-divider {
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gold), var(--rust));
+            margin: 0 auto 55px;
+            border-radius: 2px;
+        }
+
+        /* ABOUT */
+        #about {
+            background: var(--dark2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        #about::before {
+            content: 'BCF';
+            position: absolute;
+            right: -60px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 24rem;
+            color: rgba(212, 146, 42, 0.035);
+            pointer-events: none;
+            line-height: 1;
+        }
+
+        .about-layout {
+            max-width: 1180px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 72px;
+            align-items: center;
+        }
+
+        .about-img-wrap {
+            position: relative;
+            overflow: visible;
+        }
+
+        .about-img-wrap img {
+            width: 100%;
+            border-radius: 4px;
+            display: block;
+            box-shadow: 0 30px 70px rgba(37, 29, 21, 0.65);
+            transition: transform .5s ease;
+        }
+
+        .about-img-wrap:hover img {
+            transform: scale(1.02);
+        }
+
+        .about-img-wrap::before {
+            content: '';
+            position: absolute;
+            top: -16px;
+            left: -16px;
+            right: 16px;
+            bottom: 16px;
+            border: 2px solid rgba(212, 146, 42, 0.3);
+            border-radius: 4px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .about-img-badge {
+            position: absolute;
+            bottom: -22px;
+            right: -22px;
+            width: 110px;
+            height: 110px;
+            background: linear-gradient(135deg, var(--gold), var(--rust));
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(212, 146, 42, 0.5);
+            z-index: 2;
+        }
+
+        .about-img-badge span:first-child {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.3rem;
+            color: var(--dark);
+            line-height: 1;
+        }
+
+        .about-img-badge span:last-child {
+            font-size: .55rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--dark);
+            opacity: .8;
+        }
+
+        .about-text-eyebrow {
+            font-size: .63rem;
+            letter-spacing: 5px;
+            color: var(--gold);
+            text-transform: uppercase;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .about-text-eyebrow::before {
+            content: '';
+            width: 36px;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        .about-text-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 3vw, 2.6rem);
+            font-weight: 900;
+            color: var(--cream2);
+            line-height: 1.2;
+            margin-bottom: 24px;
+        }
+
+        .about-text-title em {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .about-body {
+            font-size: .9rem;
+            line-height: 1.95;
+            color: rgba(245, 234, 216, 0.7);
+            font-weight: 300;
+        }
+
+        .about-body strong {
+            color: var(--gold2);
+            font-weight: 600;
+        }
+
+        .about-body p {
+            margin-bottom: 16px;
+        }
+
+        .about-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 28px;
+        }
+
+        .badge {
+            padding: 8px 20px;
+            border: 1px solid rgba(212, 146, 42, 0.38);
+            font-size: .62rem;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: var(--gold);
+            transition: background .3s, color .3s;
+            cursor: default;
+        }
+
+        .badge:hover {
+            background: var(--gold);
+            color: var(--dark);
+        }
+
+        /* MENU CARDS */
+        #menu {
+            background: var(--dark);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            max-width: 1150px;
+            margin: 0 auto;
+        }
+
+        .menu-card {
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(212, 146, 42, 0.14);
+            border-radius: 4px;
+            background: var(--dark2);
+            transition: transform .45s ease, box-shadow .45s ease, border-color .45s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(37, 29, 21, 0.7), 0 0 0 1px var(--gold);
+            border-color: var(--gold);
+        }
+
+        .menu-card-img {
+            height: 240px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .menu-card-img .mc-bg {
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: transform .55s ease;
+            display: block;
+        }
+
+        .menu-card:hover .menu-card-img .mc-bg {
+            transform: scale(1.1);
+        }
+
+        .mc-img1 {
+            background-image: url('https://ordermeal.blob.core.windows.net/omc/media/food/487/chicken-samosas-6cb057c347.jpeg');
+        }
+
+        .mc-img2 {
+            background-image: url('https://ordermeal.blob.core.windows.net/omc/media/food/487/butter-chicken--07232aab00.jpeg');
+        }
+
+        .mc-img3 {
+            background-image: url('./images/unnamed.webp');
+        }
+
+        .menu-card-img-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 30%, rgba(37, 29, 21, 0.9) 100%);
+        }
+
+        .menu-card-icon {
+            position: absolute;
+            top: 18px;
+            left: 18px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--gold), var(--rust));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 14px rgba(212, 146, 42, 0.5);
+            z-index: 2;
+        }
+
+        .menu-card-body {
+            padding: 30px 28px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .menu-card-tag {
+            font-size: .58rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 8px;
+        }
+
+        .menu-card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.7rem;
+            font-weight: 900;
+            color: var(--cream2);
+            margin-bottom: 14px;
+            line-height: 1.1;
+        }
+
+        .menu-card-divider {
+            width: 40px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--gold), var(--rust));
+            margin-bottom: 18px;
+        }
+
+        .menu-card-items {
+            list-style: none;
+            margin-bottom: 28px;
+            flex: 1;
+        }
+
+        .menu-card-items li {
+            font-size: .79rem;
+            color: rgba(245, 234, 216, 0.63);
+            padding: 7px 0;
+            border-bottom: 1px solid rgba(212, 146, 42, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .menu-card-items li::before {
+            content: '✦';
+            color: var(--gold);
+            font-size: .55rem;
+            flex-shrink: 0;
+        }
+
+        .menu-card-cta {
+            display: block;
+            text-decoration: none;
+            background: linear-gradient(135deg, var(--gold), var(--rust));
+            color: var(--dark);
+            text-align: center;
+            padding: 14px;
+            font-size: .72rem;
+            font-weight: 800;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            border-radius: 3px;
+            box-shadow: 0 4px 18px rgba(212, 146, 42, 0.35);
+            transition: transform .25s, box-shadow .25s;
+            margin-top: auto;
+        }
+
+        .menu-card-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(212, 146, 42, 0.55);
+        }
+
+        /* GALLERY */
+        #gallery {
+            background: var(--dark2);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: 220px;
+            gap: 10px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            background: var(--dark3);
+            cursor: pointer;
+        }
+
+        .gallery-item:nth-child(1),
+        .gallery-item:nth-child(6) {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .6s ease;
+            display: block;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(37, 29, 21, .82), rgba(212, 146, 42, .28));
+            opacity: 0;
+            transition: opacity .4s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-icon {
+            font-size: 2rem;
+            color: var(--cream2);
+            transform: scale(.5) rotate(-20deg);
+            transition: transform .4s ease;
+        }
+
+        .gallery-item:hover .gallery-icon {
+            transform: scale(1) rotate(0deg);
+        }
+
+        /* TESTIMONIALS */
+        #testimonials {
+            background: var(--dark);
+            padding: 100px 40px;
+            overflow: hidden;
+        }
+
+        .testimonials-wrapper {
+            max-width: 860px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .testi-outer {
+            overflow: hidden;
+            position: relative;
+            height: 300px;
+            mask-image: linear-gradient(180deg, transparent 0%, black 12%, black 88%, transparent 100%);
+            -webkit-mask-image: linear-gradient(180deg, transparent 0%, black 12%, black 88%, transparent 100%);
+        }
+
+        .testi-track {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            transition: transform .65s cubic-bezier(.77, 0, .175, 1);
+        }
+
+        .testi-card {
+            background: var(--dark2);
+            border: 1px solid rgba(212, 146, 42, 0.14);
+            border-radius: 4px;
+            padding: 28px 34px;
+            position: relative;
+            transition: border-color .35s, box-shadow .35s, transform .35s;
+            flex-shrink: 0;
+        }
+
+        .testi-card:hover {
+            border-color: rgba(212, 146, 42, 0.5);
+            box-shadow: 0 10px 40px rgba(37, 29, 21, .5);
+            transform: translateX(7px);
+        }
+
+        .testi-card::before {
+            content: '\201C';
+            position: absolute;
+            top: 10px;
+            left: 22px;
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            color: rgba(212, 146, 42, .16);
+            line-height: 1;
+            pointer-events: none;
+        }
+
+        .testi-stars {
+            color: var(--gold);
+            font-size: .85rem;
+            margin-bottom: 10px;
+            letter-spacing: 3px;
+        }
+
+        .testi-text {
+            font-size: .88rem;
+            line-height: 1.85;
+            color: rgba(245, 234, 216, .73);
+            font-style: italic;
+            margin-bottom: 18px;
+            font-weight: 300;
+        }
+
+        .testi-author {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .testi-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold), var(--rust));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.2rem;
+            color: var(--dark);
+            flex-shrink: 0;
+        }
+
+        .testi-name {
+            font-weight: 700;
+            font-size: .85rem;
+            color: var(--cream2);
+        }
+
+        .testi-loc {
+            font-size: .68rem;
+            color: var(--gold);
+            letter-spacing: 1.5px;
+            margin-top: 2px;
+        }
+
+        .testi-nav {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 28px;
+        }
+
+        .testi-arrow {
+            width: 46px;
+            height: 46px;
+            border: 2px solid rgba(212, 146, 42, .42);
+            background: var(--dark2);
+            color: var(--gold);
+            cursor: pointer;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 2px;
+            transition: background .3s, border-color .3s;
+        }
+
+        .testi-arrow:hover {
+            background: var(--gold);
+            color: var(--dark);
+            border-color: var(--gold);
+        }
+
+        /* MAP */
+        #map {
+            padding: 0;
+        }
+
+        #map iframe {
+            display: block;
+            width: 100%;
+            height: 450px;
+            border: 0;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--dark2);
+            border-top: 2px solid rgba(212, 146, 42, 0.18);
+            padding: 60px 40px 30px;
+        }
+
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 48px;
+        }
+
+        .footer-logo img {
+            height: 88px;
+            margin-bottom: 14px;
+            filter: drop-shadow(0 2px 8px rgba(212, 146, 42, 0.3));
+            display: block;
+        }
+
+        .footer-desc {
+            font-size: .82rem;
+            color: rgba(245, 234, 216, .48);
+            line-height: 1.8;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .social-btn {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(212, 146, 42, .28);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: .95rem;
+            text-decoration: none;
+            font-weight: 700;
+            transition: background .3s, border-color .3s;
+        }
+
+        .social-btn:hover {
+            background: var(--gold);
+            color: var(--dark);
+            border-color: var(--gold);
+        }
+
+        .footer-col h4 {
+            font-size: .68rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            font-weight: 700;
+            margin-bottom: 16px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(212, 146, 42, .14);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 9px;
+        }
+
+        .footer-links a {
+            color: rgba(245, 234, 216, .52);
+            text-decoration: none;
+            font-size: .82rem;
+            transition: color .3s, padding-left .3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+            padding-left: 6px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(212, 146, 42, .12);
+            padding-top: 22px;
+            text-align: center;
+            font-size: .75rem;
+            color: rgba(245, 234, 216, .36);
+        }
+
+        .footer-bottom a {
+            color: var(--gold);
+            text-decoration: none;
+        }
+
+        .footer-bottom a:hover {
+            text-decoration: underline;
+        }
+
+        /* SCROLL REVEAL */
+        .reveal {
+            opacity: 0;
+            transform: translateY(36px);
+            transition: opacity .7s ease, transform .7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        .reveal-delay-1 {
+            transition-delay: .12s;
+        }
+
+        .reveal-delay-2 {
+            transition-delay: .24s;
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-44px);
+            transition: opacity .75s ease, transform .75s ease;
+        }
+
+        .reveal-left.visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(44px);
+            transition: opacity .75s ease, transform .75s ease;
+        }
+
+        .reveal-right.visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* SCROLL TOP */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 46px;
+            height: 46px;
+            background: linear-gradient(135deg, var(--gold), var(--rust));
+            color: var(--dark);
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(20px);
+            transition: opacity .3s, transform .3s;
+            z-index: 500;
+            border-radius: 3px;
+            box-shadow: 0 4px 18px rgba(212, 146, 42, 0.45);
+            font-weight: 700;
+        }
+
+        .scroll-top.show {
+            opacity: 1;
+            pointer-events: all;
+            transform: translateY(0);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1100px) {
+            .menu-grid {
+                grid-template-columns: repeat(2, 1fr);
+                max-width: 760px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .gallery-item:nth-child(1),
+            .gallery-item:nth-child(6) {
+                grid-column: span 2;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .about-layout {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+
+            .about-img-wrap {
+                max-width: 520px;
+                margin: 0 auto;
+            }
+
+            .footer-inner {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .testi-outer {
+                height: 360px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 0 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .mobile-order-bar {
+                display: block;
+            }
+
+            section {
+                padding: 70px 20px;
+            }
+
+            #hero {
+                height: clamp(300px, 70vw, 600px);
+                margin-top: 78px;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+                max-width: 420px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                grid-auto-rows: 180px;
+            }
+
+            .gallery-item:nth-child(1),
+            .gallery-item:nth-child(6) {
+                grid-column: span 2;
+            }
+
+            .footer-inner {
+                grid-template-columns: 1fr;
+                gap: 28px;
+            }
+
+            .slider-arrow {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-item:nth-child(1),
+            .gallery-item:nth-child(6) {
+                grid-column: span 1;
+            }
+
+            .testi-card {
+                padding: 20px 18px;
+            }
+
+            .testi-outer {
+                height: 420px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- PRELOADER -->
+    <div id="preloader">
+        <div class="pre-logo">BCF</div>
+        <div class="pre-tagline">Butter Chicken Factory</div>
+        <div class="pre-bar">
+            <div class="pre-fill"></div>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header id="header">
+        <nav>
+            <div class="nav-logo">
+                <a href="#hero"><img src="./images/logo.png" alt="Butter Chicken Factory" /></a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="https://www.ordermeal.co.nz/butter-chicken-factory/" target="_blank"
+                        class="btn-order">Order Online</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger" role="button" tabindex="0" aria-label="Open menu">
+                <span></span><span></span><span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Mobile order bar -->
+    <a href="https://www.ordermeal.co.nz/butter-chicken-factory/" target="_blank" class="mobile-order-bar">Order
+        Online</a>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#about" class="mobile-link">About Us</a>
+        <a href="#menu" class="mobile-link">Menu</a>
+        <a href="#gallery" class="mobile-link">Gallery</a>
+        <a href="#testimonials" class="mobile-link">Testimonials</a>
+        <a href="#contact" class="mobile-link">Contact</a>
+        <a href="https://www.ordermeal.co.nz/butter-chicken-factory/" target="_blank"
+            class="mobile-link mob-order-btn">Order Online</a>
+    </div>
+
+    <!-- HERO SLIDER -->
+    <section id="hero">
+        <div class="slider-track" id="sliderTrack">
+            <div class="slide active">
+                <div class="slide-bg"></div>
+                <div class="slide-overlay"></div>
+            </div>
+            <div class="slide">
+                <div class="slide-bg"></div>
+                <div class="slide-overlay"></div>
+            </div>
+            <div class="slide">
+                <div class="slide-bg"></div>
+                <div class="slide-overlay"></div>
+            </div>
+        </div>
+        <button class="slider-arrow arrow-prev" id="arrowPrev" aria-label="Previous">&#8592;</button>
+        <button class="slider-arrow arrow-next" id="arrowNext" aria-label="Next">&#8594;</button>
+        <div class="slider-dots" id="sliderDots">
+            <div class="dot active" data-index="0"></div>
+            <div class="dot" data-index="1"></div>
+            <div class="dot" data-index="2"></div>
+        </div>
+    </section>
+
+    <!-- ABOUT US -->
+    <section id="about">
+        <div class="about-layout">
+            <div class="about-img-wrap reveal-left">
+                <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900&q=85"
+                    alt="Butter Chicken Factory Interior" loading="lazy" />
+            </div>
+            <div class="reveal-right">
+                <div class="about-text-eyebrow">Our Story</div>
+                <h2 class="about-text-title">Welcome to <em>Butter Chicken Factory</em></h2>
+                <div class="about-body">
+                    <p>Welcome to <strong>Butter Chicken Factory</strong> — where passion for authentic Indian cuisine
+                        meets the warmth of New Zealand hospitality. Born from a dream to share the soul-stirring
+                        flavours of Northern India with Northland, our journey began with a single vision: to craft the
+                        most indulgent, aromatic, and unforgettable butter chicken this side of the Himalayas.</p>
+                    <p>Our chefs bring decades of culinary heritage, hand-grinding spice blends daily and slow-cooking
+                        our signature <strong>velvet tomato-cream sauce</strong> in copper-bottomed pots. Every
+                        ingredient is chosen with care — from locally sourced chicken to imported whole spices — because
+                        extraordinary food begins with extraordinary ingredients.</p>
+                    <p><strong>Butter Chicken Factory</strong> is far more than a restaurant. It is a gathering place —
+                        where families celebrate milestones, friends linger over chai, and first dates become lasting
+                        memories. Come hungry. <strong>Leave happy.</strong></p>
+                </div>
+                <div class="about-badges">
+                    <div class="badge">Authentic Recipes</div>
+                    <div class="badge">Family Owned</div>
+                    <div class="badge">Dine In &amp; Takeaway</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MENU -->
+    <section id="menu">
+        <div class="section-eyebrow">What We Offer</div>
+        <h2 class="section-title">Our <em>Menu</em></h2>
+        <div class="section-divider"></div>
+        <div class="menu-grid">
+
+            <div class="menu-card reveal">
+                <div class="menu-card-img">
+                    <div class="mc-bg mc-img1"></div>
+                    <div class="menu-card-img-overlay"></div>
+                </div>
+                <div class="menu-card-body">
+                    <div class="menu-card-tag">Starters &amp; Appetisers</div>
+                    <h3 class="menu-card-title">Entrée</h3>
+                    <div class="menu-card-divider"></div>
+                    <ul class="menu-card-items">
+                        <li>Samosa (2 pcs) — golden crispy pastry</li>
+                        <li>Onion Bhaji — spiced onion fritters</li>
+                        <li>Seekh Kebab — minced lamb skewers</li>
+                        <li>Tandoori Wings — smoky clay-oven wings</li>
+                        <li>Mango Chutney Poppadoms</li>
+                    </ul>
+                    <a href="https://www.ordermeal.co.nz/butter-chicken-factory/" target="_blank"
+                        class="menu-card-cta">Order Online</a>
+                </div>
+            </div>
+
+            <div class="menu-card reveal reveal-delay-1">
+                <div class="menu-card-img">
+                    <div class="mc-bg mc-img2"></div>
+                    <div class="menu-card-img-overlay"></div>
+                </div>
+                <div class="menu-card-body">
+                    <div class="menu-card-tag">Signature Curries &amp; Dishes</div>
+                    <h3 class="menu-card-title">Mains</h3>
+                    <div class="menu-card-divider"></div>
+                    <ul class="menu-card-items">
+                        <li>Signature Butter Chicken — our famous dish</li>
+                        <li>Lamb Rogan Josh — slow-cooked perfection</li>
+                        <li>Palak Paneer — spinach &amp; cottage cheese</li>
+                        <li>Prawn Masala — coastal spice blend</li>
+                        <li>Garlic Naan &amp; Saffron Basmati Rice</li>
+                    </ul>
+                    <a href="https://www.ordermeal.co.nz/butter-chicken-factory/" target="_blank"
+                        class="menu-card-cta">Order Online</a>
+                </div>
+            </div>
+
+            <div class="menu-card reveal reveal-delay-2">
+                <div class="menu-card-img">
+                    <div class="mc-bg mc-img3"></div>
+                    <div class="menu-card-img-overlay"></div>
+                </div>
+                <div class="menu-card-body">
+                    <div class="menu-card-tag">Get In Touch</div>
+                    <h3 class="menu-card-title">Contact Us</h3>
+                    <div class="menu-card-divider"></div>
+                    <ul class="menu-card-items">
+                        <li>09-300 6369</li>
+                        <li>
+                            129A Karangahape Road,
+                            Auckland CBD
+                            Auckland 1010</li>
+                        <li>Monday - Thursday : 11:30am - 2:00am</li>
+                        <li>Friday - Saturday : 11:30am - 4:30am</li>
+                        <li>Sunday : 11:30am - 2:00am</li>
+                    </ul>
+                    <a href="https://www.ordermeal.co.nz/butter-chicken-factory/" target="_blank"
+                        class="menu-card-cta">Order Online</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery">
+        <div class="section-eyebrow">Visual Feast</div>
+        <h2 class="section-title">Our <em>Gallery</em></h2>
+        <div class="section-divider"></div>
+        <div class="gallery-grid">
+            <div class="gallery-item reveal">
+                <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=900&q=85" alt="Butter Chicken"
+                    loading="lazy" />
+                <div class="gallery-overlay">
+                </div>
+            </div>
+            <div class="gallery-item reveal reveal-delay-1">
+                <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=600&q=80" alt="Indian Curry"
+                    loading="lazy" />
+                <div class="gallery-overlay">
+                </div>
+            </div>
+            <div class="gallery-item reveal reveal-delay-1">
+                <img src="https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=600&q=80" alt="Naan Bread"
+                    loading="lazy" />
+                <div class="gallery-overlay">
+                </div>
+            </div>
+            <div class="gallery-item reveal reveal-delay-2">
+                <img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=600&q=80" alt="Restaurant"
+                    loading="lazy" />
+                <div class="gallery-overlay">
+                </div>
+            </div>
+            <div class="gallery-item reveal reveal-delay-2">
+                <img src="https://images.unsplash.com/photo-1596797038530-2c107229654b?w=600&q=80" alt="Spices"
+                    loading="lazy" />
+                <div class="gallery-overlay">
+                </div>
+            </div>
+            <div class="gallery-item reveal">
+                <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=900&q=85" alt="Food Spread"
+                    loading="lazy" />
+                <div class="gallery-overlay">
+                </div>
+            </div>
+            <div class="gallery-item reveal reveal-delay-1">
+                <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&q=80" alt="Vegetarian"
+                    loading="lazy" />
+                <div class="gallery-overlay">
+                </div>
+            </div>
+            <div class="gallery-item reveal reveal-delay-2">
+                <img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=600&q=80" alt="Biryani"
+                    loading="lazy" />
+                <div class="gallery-overlay">
+                </div>
+            </div>
+            <div class="gallery-item reveal reveal-delay-1">
+                <img src="https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?w=600&q=80" alt="Tandoori"
+                    loading="lazy" />
+                <div class="gallery-overlay">
+                </div>
+            </div>
+            <div class="gallery-item reveal reveal-delay-2">
+                <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80" alt="Feast"
+                    loading="lazy" />
+                <div class="gallery-overlay">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials">
+        <div class="section-eyebrow">Happy Guests</div>
+        <h2 class="section-title">What People <em>Say</em></h2>
+        <div class="section-divider"></div>
+        <div class="testimonials-wrapper">
+            <div class="testi-outer">
+                <div class="testi-track" id="testiTrack">
+                    <div class="testi-card">
+                        <div class="testi-stars">★★★★★</div>
+                        <p class="testi-text">Hands down the best butter chicken I have ever had outside of India. The
+                            sauce is so rich and velvety, I literally ordered it three times in a week. The naan is
+                            perfectly charred and pillowy. Absolutely outstanding!</p>
+                        <div class="testi-author">
+                            <div class="testi-avatar">S</div>
+                            <div>
+                                <div class="testi-name">Sarah M.</div>
+                                <div class="testi-loc">Whangarei</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testi-card">
+                        <div class="testi-stars">★★★★★</div>
+                        <p class="testi-text">We hosted a family gathering and ordered a large catering spread. Every
+                            single dish was incredible — the lamb rogan josh was fall-apart tender and the samosas were
+                            perfectly crispy. Everyone raved about it!</p>
+                        <div class="testi-author">
+                            <div class="testi-avatar">J</div>
+                            <div>
+                                <div class="testi-name">James T.</div>
+                                <div class="testi-loc">Onerahi</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testi-card">
+                        <div class="testi-stars">★★★★★</div>
+                        <p class="testi-text">The ambience is warm and inviting and the staff genuinely make you feel
+                            like family. My go-to for date nights. The palak paneer is a must-try — so flavourful and
+                            aromatic. Best Indian restaurant in Northland.</p>
+                        <div class="testi-author">
+                            <div class="testi-avatar">A</div>
+                            <div>
+                                <div class="testi-name">Aroha K.</div>
+                                <div class="testi-loc">Ruakaka</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testi-card">
+                        <div class="testi-stars">★★★★★</div>
+                        <p class="testi-text">Ordered online and the food arrived hot, fresh and beautifully packed. The
+                            chicken tikka masala was absolutely divine. Will definitely be ordering weekly — this place
+                            is a true gem in our community!</p>
+                        <div class="testi-author">
+                            <div class="testi-avatar">M</div>
+                            <div>
+                                <div class="testi-name">Mark D.</div>
+                                <div class="testi-loc">Whangarei CBD</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testi-card">
+                        <div class="testi-stars">★★★★★</div>
+                        <p class="testi-text">Visited on a Friday night with the family. The seekh kebabs to start were
+                            incredible and the mains just kept getting better. Our kids loved the mild butter chicken —
+                            declared it the best meal of the year!</p>
+                        <div class="testi-author">
+                            <div class="testi-avatar">P</div>
+                            <div>
+                                <div class="testi-name">Priya N.</div>
+                                <div class="testi-loc">Northland</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="testi-nav">
+                <button class="testi-arrow" id="testiUp" aria-label="Previous">&#8593;</button>
+                <button class="testi-arrow" id="testiDown" aria-label="Next">&#8595;</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAP -->
+    <section id="map">
+        <iframe
+            src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d12769.444521723923!2d174.7611124!3d-36.8577739!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x8eb13c2921b798ba!2sButter%20chicken%20factory!5e0!3m2!1sen!2snz!4v1635266213267!5m2!1sen!2snz"
+            width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+            title="Butter Chicken Factory Map"></iframe>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contact">
+        <div class="footer-inner">
+
+            <div class="footer-col">
+                <h4>Address</h4>
+                <p>
+                    129A Karangahape Road <br>Auckland CBD 1010
+                </p>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <p>
+                    Phone: 09-300 6369<br>
+                    Email: info@butterchicken.co.nz
+                </p>
+            </div>
+            <div class="footer-col">
+                <h4>Opening Hours</h4>
+                <p>
+                    Mon – Sun: 11:00 AM – 2:30 PM<br>
+                    Dinner: 4:30 PM – 9:30 PM
+                </p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>©
+                <script nonce="NjQ5ODk1OTEsMjI0NjE2MDIzMw==">document.write(new Date().getFullYear());</script> all
+                rights reserved. <a href="https://www.ordermeal.co.nz" target="_blank">Website designed by Order
+                    Meal</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- SCROLL TOP -->
+    <button class="scroll-top" id="scrollTop" aria-label="Back to top">↑</button>
+
+    <script>
+        // Preloader
+        window.addEventListener('load', () => {
+            setTimeout(() => document.getElementById('preloader').classList.add('hide'), 2200);
+        });
+
+        // Header scroll
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            header.classList.toggle('scrolled', window.scrollY > 80);
+            document.getElementById('scrollTop').classList.toggle('show', window.scrollY > 400);
+        });
+
+        // Hamburger
+        const ham = document.getElementById('hamburger');
+        const mob = document.getElementById('mobileMenu');
+        const ov = document.getElementById('overlay');
+        function closeMenu() {
+            ham.classList.remove('active');
+            mob.classList.remove('open');
+            ov.classList.remove('show');
+            document.body.style.overflow = '';
+        }
+        ham.addEventListener('click', () => {
+            const open = mob.classList.toggle('open');
+            ham.classList.toggle('active', open);
+            ov.classList.toggle('show', open);
+            document.body.style.overflow = open ? 'hidden' : '';
+        });
+        ov.addEventListener('click', closeMenu);
+        document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', closeMenu));
+
+        // Hero slider
+        const sliderTrack = document.getElementById('sliderTrack');
+        const slides = Array.from(sliderTrack.querySelectorAll('.slide'));
+        const dots = Array.from(document.querySelectorAll('.dot'));
+        let cur = 0, sliderTimer;
+
+        function goTo(n) {
+            slides[cur].classList.remove('active');
+            dots[cur].classList.remove('active');
+            cur = (n + slides.length) % slides.length;
+            slides[cur].classList.add('active');
+            dots[cur].classList.add('active');
+            sliderTrack.style.transform = `translateX(-${cur * 100}%)`;
+            slides.forEach((s, i) => {
+                s.querySelector('.slide-bg').style.transform = i === cur ? 'scale(1)' : 'scale(1.1)';
+            });
+        }
+        function startSlider() { sliderTimer = setInterval(() => goTo(cur + 1), 5500); }
+        function resetSlider() { clearInterval(sliderTimer); startSlider(); }
+
+        document.getElementById('arrowNext').addEventListener('click', () => { goTo(cur + 1); resetSlider(); });
+        document.getElementById('arrowPrev').addEventListener('click', () => { goTo(cur - 1); resetSlider(); });
+        dots.forEach(d => d.addEventListener('click', () => { goTo(+d.dataset.index); resetSlider(); }));
+
+        let tsX = 0;
+        sliderTrack.addEventListener('touchstart', e => { tsX = e.touches[0].clientX; }, { passive: true });
+        sliderTrack.addEventListener('touchend', e => {
+            const dx = e.changedTouches[0].clientX - tsX;
+            if (Math.abs(dx) > 50) { goTo(dx < 0 ? cur + 1 : cur - 1); resetSlider(); }
+        });
+        startSlider();
+
+        // Testimonials vertical slider
+        const testiTrack = document.getElementById('testiTrack');
+        const cards = Array.from(testiTrack.querySelectorAll('.testi-card'));
+        let tCur = 0, tTimer;
+
+        function getCardStep() {
+            if (cards[0]) return cards[0].offsetHeight + 18;
+            return 200;
+        }
+        function testiGoTo(n) {
+            tCur = ((n % cards.length) + cards.length) % cards.length;
+            testiTrack.style.transform = `translateY(-${tCur * getCardStep()}px)`;
+        }
+        function startTesti() { tTimer = setInterval(() => testiGoTo(tCur + 1), 3400); }
+        function resetTesti() { clearInterval(tTimer); startTesti(); }
+
+        document.getElementById('testiUp').addEventListener('click', () => { testiGoTo(tCur - 1); resetTesti(); });
+        document.getElementById('testiDown').addEventListener('click', () => { testiGoTo(tCur + 1); resetTesti(); });
+        startTesti();
+
+        // Scroll reveal
+        const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+        }, { threshold: 0.1 });
+        revealEls.forEach(el => io.observe(el));
+
+        // Scroll top
+        document.getElementById('scrollTop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,1900 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bombay Masala – Authentic Indian Cuisine</title>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='12' fill='%23b22222'/><text y='.9em' font-size='72' font-family='serif' font-weight='bold' fill='white' x='14'>B</text></svg>">
+    <link
+        href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Lato:wght@300;400;700&display=swap"
+        rel="stylesheet">
+    <style>
+        /* ============================================================
+       VARIABLES & RESET
+    ============================================================ */
+        :root {
+            --crimson: #b22222;
+            --crimson-dark: #8b1a1a;
+            --crimson-deep: #6b1414;
+            --gold: #c9902a;
+            --gold-light: #e8b84b;
+            --gold-pale: #f5dfa0;
+            --cream: #fdf5e6;
+            --cream-dark: #f0e0c0;
+            --cream-muted: rgba(253, 245, 230, .78);
+            --white: #fff;
+            --text-dark: #2a1a0a;
+            --text-mid: #5a3a1a;
+            --font-display: 'IM Fell English', serif;
+            --font-body: 'Lato', sans-serif;
+            --transition: all .35s ease;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--cream);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* ============================================================
+       PRELOADER
+    ============================================================ */
+        #preloader {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: var(--crimson-deep);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity .7s ease, visibility .7s ease;
+        }
+
+        #preloader.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .pl-logo {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 6vw, 3.6rem);
+            color: #fff;
+            letter-spacing: .05em;
+            animation: plPulse 1.4s ease-in-out infinite;
+        }
+
+        .pl-logo span {
+            color: var(--gold-light);
+        }
+
+        .pl-dots {
+            display: flex;
+            gap: 10px;
+            margin-top: 22px;
+        }
+
+        .pl-dots span {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--gold-light);
+            animation: plBounce 1.2s ease-in-out infinite;
+        }
+
+        .pl-dots span:nth-child(2) {
+            animation-delay: .2s;
+        }
+
+        .pl-dots span:nth-child(3) {
+            animation-delay: .4s;
+        }
+
+        @keyframes plBounce {
+
+            0%,
+            80%,
+            100% {
+                transform: translateY(0)
+            }
+
+            40% {
+                transform: translateY(-14px)
+            }
+        }
+
+        @keyframes plPulse {
+
+            0%,
+            100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: .6
+            }
+        }
+
+        /* ============================================================
+       NAVBAR
+    ============================================================ */
+        #navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: #aa2b1a;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 48px;
+            box-shadow: 0 4px 28px rgba(0, 0, 0, .35);
+            transition: height .4s ease;
+        }
+
+        #navbar.scrolled {
+            height: 80px;
+        }
+
+        .nav-logo img {
+            height: 50px;
+            max-width: 260px;
+            object-fit: contain;
+            transition: height .4s ease;
+        }
+
+        #navbar.scrolled .nav-logo img {
+            height: 50px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-family: var(--font-body);
+            font-weight: 700;
+            font-size: .78rem;
+            text-transform: uppercase;
+            letter-spacing: 1.8px;
+            color: var(--cream);
+            padding: 8px 12px;
+            position: relative;
+            transition: color .3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 3px;
+            left: 12px;
+            right: 12px;
+            height: 1.5px;
+            background: var(--gold-light);
+            transform: scaleX(0);
+            transition: transform .3s ease;
+            transform-origin: center;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold-light);
+        }
+
+        .nav-links a:hover::after {
+            transform: scaleX(1);
+        }
+
+        .nav-order-btn {
+            background: linear-gradient(135deg, var(--gold), var(--gold-light)) !important;
+            color: var(--crimson-deep) !important;
+            border-radius: 4px;
+            padding: 9px 18px !important;
+            box-shadow: 0 4px 16px rgba(201, 144, 42, .35);
+        }
+
+        .nav-order-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(201, 144, 42, .55) !important;
+        }
+
+        .nav-order-btn::after {
+            display: none !important;
+        }
+/* HEADER */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: rgb(255, 255, 255);
+    border-bottom: 2px solid transparent;
+    transition: border-color .3s, box-shadow .3s, background .3s;
+    padding: 0 2rem;
+}
+
+header.scrolled {
+    border-color: var(--orange);
+    box-shadow: 0 4px 30px rgba(255, 108, 2, .15);
+    background: rgb(255, 255, 255);
+    backdrop-filter: blur(8px);
+}
+
+.nav-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 76px;
+}
+
+.logo img {
+    height: 60px;
+    transition: transform .3s;
+}
+
+.logo:hover img {
+    transform: scale(1.05) rotate(-2deg);
+}
+
+nav.desktop-nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2.5rem;
+    align-items: center;
+}
+
+nav.desktop-nav ul li a {
+    text-decoration: none;
+    color: var(--brown);
+    font-size: .95rem;
+    font-weight: 500;
+    letter-spacing: .04em;
+    position: relative;
+    transition: color .3s;
+}
+
+nav.desktop-nav ul li a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0;
+    height: 2px;
+    background: var(--orange);
+    transition: width .3s;
+}
+
+nav.desktop-nav ul li a:hover { color: var(--orange); }
+nav.desktop-nav ul li a:hover::after { width: 100%; }
+
+.nav-cta {
+    background: var(--orange) !important;
+    color: var(--white) !important;
+    padding: .55rem 1.4rem;
+    border-radius: 50px;
+    box-shadow: 0 4px 20px rgba(255, 108, 2, .35);
+}
+.nav-cta::after { display: none !important; }
+.nav-cta:hover {
+    background: var(--brown) !important;
+    color: var(--cream) !important;
+    transform: translateY(-2px);
+}
+
+/* MOBILE ORDER BAR — hidden on desktop */
+.mobile-order-bar {
+    display: none;
+    background: var(--orange);
+    padding: 11px 16px;
+    text-align: center;
+    position: fixed;
+    top: 76px;
+    left: 0;
+    right: 0;
+    z-index: 999;
+}
+
+.mobile-order-bar a {
+    font-weight: 700;
+    font-size: .85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--white);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+}
+
+/* HAMBURGER */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 6px;
+    z-index: 1010;
+}
+
+.hamburger span {
+    display: block;
+    width: 26px;
+    height: 2px;
+    background: var(--brown);
+    border-radius: 2px;
+    transition: transform .35s, opacity .35s;
+}
+
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* OVERLAY */
+.nav-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .5);
+    z-index: 1004;
+}
+.nav-overlay.open { display: block; }
+
+/* SIDE DRAWER */
+.mobile-nav {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 270px;
+    background: var(--brown);
+    z-index: 1005;
+    padding: 90px 0 40px;
+    transform: translateX(100%);
+    transition: transform .4s cubic-bezier(.77, 0, .18, 1);
+    box-shadow: -8px 0 32px rgba(0, 0, 0, .4);
+    display: flex;
+    flex-direction: column;
+}
+
+.mobile-nav.open { transform: translateX(0); }
+
+.mobile-nav a {
+    font-weight: 600;
+    font-size: .88rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--cream);
+    padding: 15px 30px;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255, 241, 222, .08);
+    transition: background .25s, color .25s;
+}
+
+.mobile-nav a:hover {
+    background: rgba(255, 241, 222, .06);
+    color: var(--orange);
+}
+
+.mob-order-link {
+    margin: 22px 30px 0;
+    background: var(--orange) !important;
+    color: var(--white) !important;
+    text-align: center;
+    padding: 13px 16px !important;
+    border-radius: 50px;
+    font-size: .85rem !important;
+    letter-spacing: 1.5px !important;
+    border-bottom: none !important;
+    box-shadow: 0 4px 20px rgba(255, 108, 2, .35);
+    transition: background .3s !important;
+}
+
+.mob-order-link:hover {
+    background: var(--cream) !important;
+    color: var(--brown) !important;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    nav.desktop-nav { display: none; }
+    .hamburger { display: flex; }
+    .mobile-order-bar { display: block; }
+
+    /* push page content down to account for header + order bar */
+    body { padding-top: calc(76px + 40px); }
+}
+        /* ============================================================
+       HERO — desktop fade slider
+    ============================================================ */
+        #home {
+            position: relative;
+            width: 100%;
+            height: 560px;
+            overflow: hidden;
+        }
+
+        .hero-border-top {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            z-index: 10;
+            background: linear-gradient(90deg, transparent, var(--gold) 30%, var(--gold-light) 50%, var(--gold) 70%, transparent);
+        }
+
+        .hero-slider {
+            position: absolute;
+            inset: 0;
+        }
+
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1.2s ease-in-out;
+            z-index: 0;
+        }
+
+        .hero-slide.active {
+            opacity: 1;
+            z-index: 1;
+        }
+
+        .hero-slide::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom,
+                    rgba(10, 3, 3, .3) 0%, rgba(10, 3, 3, .08) 40%, rgba(10, 3, 3, .6) 100%);
+        }
+
+        /* Arrows */
+        .hero-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 7;
+            background: rgba(107, 20, 20, .55);
+            border: 1px solid rgba(201, 144, 42, .35);
+            color: var(--gold-light);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: background .3s, transform .3s;
+            backdrop-filter: blur(4px);
+        }
+
+        .hero-arrow:hover {
+            background: var(--crimson);
+            transform: translateY(-50%) scale(1.08);
+        }
+
+        .hero-arrow.prev {
+            left: 22px;
+        }
+
+        .hero-arrow.next {
+            right: 22px;
+        }
+
+        /* Dots */
+        .hero-dots {
+            position: absolute;
+            bottom: 26px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 6;
+            display: flex;
+            gap: 8px;
+        }
+
+        .hero-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: rgba(245, 234, 215, .35);
+            cursor: pointer;
+            transition: var(--transition);
+            border: 1px solid rgba(212, 168, 42, .4);
+        }
+
+        .hero-dot.active {
+            background: var(--gold-light);
+            border-color: var(--gold-light);
+            transform: scale(1.35);
+        }
+
+        /* Mobile swipe slider */
+        .hero-mobile-slider {
+            display: none;
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            overflow: hidden;
+        }
+
+        .hero-mobile-track {
+            display: flex;
+            height: 100%;
+            transition: transform .7s cubic-bezier(.77, 0, .18, 1);
+            will-change: transform;
+        }
+
+        .hero-mobile-slide {
+            min-width: 100%;
+            height: 100%;
+        }
+
+        .hero-mobile-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* ============================================================
+       SHARED
+    ============================================================ */
+        .section-pad {
+            padding: 90px 40px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 56px;
+        }
+
+        .section-eyebrow {
+            font-family: var(--font-body);
+            font-weight: 700;
+            letter-spacing: 5px;
+            font-size: .7rem;
+            text-transform: uppercase;
+            color: var(--gold);
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.9rem, 4vw, 3rem);
+            color: var(--crimson-dark);
+            line-height: 1.1;
+        }
+
+        .word-highlight {
+            color: var(--gold);
+        }
+
+        .section-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .divider-line {
+            width: 60px;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        .divider-gem {
+            width: 8px;
+            height: 8px;
+            background: var(--gold);
+            transform: rotate(45deg);
+        }
+
+        /* inverted for dark sections */
+        .inv .section-title {
+            color: var(--gold-light);
+        }
+
+        .inv .section-eyebrow {
+            color: var(--gold-pale);
+        }
+
+        .inv .divider-line,
+        .inv .divider-gem {
+            background: var(--gold-light);
+        }
+
+        /* ============================================================
+       ABOUT
+    ============================================================ */
+        #about {
+            background: linear-gradient(135deg, var(--cream) 0%, #fde9cc 100%);
+        }
+
+        .about-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1.35fr;
+            gap: 68px;
+            align-items: center;
+        }
+
+        .about-visual {
+            position: relative;
+        }
+
+        .about-img-frame {
+            width: 100%;
+            border: 2px solid var(--crimson);
+            border-radius: 6px;
+            overflow: hidden;
+            line-height: 0;
+            /* removes tiny bottom gap */
+            background: none;
+            /* remove red background fill */
+        }
+
+        /* Make image fully fill frame */
+        .about-image {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        .about-img-pattern {
+            position: absolute;
+            inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23e8b84b' fill-opacity='0.12'%3E%3Cpath d='M20 0L40 20L20 40L0 20z'/%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .about-icon-text {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            font-family: var(--font-display);
+        }
+
+        .about-icon-text .big-b {
+            font-size: 10rem;
+            color: rgba(255, 255, 255, .08);
+            line-height: 1;
+            display: block;
+        }
+
+        .about-icon-text .tagline {
+            font-size: 1.1rem;
+            color: var(--gold-light);
+            letter-spacing: 4px;
+            font-style: italic;
+            margin-top: -28px;
+            display: block;
+        }
+
+        .about-badge {
+            position: absolute;
+            bottom: -20px;
+            right: -18px;
+            width: 88px;
+            height: 88px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            box-shadow: 0 4px 24px rgba(201, 144, 42, .35);
+        }
+
+        .about-badge .num {
+            font-family: var(--font-display);
+            font-size: 1.6rem;
+            color: var(--crimson-deep);
+            line-height: 1;
+        }
+
+        .about-badge .lbl {
+            font-size: .52rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: var(--crimson-deep);
+            text-transform: uppercase;
+        }
+
+        .about-text p {
+            font-size: .98rem;
+            line-height: 1.9;
+            color: var(--text-mid);
+            margin-bottom: 16px;
+            font-weight: 300;
+        }
+
+        .about-text p:first-of-type {
+            font-size: 1.08rem;
+        }
+
+        .about-text p:first-of-type::first-letter {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            float: left;
+            line-height: .78;
+            margin-right: 8px;
+            color: var(--crimson);
+            margin-top: 8px;
+        }
+
+        .about-highlight {
+            display: flex;
+            gap: 28px;
+            margin-top: 28px;
+            flex-wrap: wrap;
+        }
+
+        .highlight-item {
+            text-align: center;
+        }
+
+        .highlight-item .h-num {
+            font-family: var(--font-display);
+            font-size: 1.9rem;
+            color: var(--crimson);
+            display: block;
+        }
+
+        .highlight-item .h-label {
+            font-size: .72rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--gold);
+        }
+
+        /* ============================================================
+   ABOUT
+============================================================ */
+
+        #about {
+            background: linear-gradient(135deg, var(--cream) 0%, #fde9cc 100%);
+        }
+
+        /* Layout */
+        .about-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 70px;
+            /* space between image and text */
+            align-items: center;
+        }
+
+        /* Image Side */
+        .about-visual {
+            position: relative;
+        }
+
+        .about-img-frame {
+            width: 100%;
+            border: 2px solid var(--crimson);
+            /* RED FRAME ONLY */
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .about-image {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Text Side */
+        .about-text p {
+            font-size: 1rem;
+            line-height: 1.9;
+            color: var(--text-mid);
+            margin-bottom: 18px;
+        }
+
+        /* Remove old decorative elements */
+        .about-img-pattern,
+        .about-icon-text,
+        .about-badge,
+        .about-highlight {
+            display: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .about-inner {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
+        /* ============================================================
+       MENU (4 cards)
+    ============================================================ */
+        /* ============================================================
+   MENU
+============================================================ */
+
+        #menu {
+            background: var(--crimson-deep);
+            padding: 100px 60px;
+        }
+
+
+        .menu-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        /* Bigger Cards */
+        .menu-card {
+            position: relative;
+            height: 440px;
+            /* increased height */
+            border-radius: 10px;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+            cursor: pointer;
+            transition: transform .5s cubic-bezier(.23, 1, .32, 1),
+                box-shadow .5s;
+        }
+
+        /* Hover */
+        .menu-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 35px 70px rgba(0, 0, 0, .55);
+        }
+
+        /* Background Image */
+        .card-bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            transition: transform .7s cubic-bezier(.23, 1, .32, 1);
+        }
+
+        .menu-card:hover .card-bg {
+            transform: scale(1.08);
+        }
+
+        /* Overlay */
+        .card-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top,
+                    rgba(107, 20, 20, .95) 0%,
+                    rgba(107, 20, 20, .55) 0%,
+                    rgba(0, 0, 0, .15) 100%);
+        }
+
+        /* Border */
+        .card-border {
+            position: absolute;
+            inset: 0;
+            border: 1px solid rgba(201, 144, 42, .25);
+            border-radius: 10px;
+            pointer-events: none;
+            transition: border-color .4s;
+        }
+
+        .menu-card:hover .card-border {
+            border-color: rgba(201, 144, 42, .6);
+        }
+
+        /* Content */
+        .card-content {
+            position: relative;
+            z-index: 2;
+            padding: 30px 28px;
+            width: 100%;
+        }
+
+        .card-content h3 {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            /* slightly bigger */
+            color: #fff;
+            transition: color .3s;
+        }
+
+        .menu-card:hover .card-content h3 {
+            color: var(--gold-light);
+        }
+
+        .card-line {
+            width: 42px;
+            height: 2px;
+            background: var(--gold);
+            margin: 14px 0;
+            transition: width .4s;
+        }
+
+        .menu-card:hover .card-line {
+            width: 70px;
+        }
+
+        .card-sub {
+            font-size: .8rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, .7);
+        }
+
+        /* Responsive */
+        @media (max-width: 1100px) {
+            .menu-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 700px) {
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .menu-card {
+                height: 380px;
+            }
+        }
+
+        /* ============================================================
+       RESERVATION
+    ============================================================ */
+        #reservation {
+            background: linear-gradient(135deg, var(--cream) 0%, #fde9cc 100%);
+            padding: 90px 40px;
+        }
+
+        .reservation-inner {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .reservation-iframe-wrap {
+            border: 2px solid rgba(178, 34, 34, .15);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 16px 48px rgba(178, 34, 34, .12);
+        }
+
+        /* ============================================================
+       GALLERY
+    ============================================================ */
+        #gallery {
+            background: var(--crimson-dark);
+            padding: 90px 40px;
+        }
+
+        .gallery-grid {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(2, 240px);
+            gap: 12px;
+        }
+
+        .gallery-item {
+            border-radius: 6px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .gallery-item:nth-child(1) {
+            grid-column: span 2;
+        }
+
+        .gallery-item:nth-child(5) {
+            grid-column: span 2;
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: transform .6s cubic-bezier(.23, 1, .32, 1);
+        }
+
+        /* Gradient placeholders */
+        .gallery-item:nth-child(1) .gallery-img {
+            background: linear-gradient(135deg, #8b1a1a, #c9902a);
+        }
+
+        .gallery-item:nth-child(2) .gallery-img {
+            background: linear-gradient(135deg, #6b1414, #b22222);
+        }
+
+        .gallery-item:nth-child(3) .gallery-img {
+            background: linear-gradient(135deg, #a01818, #e8b84b);
+        }
+
+        .gallery-item:nth-child(4) .gallery-img {
+            background: linear-gradient(135deg, #4a0e0e, #8b1a1a);
+        }
+
+        .gallery-item:nth-child(5) .gallery-img {
+            background: linear-gradient(135deg, #b22222, #c9902a);
+        }
+
+        .gallery-item:nth-child(6) .gallery-img {
+            background: linear-gradient(135deg, #c9902a, #6b1414);
+        }
+
+        .gallery-item:nth-child(7) .gallery-img {
+            background: linear-gradient(135deg, #8b1a1a, #2a0808);
+        }
+
+        .gallery-item:nth-child(8) .gallery-img {
+            background: linear-gradient(135deg, #e8b84b, #b22222);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(107, 20, 20, .85), rgba(50, 10, 10, .7));
+            opacity: 0;
+            transition: opacity .4s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .gallery-overlay-icon {
+            font-size: 1.8rem;
+            color: var(--gold-light);
+        }
+
+        .gallery-overlay-text {
+            font-family: var(--font-body);
+            font-size: .72rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--cream);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.08);
+        }
+
+        /* ============================================================
+       MAP
+    ============================================================ */
+        #map {
+            line-height: 0;
+        }
+
+        #map iframe {
+            display: block;
+            width: 100%;
+            height: 365px;
+            border: 0;
+        }
+
+        /* ============================================================
+       FOOTER  (3 columns)
+    ============================================================ */
+        #footer {
+            background-color: #aa2b1a;
+            padding: 70px 40px 0;
+        }
+
+        .footer-top {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.7fr 1fr 1fr;
+            gap: 52px;
+            padding-bottom: 50px;
+            border-bottom: 1px solid rgba(201, 144, 42, .2);
+        }
+
+        /* Brand */
+        .footer-brand-col img {
+            height: 70px;
+            margin-bottom: 16px;
+            object-fit: contain;
+        }
+
+        .footer-brand-col p {
+            font-size: .87rem;
+            line-height: 1.85;
+            color: rgb(255, 255, 255);
+            max-width: 280px;
+            margin-bottom: 20px;
+        }
+
+
+
+        /* Column title */
+        .footer-col-title {
+            font-family: var(--font-display);
+            font-size: 1.05rem;
+            color: var(--gold-light);
+            margin-bottom: 18px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(201, 144, 42, .25);
+        }
+
+        /* Info row */
+        .footer-info-item {
+            display: flex;
+            gap: 11px;
+            margin-bottom: 16px;
+            align-items: flex-start;
+        }
+
+        .footer-info-icon {
+            color: var(--gold);
+            font-size: .9rem;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        .footer-info-text {
+            font-size: .84rem;
+            color: rgb(255, 255, 255);
+            line-height: 1.65;
+        }
+
+        .footer-info-label {
+            font-weight: 700;
+            color: rgb(255, 255, 255);
+            font-size: .67rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 3px;
+        }
+
+        /* Order button in footer */
+        .footer-order-btn {
+            display: inline-block;
+            margin-top: 10px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: var(--crimson-deep);
+            font-family: var(--font-body);
+            font-weight: 700;
+            font-size: .78rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 11px 22px;
+            border-radius: 4px;
+            box-shadow: 0 4px 16px rgba(201, 144, 42, .25);
+            transition: transform .3s, box-shadow .3s;
+        }
+
+        .footer-order-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(201, 144, 42, .45);
+        }
+
+        /* Copyright */
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 22px 0;
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            font-size: .8rem;
+            color: rgb(255, 255, 255);
+            letter-spacing: .5px;
+        }
+
+        .footer-bottom a {
+            color: var(--gold-light);
+            transition: color .25s;
+        }
+
+        .footer-bottom a:hover {
+            color: #fff;
+        }
+
+        /* ============================================================
+       SCROLL REVEAL
+    ============================================================ */
+        .reveal {
+            opacity: 0;
+            transform: translateY(36px);
+            transition: opacity .8s ease, transform .8s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+        @media (max-width: 1100px) {
+            .menu-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-top {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .footer-brand-col {
+                grid-column: span 2;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(3, 1fr);
+                grid-template-rows: repeat(3, 190px);
+            }
+
+            .gallery-item:nth-child(5) {
+                grid-column: span 1;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .about-inner {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .about-visual {
+                max-width: 400px;
+                margin: 0 auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+
+            /* Navbar */
+            #navbar {
+                height: 80px;
+                padding: 0 20px;
+            }
+
+            #navbar.scrolled {
+                height: 62px;
+            }
+
+            .nav-logo img {
+                height: 54px;
+            }
+
+            #navbar.scrolled .nav-logo img {
+                height: 42px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            /* Mobile order bar */
+            .mobile-order-bar {
+                display: block;
+            }
+
+            /* Hero */
+            #home {
+                height: 420px;
+            }
+
+            .hero-slider {
+                display: none;
+            }
+
+            .hero-mobile-slider {
+                display: block;
+            }
+
+            .hero-arrow {
+                display: none;
+            }
+
+            /* Sections */
+            #about,
+            #reservation {
+                padding: 60px 20px;
+            }
+
+            #menu {
+                padding: 60px 20px;
+            }
+
+            #gallery {
+                padding: 60px 20px;
+            }
+
+            .section-pad {
+                padding: 60px 20px;
+            }
+
+            /* Menu cards */
+            .menu-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 12px;
+            }
+
+            .menu-card {
+                height: 260px;
+            }
+
+            /* Gallery */
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                grid-auto-rows: 170px;
+            }
+
+            .gallery-item:nth-child(1),
+            .gallery-item:nth-child(5) {
+                grid-column: span 2;
+                height: 210px;
+            }
+
+            /* Footer */
+            .footer-top {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .footer-brand-col {
+                grid-column: span 1;
+            }
+
+            #footer {
+                padding: 50px 24px 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            #home {
+                height: 300px;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .menu-card {
+                height: 220px;
+            }
+
+            .about-highlight {
+                justify-content: center;
+            }
+
+            .hero-dots {
+                bottom: 12px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                grid-auto-rows: 180px;
+            }
+
+            .gallery-item:nth-child(1),
+            .gallery-item:nth-child(5) {
+                grid-column: span 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ======================== PRELOADER ======================== -->
+    <div id="preloader">
+        <div class="pl-logo">Bombay <span>Masala</span></div>
+        <div class="pl-dots"><span></span><span></span><span></span></div>
+    </div>
+
+    <!-- ======================== NAVBAR ======================== -->
+    <nav id="navbar">
+        <div class="nav-logo">
+            <a href="#home"><img src="logo (1).png" Bombay Masala"></a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <!-- <li><a href="#reservation">Reservation</a></li> -->
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#footer">Contact Us</a></li>
+            <li><a href="https://www.ordermeal.co.nz/bombay-masala-palmerston-north/" target="_blank"
+                    class="nav-order-btn">Order Online</a></li>
+        </ul>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- Mobile full-width order bar -->
+    <div class="mobile-order-bar">
+        <a href="https://www.ordermeal.co.nz/bombay-masala-palmerston-north/" target="_blank">Order Online</a>
+    </div>
+
+    <!-- Side drawer overlay + nav -->
+    <div class="nav-overlay" id="navOverlay"></div>
+    <nav class="mobile-nav" id="mobileNav">
+        <a href="#home" onclick="closeMobileNav()">Home</a>
+        <a href="#about" onclick="closeMobileNav()">About Us</a>
+        <a href="#menu" onclick="closeMobileNav()">Menu</a>
+        <!-- <a href="#reservation" onclick="closeMobileNav()">Reservation</a> -->
+        <a href="#gallery" onclick="closeMobileNav()">Gallery</a>
+        <a href="#footer" onclick="closeMobileNav()">Contact Us</a>
+        <a href="https://www.ordermeal.co.nz/bombay-masala-palmerston-north/" target="_blank"
+            class="mob-order-link">Order Online</a>
+    </nav>
+
+    <!-- ======================== HERO SLIDER ======================== -->
+    <section id="home">
+        <div class="hero-border-top"></div>
+
+        <!-- Desktop: opacity-fade slider (4 images, no text, no buttons) -->
+        <div class="hero-slider" id="heroSlider">
+            <div class="hero-slide active" style="background-image:url('./images/slide1.jpg')">
+            </div>
+            <div class="hero-slide" style="background-image:url('./images/slide2.jpg')">
+            </div>
+            <div class="hero-slide" style="background-image:url('./images/slide4.jpg')">
+            </div>
+            <div class="hero-slide" style="background-image:url('./images/slide5.jpg')">
+            </div>
+        </div>
+
+        <!-- Arrows -->
+        <button class="hero-arrow prev" id="heroPrev" aria-label="Previous">&#8592;</button>
+        <button class="hero-arrow next" id="heroNext" aria-label="Next">&#8594;</button>
+
+        <!-- Dots -->
+        <div class="hero-dots" id="heroDots">
+            <div class="hero-dot active" data-index="0"></div>
+            <div class="hero-dot" data-index="1"></div>
+            <div class="hero-dot" data-index="2"></div>
+            <div class="hero-dot" data-index="3"></div>
+        </div>
+
+        <!-- Mobile: touch/swipe image track -->
+        <div class="hero-mobile-slider" id="heroMobileSlider">
+            <div class="hero-mobile-track" id="heroMobileTrack">
+                <div class="hero-mobile-slide"><img src="./images/slide1.jpg" alt="Indian curry" loading="eager"></div>
+                <div class="hero-mobile-slide"><img src="./images/slide2.jpg" alt="Indian spices" loading="lazy"></div>
+                <div class="hero-mobile-slide"><img src="./images/slide4.jpg" alt="Indian biryani" loading="lazy"></div>
+                <div class="hero-mobile-slide"><img src="./images/slide5.jpg" alt="Indian tandoor" loading="lazy"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== ABOUT ======================== -->
+    <section id="about" class="section-pad">
+        <div class="section-header reveal">
+            <span class="section-eyebrow">Our Heritage</span>
+            <h2 class="section-title">About <span class="word-highlight">Bombay Masala</span></h2>
+            <div class="section-divider">
+                <div class="divider-line"></div>
+                <div class="divider-gem"></div>
+                <div class="divider-line"></div>
+            </div>
+        </div>
+
+        <div class="about-inner">
+
+            <!-- LEFT IMAGE -->
+            <div class="about-visual reveal">
+                <div class="about-img-frame">
+                    <img src="images/home.jpg" alt="About Bombay Masala" class="about-image">
+                </div>
+            </div>
+
+            <!-- RIGHT TEXT -->
+            <div class="about-text reveal">
+                <p>Namasthe, welcome to Bombay Masala. A small shop located at the corner of Botanical Road and
+                    Featherston Street has become everything to us. Over the years we have won the hearts of the great
+                    people of Palmy with our tasty and authentic Indian food.</p>
+
+                <p>The owner of Bombay Masala has worked in the food industry for over 25 years in some of the
+                    world-renowned restaurants and hotels. He started this shop in the hopes of providing the true
+                    authentic flavour of India to Kiwis.</p>
+
+                <p>We have over 100 dishes on our menu — from street food of Bombay (now known as Mumbai) to some of the
+                    most popular dishes from Southern India. We take pride in our food and we love serving you wonderful
+                    people.</p>
+
+                <p>Here at Bombay Masala, we are constantly striving to improve our service and quality in order to give
+                    our customers the very best experience. We would like to thank everyone who has supported us over
+                    the years and become part of our small family.</p>
+            </div>
+
+        </div>
+    </section>
+    <!-- ======================== MENU ======================== -->
+    <section id="menu">
+        <div class="menu-container">
+            <div class="section-header reveal inv">
+                <span class="section-eyebrow">Explore</span>
+                <h2 class="section-title">Our <span class="word-highlight">Menu</span></h2>
+                <div class="section-divider">
+                    <div class="divider-line"></div>
+                    <div class="divider-gem"></div>
+                    <div class="divider-line"></div>
+                </div>
+            </div>
+            <div class="menu-grid">
+                <a href="https://www.ordermeal.co.nz/bombay-masala-palmerston-north/#menu5211" target="_blank"
+                    rel="noopener" class="menu-card reveal">
+                    <div class="card-bg" style="background-image:url('./images/entree.jpg')">
+                    </div>
+                    <div class="card-overlay"></div>
+                    <div class="card-border"></div>
+                    <div class="card-content">
+                        <h3>Entr&eacute;es</h3>
+                        <div class="card-line"></div>
+                    </div>
+                </a>
+                <a href="https://www.ordermeal.co.nz/bombay-masala-palmerston-north/#menu5212" target="_blank"
+                    rel="noopener" class="menu-card reveal" style="transition-delay:.1s">
+                    <div class="card-bg"
+                        style="background-image:url('https://ordermeal.blob.core.windows.net/omc/media/food/547/lamb-jalfrezi-397abbcac7.png')">
+                    </div>
+                    <div class="card-overlay"></div>
+                    <div class="card-border"></div>
+                    <div class="card-content">
+                        <h3>Mains</h3>
+                        <div class="card-line"></div>
+                    </div>
+                </a>
+                <a href="#footer-contact" class="menu-card reveal" style="transition-delay:.3s">
+                    <div class="card-bg"
+                        style="background-image:url('https://plus.unsplash.com/premium_photo-1675842663249-a8b70103dbaa?q=80&w=1170&auto=format&fit=crop')">
+                    </div>
+                    <div class="card-overlay"></div>
+                    <div class="card-border"></div>
+                    <div class="card-content">
+                        <h3>Contact Us</h3>
+                        <div class="card-line"></div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== RESERVATION ========================
+    <section id="reservation">
+        <div class="section-header reveal">
+            <span class="section-eyebrow">Book a Table</span>
+            <h2 class="section-title">Make a <span class="word-highlight">Reservation</span></h2>
+            <div class="section-divider">
+                <div class="divider-line"></div>
+                <div class="divider-gem"></div>
+                <div class="divider-line"></div>
+            </div>
+        </div>
+        <div class="reservation-inner reveal">
+            <div class="reservation-iframe-wrap">
+                <iframe src="https://www.ordermeal.co.nz/book/feast-india-restaurant-and-takeaway-onerahi/"
+                    scrolling="no" id="restaurantBooking" name="restaurantBooking" width="100%" frameborder="0"
+                    style="overflow:hidden;height:450px;display:block;"></iframe>
+            </div>
+        </div>
+    </section> -->
+
+    <!-- ======================== GALLERY ======================== -->
+    <section id="gallery">
+        <div class="section-header reveal inv">
+            <span class="section-eyebrow">Visual Stories</span>
+            <h2 class="section-title">Our <span class="word-highlight">Gallery</span></h2>
+            <div class="section-divider">
+                <div class="divider-line"></div>
+                <div class="divider-gem"></div>
+                <div class="divider-line"></div>
+            </div>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item reveal">
+                <div class="gallery-img">
+                    <img src="./images/gallery1.jpg" alt="" srcset="">
+                    <div class="gallery-overlay">
+                        <div class="gallery-overlay-icon">✦</div>
+                    </div>
+                </div>
+            </div>
+            <div class="gallery-item reveal" style="transition-delay:.08s">
+                <div class="gallery-img">
+                    <img src="./images/gallery2.jpg" alt="" srcset="">
+
+                    <div class="gallery-overlay">
+                        <div class="gallery-overlay-icon">✦</div>
+                    </div>
+                </div>
+            </div>
+            <div class="gallery-item reveal" style="transition-delay:.14s">
+                <div class="gallery-img">
+                    <img src="./images/gallery3.jpg" alt="" srcset="">
+
+                    <div class="gallery-overlay">
+                        <div class="gallery-overlay-icon">✦</div>
+                    </div>
+                </div>
+            </div>
+            <div class="gallery-item reveal" style="transition-delay:.2s">
+                <div class="gallery-img">
+                    <img src="./images/gallery5.avif" alt="" srcset="">
+
+                    <div class="gallery-overlay">
+                        <div class="gallery-overlay-icon">✦</div>
+                    </div>
+                </div>
+            </div>
+            <div class="gallery-item reveal" style="transition-delay:.26s">
+                <div class="gallery-img">
+                    <img src="./images/gallery6.jpg" alt="" srcset="">
+
+                    <div class="gallery-overlay">
+                        <div class="gallery-overlay-icon">✦</div>
+                    </div>
+                </div>
+            </div>
+            <div class="gallery-item reveal" style="transition-delay:.32s">
+                <div class="gallery-img">
+                    <img src="./images/gallery7.jpg" alt="" srcset="">
+
+                    <div class="gallery-overlay">
+                        <div class="gallery-overlay-icon">✦</div>
+                    </div>
+                </div>
+            </div>
+            <!-- <div class="gallery-item reveal" style="transition-delay:.38s">
+                <div class="gallery-img">
+                    <img src="./images/gallery8.jpg" alt="" srcset="">
+
+                    <div class="gallery-overlay">
+                        <div class="gallery-overlay-icon">✦</div>
+                    </div>
+                </div>
+            </div>
+            <div class="gallery-item reveal" style="transition-delay:.44s">
+                <div class="gallery-img">
+                    <img src="./images/gallery9.avif" alt="" srcset="">
+
+                    <div class="gallery-overlay">
+                        <div class="gallery-overlay-icon">✦</div>
+                    </div>
+                </div>
+            </div> -->
+        </div>
+    </section>
+
+    <!-- ======================== MAP ======================== -->
+    <section id="map">
+        <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3128.1!2d175.6085!3d-40.3551!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6d41a16c7e1f7a4d%3A0x500ef868479a7c0!2s127%20Botanical%20Rd%2C%20Takaro%2C%20Palmerston%20North%204412%2C%20New%20Zealand!5e0!3m2!1sen!2snz!4v1620000000000!5m2!1sen!2snz"
+            width="100%" height="365" style="border:0;display:block;" allowfullscreen="" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade" title="Bombay Masala Location">
+        </iframe>
+    </section>
+
+    <!-- ======================== FOOTER (3 columns) ======================== -->
+    <footer id="footer">
+        <div class="footer-top" id="footer-contact">
+
+            <!-- Col 1: Brand -->
+            <div class="footer-brand-col">
+                <img src="./logo (1).png" alt="Bombay Masala Logo">
+                <p>Bringing the authentic flavours of India to Palmerston North. Over 100 dishes crafted with love,
+                    tradition, and the finest spices — since 2006.</p>
+            </div>
+
+            <!-- Col 2: Location + Hours -->
+            <div>
+                <div class="footer-col-title">Location &amp; Hours</div>
+                <div class="footer-info-item">
+                    <span class="footer-info-icon">📍</span>
+                    <div class="footer-info-text">
+                        <div class="footer-info-label">Address</div>
+                        127 Botanical Road, Takaro<br>Palmerston North 4412<br>New Zealand
+                    </div>
+                </div>
+                <div class="footer-info-item">
+                    <span class="footer-info-icon">🕐</span>
+                    <div class="footer-info-text">
+                        <div class="footer-info-label">Opening Hours</div>
+                        Mon – Sat: 11:00am – 9:30pm<br>Sunday: 2:00pm – 8:00pm
+                    </div>
+                </div>
+            </div>
+
+            <!-- Col 3: Contact -->
+            <div>
+                <div class="footer-col-title">Contact Us</div>
+                <div class="footer-info-item">
+                    <span class="footer-info-icon">📞</span>
+                    <div class="footer-info-text">
+                        <div class="footer-info-label">Phone</div>
+                        <a href="tel:063580714" style="color:rgba(255,255,255,.6);transition:color .25s"
+                            onmouseover="this.style.color='#e8b84b'"
+                            onmouseout="this.style.color='rgba(255,255,255,.6)'">06-358 0714</a>
+                    </div>
+                </div>
+                <div class="footer-info-item">
+                    <span class="footer-info-icon">🛒</span>
+                    <div class="footer-info-text">
+                        <div class="footer-info-label">Order Online</div>
+                        <a href="https://www.ordermeal.co.nz/bombay-masala-palmerston-north/" target="_blank"
+                            class="footer-order-btn">Order Online</a>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+        <div class="footer-bottom">
+            <p>©&nbsp;
+                <script>document.write(new Date().getFullYear())</script>&nbsp;All Rights Reserved.&nbsp;
+                <a href="https://www.ordermeal.co.nz" target="_blank">Website Designed by Order Meal</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- ======================== SCRIPTS ======================== -->
+    <script src="https://static.omcs.ordermeal.co/js/iframeResizer.min.js"></script>
+    <script>
+        try { iFrameResize({ log: false, checkOrigin: false }, '#restaurantBooking'); } catch (e) { }
+    </script>
+    <script>
+        /* ---------- Preloader ---------- */
+        window.addEventListener('load', () => {
+            setTimeout(() => document.getElementById('preloader').classList.add('hidden'), 1100);
+        });
+
+        /* ---------- Navbar shrink ---------- */
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 60);
+        }, { passive: true });
+
+        /* ---------- Mobile nav drawer ---------- */
+        const hamburger = document.getElementById('hamburger');
+        const mobileNav = document.getElementById('mobileNav');
+        const navOverlay = document.getElementById('navOverlay');
+
+        function openMobileNav() {
+            hamburger.classList.add('open');
+            mobileNav.classList.add('open');
+            navOverlay.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeMobileNav() {
+            hamburger.classList.remove('open');
+            mobileNav.classList.remove('open');
+            navOverlay.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+        hamburger.addEventListener('click', () => mobileNav.classList.contains('open') ? closeMobileNav() : openMobileNav());
+        navOverlay.addEventListener('click', closeMobileNav);
+
+        /* ---------- Desktop Hero Slider ---------- */
+        (function () {
+            const slides = document.querySelectorAll('.hero-slide');
+            const dots = document.querySelectorAll('.hero-dot');
+            const prevBtn = document.getElementById('heroPrev');
+            const nextBtn = document.getElementById('heroNext');
+            const TOTAL = slides.length;
+            let cur = 0;
+            let timer;
+
+            function goTo(n) {
+                slides[cur].classList.remove('active');
+                dots[cur].classList.remove('active');
+                cur = (n + TOTAL) % TOTAL;
+                slides[cur].classList.add('active');
+                dots[cur].classList.add('active');
+            }
+            function startAuto() { timer = setInterval(() => goTo(cur + 1), 5000); }
+            function resetAuto() { clearInterval(timer); startAuto(); }
+
+            dots.forEach(d => d.addEventListener('click', () => { goTo(+d.dataset.index); resetAuto(); }));
+            prevBtn.addEventListener('click', () => { goTo(cur - 1); resetAuto(); });
+            nextBtn.addEventListener('click', () => { goTo(cur + 1); resetAuto(); });
+            startAuto();
+        })();
+
+        /* ---------- Mobile Hero Slider (swipe) ---------- */
+        (function () {
+            const track = document.getElementById('heroMobileTrack');
+            if (!track) return;
+            const TOTAL = 4;
+            let idx = 0;
+            let startX = 0;
+            let timer;
+
+            function goTo(n) {
+                idx = (n + TOTAL) % TOTAL;
+                track.style.transform = `translateX(-${idx * 100}%)`;
+            }
+            function startAuto() { timer = setInterval(() => goTo(idx + 1), 4500); }
+            function resetAuto() { clearInterval(timer); startAuto(); }
+
+            track.parentElement.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+            track.parentElement.addEventListener('touchend', e => {
+                const diff = startX - e.changedTouches[0].clientX;
+                if (Math.abs(diff) > 40) { goTo(diff > 0 ? idx + 1 : idx - 1); resetAuto(); }
+            });
+            startAuto();
+        })();
+
+        /* ---------- Scroll reveal ---------- */
+        (function () {
+            const els = document.querySelectorAll('.reveal');
+            const obs = new IntersectionObserver(entries => {
+                entries.forEach(e => {
+                    if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+                });
+            }, { threshold: 0.1 });
+            els.forEach(el => obs.observe(el));
+        })();
+    </script>
+</body>
+
+</html>
